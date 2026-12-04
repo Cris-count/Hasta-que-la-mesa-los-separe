@@ -1,0 +1,123 @@
+<article class="expediente" [attr.aria-labelledby]="'exp-nombre-' + guest().id">
+  <button type="button" class="cerrar btn btn--sutil btn--compacto" (click)="closed.emit()">
+    <hq-icon name="cerrar" [size]="18" />
+    <span class="solo-lectores">Cerrar expediente</span>
+  </button>
+
+  <div class="retrato-col">
+    <div class="retrato">
+      <hq-character [appearance]="guest().appearance" [expression]="expression()" [name]="guest().name" />
+    </div>
+    <fieldset class="expresiones">
+      <legend class="t-nota">Expresión</legend>
+      @for (e of expressions; track e) {
+        <label class="expresion" [class.expresion--activa]="expression() === e">
+          <input type="radio" class="solo-lectores" [name]="'expr-' + guest().id" [checked]="expression() === e" (change)="expression.set(e)" />
+          {{ expressionLabel[e] }}
+        </label>
+      }
+    </fieldset>
+    <p class="identificador t-codigo">id = {{ guest().id }}</p>
+  </div>
+
+  <div class="ficha">
+    <p class="t-formula familia">{{ familyLabel() }}</p>
+    <h2 class="nombre" [id]="'exp-nombre-' + guest().id">{{ guest().name }}</h2>
+    <p class="parentesco">
+      {{ guest().relation }}
+      @if (guest().isMinor) {
+        <span class="chip chip--disponible"><hq-icon name="menor" [size]="14" /> Menor de edad</span>
+      }
+    </p>
+    <p class="situacion">«{{ guest().situation }}»</p>
+    <p class="historia">{{ story() }}</p>
+
+    <dl class="resumen">
+      <div>
+        <dt>Conflictividad</dt>
+        <dd class="nivel" [attr.data-nivel]="level().id">{{ level().label }} <span class="t-nota">· {{ level().hint }}</span></dd>
+      </div>
+      <div>
+        <dt>Mesa asignada</dt>
+        <dd>
+          @if (tableNumber(); as n) {
+            Mesa {{ n }}
+            <span class="t-nota">Según la distribución vigente del motor Java.</span>
+          } @else if (outdated()) {
+            <span class="sin-mesa">Sin asignar</span>
+            <span class="t-nota">Los datos cambiaron después de la última distribución: hay que recalcularla en el simulador.</span>
+          } @else {
+            <span class="sin-mesa">Sin asignar</span>
+            <span class="t-nota">La calculará el motor de backtracking en Java.</span>
+          }
+        </dd>
+      </div>
+    </dl>
+
+    <hq-ornament variant="divisor" />
+
+    <section class="bloque" aria-label="Conflictos">
+      <h3>Conflictos <span class="cuenta">{{ conflicts().length }}</span></h3>
+      @if (conflicts().length) {
+        <ul class="relaciones">
+          @for (c of conflicts(); track c.id) {
+            <li>
+              <hq-state-badge [state]="c.severity === 'grave' ? 'grave' : 'conflicto'" [text]="c.severity === 'grave' ? 'Grave' : 'Normal'" />
+              <button type="button" class="persona" (click)="openGuest.emit(c.other.id)">{{ c.other.name }}</button>
+              <span class="motivo">{{ c.reason }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="vacio">Por ahora, todo en calma. No tiene conflictos registrados.</p>
+      }
+    </section>
+
+    <section class="bloque" aria-label="Relaciones obligatorias">
+      <h3>Debe compartir mesa con</h3>
+      @if (unions().length) {
+        <ul class="relaciones">
+          @for (u of unions(); track u.id) {
+            <li>
+              <hq-state-badge state="valido" [text]="u.kind === 'menor' ? 'Menor' : 'Unión'" />
+              <button type="button" class="persona" (click)="openGuest.emit(u.other.id)">{{ u.other.name }}</button>
+              <span class="motivo">{{ u.reason }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="vacio">Puede sentarse en cualquier mesa compatible.</p>
+      }
+    </section>
+
+    @if (placements().length) {
+      <section class="bloque" aria-label="Restricciones de ubicación">
+        <h3>Ubicación especial</h3>
+        <ul class="relaciones">
+          @for (p of placements(); track p.id) {
+            <li>
+              <span class="chip chip--eleccion"><hq-icon name="ubicacion" [size]="14" /> Zona</span>
+              <span class="motivo motivo--fuerte">{{ p.text }}.</span>
+              <span class="motivo">{{ p.reason }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (kinship().length) {
+      <section class="bloque" aria-label="Parentesco">
+        <h3>Árbol familiar</h3>
+        <ul class="parientes">
+          @for (k of kinship(); track k.id) {
+            <li>
+              <button type="button" class="persona persona--suave" (click)="openGuest.emit(k.other.id)">
+                {{ k.a === guest().id ? guest().name + ' es ' + k.text : k.text }}
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</article>

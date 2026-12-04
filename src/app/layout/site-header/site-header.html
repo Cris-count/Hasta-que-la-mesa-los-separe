@@ -1,0 +1,35 @@
+<header class="cabecera">
+  <div class="cabecera__fila contenedor">
+    <a routerLink="/" class="marca" aria-label="Hasta que la mesa los separe — Portada">
+      <hq-monogram variant="emblema" [size]="44" label="" />
+      <span class="marca__texto">
+        <span class="marca__titulo">Hasta que la mesa los separe</span>
+        <span class="marca__sub">Valentina &amp; Sebastián</span>
+      </span>
+    </a>
+
+    <nav class="actos" aria-label="Actos">
+      @for (act of acts; track act.number) {
+        <a
+          class="acto"
+          [routerLink]="'/' + act.first.path"
+          [class.acto--activo]="currentAct() === act.number"
+          [attr.aria-current]="currentAct() === act.number ? 'true' : null"
+          [attr.aria-label]="'Acto ' + act.numeral + ': ' + act.title"
+        >
+          <span class="acto__numeral" aria-hidden="true">{{ act.numeral }}</span>
+          <span class="acto__titulo">{{ act.title }}</span>
+        </a>
+      }
+    </nav>
+
+    <button type="button" class="btn btn--secundario btn--compacto programa-boton" (click)="open()" aria-haspopup="dialog">
+      <hq-icon name="menu" [size]="18" />
+      Programa
+    </button>
+  </div>
+</header>
+
+<dialog #programa class="programa" aria-labelledby="programa-titulo" (click)="onBackdrop($event)" (cancel)="close()">
+  <hq-program-menu (closed)="close()" />
+</dialog>

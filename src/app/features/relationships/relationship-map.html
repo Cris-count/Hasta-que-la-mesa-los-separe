@@ -1,0 +1,93 @@
+<header class="apertura contenedor">
+  <p class="t-formula">Acto I · La boda perfecta</p>
+  <h1 class="apertura__titulo">Mapa de relaciones</h1>
+  <p class="t-lead">Quién debe sentarse con quién, y quién no soporta a quién. Selecciona a un invitado para ver solo sus vínculos.</p>
+</header>
+
+<section class="mapa contenedor" aria-label="Mapa de relaciones entre invitados">
+  <div class="lienzo-marco">
+    <div class="herramientas" role="toolbar" aria-label="Vista del mapa">
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="zoomBy(1.25)" [disabled]="!canZoomIn()">
+        <hq-icon name="zoom-mas" [size]="18" /><span class="solo-lectores">Acercar</span>
+      </button>
+      <output class="herramientas__zoom" aria-label="Nivel de zoom">{{ zoomLabel() }}</output>
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="zoomBy(0.8)" [disabled]="!canZoomOut()">
+        <hq-icon name="zoom-menos" [size]="18" /><span class="solo-lectores">Alejar</span>
+      </button>
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="resetView()" [disabled]="!canZoomOut()">
+        <hq-icon name="reiniciar" [size]="16" /> Ajustar al espacio
+      </button>
+    </div>
+
+    <div #viewport class="viewport" [class.viewport--ampliado]="canZoomOut()" [style.aspect-ratio]="width() + ' / ' + height()"
+      (wheel)="onWheel($event)" (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp()" (pointercancel)="onPointerUp()" (keydown)="onKeyPan($event)">
+      <div class="lienzo" [style.width.px]="width()" [style.height.px]="height()" [style.transform]="transform()">
+        <svg class="aristas" [attr.viewBox]="'0 0 ' + width() + ' ' + height()" aria-hidden="true">
+          @for (x of dividers(); track $index) {
+            <line class="divisoria" [attr.x1]="x" y1="30" [attr.x2]="x" [attr.y2]="height() - 20" />
+          }
+          @for (z of layout().zones; track z.id) {
+            <text class="familia-rotulo" [attr.x]="(z.x0 + z.x1) / 2" y="40" text-anchor="middle">{{ z.label }}</text>
+          }
+          @for (g of layout().rows; track g.generation) {
+            <text class="generacion" x="14" [attr.y]="g.y + 4">{{ g.label }}</text>
+          }
+          @for (e of drawnEdges(); track e.id) {
+            <path [attr.d]="e.d" [class]="'arista arista--' + e.type" [class.arista--activa]="e.active"
+              [class.arista--tenue]="selected() !== null && !e.active" />
+          }
+        </svg>
+
+        @for (n of nodes(); track n.guest.id) {
+          <button type="button" class="nodo" [attr.data-id]="n.guest.id"
+            [class.nodo--novio]="n.guest.family === 'novio'" [class.nodo--externo]="n.external" [class.nodo--seleccionado]="selected() === n.guest.id"
+            [class.nodo--tenue]="isDim(n.guest.id)" [class.nodo--grave]="n.grave"
+            [style.left.px]="n.x" [style.top.px]="n.y"
+            [attr.aria-pressed]="selected() === n.guest.id"
+            [attr.aria-label]="n.guest.name + ', ' + n.guest.relation"
+            (click)="select(n.guest.id)">
+            <span class="nodo__retrato">
+              <hq-character [appearance]="n.guest.appearance" [expression]="n.guest.mood" />
+            </span>
+            <span class="nodo__nombre">{{ n.guest.name }}</span>
+          </button>
+        }
+      </div>
+    </div>
+    @if (ctrlHint()) {
+      <p class="aviso-zoom" role="status">Para ampliar el mapa usa Ctrl + rueda o los botones.</p>
+    }
+    <ul class="ayuda t-nota">
+      <li><kbd>Ctrl</kbd> + rueda o botones <strong>+</strong> y <strong>−</strong>: zoom. La rueda sola desplaza la página.</li>
+      <li>Arrastra o usa las flechas para moverte cuando el mapa está ampliado. «Ajustar al espacio» vuelve a mostrarlo completo.</li>
+      <li><kbd>Tab</kbd> recorre a los invitados; <kbd>Enter</kbd> los selecciona; <kbd>Escape</kbd> quita la selección.</li>
+    </ul>
+  </div>
+
+  <aside class="lateral">
+    <fieldset class="capas">
+      <legend>Qué mostrar</legend>
+      @for (l of legend; track l.type) {
+        <label class="capa" [attr.data-tipo]="l.type">
+          <input type="checkbox" [checked]="shown()[l.type]" (change)="toggle(l.type)" />
+          <svg class="capa__muestra" viewBox="0 0 40 10" aria-hidden="true"><line x1="2" y1="5" x2="38" y2="5" /></svg>
+          <span class="capa__texto">{{ l.label }}</span>
+          <span class="capa__cuenta t-numero">{{ counts()[l.type] }}</span>
+        </label>
+      }
+    </fieldset>
+
+    @if (selected() !== null) {
+      <hq-relationship-panel [guestId]="selected()!" [shown]="shown()" (pick)="focusGuest($event)" (cleared)="selected.set(null)" />
+    } @else {
+      <div class="indicacion">
+        <p class="t-editorial">Elige a alguien del mapa.</p>
+        <p>Verás sus uniones obligatorias, sus conflictos y su familia directa. El resto del salón se atenúa.</p>
+        <a routerLink="/familia" class="btn btn--secundario btn--compacto">
+          <hq-icon name="invitados" [size]="16" /> Ver la galería
+        </a>
+      </div>
+    }
+  </aside>
+</section>

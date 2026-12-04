@@ -1,0 +1,108 @@
+:host {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+code {
+  font-family: var(--font-code);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.invitado {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  border-radius: var(--r-control);
+  border: 1px solid transparent;
+}
+
+.invitado--actual {
+  border-color: var(--c-borgona);
+  background: var(--c-borgona-velo);
+}
+
+.mini {
+  width: 38px;
+  flex: none;
+}
+
+.datos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.nombre {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.pos {
+  font-size: var(--fs-xs);
+  color: var(--c-borgona);
+}
+
+.ahora {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-borgona);
+}
+
+.id {
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+}
+
+.reglas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+
+  .chip {
+    font-size: 0.7rem;
+  }
+}
+
+.aclaracion {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+}
+
+.vista-previa {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  background: var(--c-marfil-hondo);
+  border-radius: var(--r-control);
+  font-size: var(--fs-xs);
+
+  .titulo {
+    margin: 0;
+    font-weight: 600;
+    font-size: var(--fs-sm);
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 3px;
+  }
+  .no {
+    color: var(--c-conflicto);
+  }
+  .pendiente {
+    color: var(--c-retroceso-texto);
+  }
+}

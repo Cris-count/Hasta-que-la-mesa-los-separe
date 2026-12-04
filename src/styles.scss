@@ -1,0 +1,9 @@
+// Estilos globales — Hasta que la mesa los separe
+// Los tokens viven en app/shared/styles/_tokens.scss.
+@use 'tokens';
+@use 'base';
+@use 'typography';
+@use 'buttons';
+@use 'forms';
+@use 'chips';
+@use 'motion';

@@ -1,0 +1,229 @@
+<p class="intro">
+  Arma un problema pequeño y deja que el <strong>motor Java real</strong> lo resuelva. Nada de esto toca la boda, el simulador
+  ni el salón: tu caso se guarda aparte. El orden de la lista es el <strong>orden natural</strong> que usa la estrategia académica
+  (<code>pos</code> = posición en la lista); los identificadores no cambian al reordenar.
+</p>
+
+<div class="editor">
+  <section class="bloque" aria-labelledby="cc-inv">
+    <h3 id="cc-inv">Invitados <span class="cuenta">{{ caso().guests.length }} de {{ limits.minGuests }}–{{ limits.maxGuests }}</span></h3>
+    <ol class="invitados">
+      @for (g of caso().guests; track g.id; let i = $index, first = $first, last = $last) {
+        <li>
+          <span class="pos t-codigo">pos {{ i }}</span>
+          <hq-character class="mini" [appearance]="appearanceOf({ pos: i, key: 'g' + g.id, name: g.name, guestId: g.id })" [name]="g.name" />
+          <span class="nombre">{{ g.name }} <small class="t-codigo">id {{ g.id }}{{ g.minor ? ' · menor' : '' }}</small></span>
+          <span class="acciones">
+            <button type="button" class="icono" (click)="move(g.id, -1)" [disabled]="first" [attr.aria-label]="'Subir a ' + g.name">↑</button>
+            <button type="button" class="icono" (click)="move(g.id, 1)" [disabled]="last" [attr.aria-label]="'Bajar a ' + g.name">↓</button>
+            <button type="button" class="icono icono--quitar" (click)="removeGuest(g.id)" [disabled]="caso().guests.length <= limits.minGuests"
+              [attr.aria-label]="'Quitar a ' + g.name">✕</button>
+          </span>
+        </li>
+      }
+    </ol>
+    @if (caso().guests.length < limits.maxGuests) {
+      <div class="fila-form">
+        <label class="solo-lectores" for="cc-nuevo">Personaje para agregar</label>
+        <select id="cc-nuevo" class="control" (change)="newGuest.set(num($event))">
+          <option value="" [selected]="newGuest() === null">Elige un personaje…</option>
+          @for (c of available(); track c.id) { <option [value]="c.id">{{ c.name }}{{ c.minor ? ' (menor)' : '' }}</option> }
+        </select>
+        <button type="button" class="btn btn--secundario btn--compacto" (click)="addGuest()" [disabled]="newGuest() === null">
+          <hq-icon name="agregar" [size]="14" /> Agregar
+        </button>
+      </div>
+    }
+  </section>
+
+  <section class="bloque" aria-labelledby="cc-mesas">
+    <h3 id="cc-mesas">Mesas <span class="cuenta">{{ caso().tables.length }} de {{ limits.minTables }}–{{ limits.maxTables }}</span></h3>
+    <ul class="mesas">
+      @for (t of caso().tables; track t.id; let i = $index) {
+        <li>
+          <strong>Mesa {{ i + 1 }}</strong>
+          <label>Puestos
+            <input class="control control--num" type="number" [min]="limits.minCapacity" [max]="limits.maxCapacity" [value]="t.capacity" (change)="setCapacity(t.id, $event)" />
+          </label>
+          <label>Zona
+            <select class="control" (change)="setZone(t.id, $event)">
+              @for (z of zonas; track z) { <option [value]="z" [selected]="t.zone === z">{{ zonaLabel[z] }}</option> }
+            </select>
+          </label>
+          <button type="button" class="icono icono--quitar" (click)="removeTable(t.id)" [disabled]="caso().tables.length <= limits.minTables"
+            [attr.aria-label]="'Quitar la mesa ' + (i + 1)">✕</button>
+        </li>
+      }
+    </ul>
+    @if (caso().tables.length < limits.maxTables) {
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="addTable()"><hq-icon name="agregar" [size]="14" /> Agregar mesa</button>
+    }
+    <fieldset class="vecindad">
+      <legend>Vecindad (un conflicto grave prohíbe también las mesas vecinas)</legend>
+      @for (a of caso().tables; track a.id; let i = $index) {
+        @for (b of caso().tables; track b.id; let j = $index) {
+          @if (j > i) {
+            <label><input type="checkbox" [checked]="isNeighbor(a.id, b.id)" (change)="toggleNeighbor(a.id, b.id)" /> Mesa {{ i + 1 }} ↔ Mesa {{ j + 1 }}</label>
+          }
+        }
+      }
+    </fieldset>
+  </section>
+
+  <section class="bloque" aria-labelledby="cc-rest">
+    <h3 id="cc-rest">Restricciones</h3>
+    <div class="fila-form fila-form--rel">
+      <label>Persona <select class="control" (change)="relA.set(num($event))">
+        <option value="">—</option>
+        @for (g of caso().guests; track g.id) { <option [value]="g.id" [selected]="relA() === g.id">{{ g.name }}</option> }
+      </select></label>
+      <label>Relación <select class="control" (change)="relKind.set(val($event))">
+        <option value="NORMAL" [selected]="relKind() === 'NORMAL'">Conflicto normal</option>
+        <option value="GRAVE" [selected]="relKind() === 'GRAVE'">Conflicto grave</option>
+        <option value="PAREJA" [selected]="relKind() === 'PAREJA'">Unión: pareja</option>
+        <option value="FAMILIA" [selected]="relKind() === 'FAMILIA'">Unión: familia</option>
+        <option value="MENOR" [selected]="relKind() === 'MENOR'">Unión: menor y responsable</option>
+      </select></label>
+      <label>con <select class="control" (change)="relB.set(num($event))">
+        <option value="">—</option>
+        @for (g of caso().guests; track g.id) { <option [value]="g.id" [selected]="relB() === g.id" [disabled]="g.id === relA()">{{ g.name }}</option> }
+      </select></label>
+      <button type="button" class="btn btn--secundario btn--compacto" (click)="addRelation()">Registrar</button>
+    </div>
+    <ul class="relaciones">
+      @for (k of caso().conflicts; track $index; let i = $index) {
+        <li [attr.data-tipo]="k.grave ? 'grave' : 'normal'">
+          <hq-icon [name]="k.grave ? 'grave' : 'conflicto'" [size]="14" />
+          {{ nameOf(k.a) }} y {{ nameOf(k.b) }}: conflicto {{ k.grave ? 'GRAVE (ni mesa ni mesa vecina)' : 'normal (no comparten mesa)' }}
+          <button type="button" class="icono icono--quitar" (click)="removeConflict(i)" [attr.aria-label]="'Quitar el conflicto entre ' + nameOf(k.a) + ' y ' + nameOf(k.b)">✕</button>
+        </li>
+      }
+      @for (u of caso().unions; track $index; let i = $index) {
+        <li data-tipo="union">
+          <hq-icon [name]="u.tipo === 'MENOR' ? 'menor' : 'union'" [size]="14" />
+          {{ nameOf(u.a) }} y {{ nameOf(u.b) }}: unión obligatoria ({{ u.tipo === 'MENOR' ? 'menor y responsable' : u.tipo === 'FAMILIA' ? 'familia' : 'pareja' }})
+          <button type="button" class="icono icono--quitar" (click)="removeUnion(i)" [attr.aria-label]="'Quitar la unión entre ' + nameOf(u.a) + ' y ' + nameOf(u.b)">✕</button>
+        </li>
+      }
+      @if (!caso().conflicts.length && !caso().unions.length) { <li class="vacio">Sin conflictos ni uniones.</li> }
+    </ul>
+    <div class="fila-form fila-form--rel">
+      <label>Ubicación de <select class="control" (change)="ruleGuest.set(num($event))">
+        <option value="">—</option>
+        @for (g of caso().guests; track g.id) { <option [value]="g.id" [selected]="ruleGuest() === g.id">{{ g.name }}</option> }
+      </select></label>
+      <label>Regla <select class="control" (change)="ruleModo.set(val($event))">
+        <option value="EVITAR" [selected]="ruleModo() === 'EVITAR'">No puede estar en</option>
+        <option value="SOLO" [selected]="ruleModo() === 'SOLO'">Solo puede estar en (obligatorio)</option>
+      </select></label>
+      <label>Zona <select class="control" (change)="ruleZona.set(val($event))">
+        @for (z of zonas; track z) { <option [value]="z" [selected]="ruleZona() === z">{{ zonaLabel[z] }}</option> }
+      </select></label>
+      <button type="button" class="btn btn--secundario btn--compacto" (click)="addRule()">Agregar regla</button>
+    </div>
+    @if (caso().rules.length) {
+      <ul class="relaciones">
+        @for (r of caso().rules; track $index; let i = $index) {
+          <li data-tipo="zona">
+            <hq-icon name="ubicacion" [size]="14" />
+            {{ nameOf(r.guest) }} {{ r.modo === 'EVITAR' ? 'no puede estar' : 'solo puede estar' }} en la zona «{{ zonaLabel[r.zona] }}»
+            <button type="button" class="icono icono--quitar" (click)="removeRule(i)" aria-label="Quitar la regla de ubicación">✕</button>
+          </li>
+        }
+      </ul>
+    }
+    @if (formError(); as fe) { <p class="error" role="alert">{{ fe }}</p> }
+  </section>
+</div>
+
+@if (issues().length) {
+  <ul class="avisos" aria-label="Problemas evidentes del caso">
+    @for (i of issues(); track i.text) {
+      <li [attr.data-nivel]="i.level"><hq-icon [name]="i.level === 'error' ? 'grave' : 'info'" [size]="14" /> {{ i.text }}</li>
+    }
+  </ul>
+}
+
+<div class="ejecutar" role="group" aria-label="Ejecutar en el motor Java">
+  <button type="button" class="btn btn--primario" (click)="run(['BASICO'])" [disabled]="blocking() || running() !== null">
+    <hq-icon name="reproducir" [size]="16" /> {{ running() === 'BASICO' ? 'Calculando…' : 'Backtracking académico' }}
+  </button>
+  <button type="button" class="btn btn--primario" (click)="run(['OPTIMIZADO'])" [disabled]="blocking() || running() !== null">
+    <hq-icon name="reproducir" [size]="16" /> {{ running() === 'OPTIMIZADO' ? 'Calculando…' : 'Backtracking optimizado' }}
+  </button>
+  <button type="button" class="btn btn--secundario" (click)="run(['BASICO', 'OPTIMIZADO'])" [disabled]="blocking() || running() !== null">
+    <hq-icon name="arbol" [size]="16" /> {{ running() === 'COMPARAR' ? 'Calculando…' : 'Comparar estrategias' }}
+  </button>
+  <button type="button" class="btn btn--sutil" (click)="resetCase()">
+    <hq-icon name="reiniciar" [size]="16" /> Restablecer caso
+  </button>
+</div>
+<p class="nota">
+  «Académico» ejecuta <code>BacktrackingBasico.java</code> (orden natural, primera solución). «Optimizado» ejecuta
+  <code>MotorBacktracking.java</code> (orden heurístico, uniones anticipadas). Ambos atienden el límite de nodos, el de tiempo y la cancelación.
+</p>
+
+@if (connectionError(); as ce) {
+  <div class="error-motor" role="alert">
+    <hq-icon name="no-conectado" [size]="18" />
+    <p>{{ ce }}</p>
+    <button type="button" class="btn btn--secundario btn--compacto" (click)="run([view()])">Reintentar</button>
+  </div>
+}
+
+@if (comparison(); as cmp) {
+  <section class="comparacion" aria-labelledby="cc-cmp">
+    <h3 id="cc-cmp">Comparación sobre exactamente el mismo problema</h3>
+    <div class="tabla-marco" tabindex="0" aria-label="Tabla de comparación, desplazable">
+      <table>
+        <thead><tr><th scope="col">Medida</th><th scope="col">Académica (BASICO)</th><th scope="col">Optimizada (OPTIMIZADO)</th></tr></thead>
+        <tbody>
+          @for (r of cmp.rows; track r.label) {
+            <tr><th scope="row">{{ r.label }}</th><td>{{ r.basico }}</td><td>{{ r.optimizado }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">
+      @if (cmp.sameSolution) { Las dos estrategias llegaron a la misma distribución. } @else { Las dos distribuciones son distintas y ambas son válidas: cada estrategia se detiene en la PRIMERA solución que encuentra, y recorren el árbol en distinto orden. }
+      Una sola medición no demuestra que una estrategia sea siempre mejor. Diferencias: la académica usa el orden natural de la lista y
+      solo compara con los ya sentados; la optimizada reordena (grupos de unión juntos, quien tiene menos mesas posibles primero) y
+      comprueba de antemano que el grupo de unión completo quepa en la mesa (poda adicional). La optimización de movimientos solo se usa al reorganizar.
+    </p>
+  </section>
+}
+
+@if (runs().BASICO || runs().OPTIMIZADO) {
+  <div class="vista-sel" role="radiogroup" aria-label="Traza que se reproduce">
+    @for (e of estrategias; track e) {
+      @if (runs()[e]; as r) {
+        <label class="vista-op" [class.vista-op--activa]="view() === e">
+          <input type="radio" name="cc-vista" [checked]="view() === e" (change)="view.set(e)" />
+          {{ e === 'BASICO' ? 'Traza académica' : 'Traza optimizada' }} · {{ estadoTexto[r.resp.estado] }}
+        </label>
+      }
+    }
+  </div>
+}
+
+@if (current(); as r) {
+  <section class="resultado" aria-live="polite">
+    @if (stale(r)) { <p class="aviso-viejo">Cambiaste el caso después de esta ejecución: vuelve a ejecutar para ver el resultado del caso actual.</p> }
+    <p class="estado-res" [attr.data-estado]="r.resp.estado"><strong>{{ estadoTexto[r.resp.estado] }}.</strong> {{ r.resp.mensaje }}</p>
+    @if (r.resp.hallazgos?.length) {
+      <ul class="hallazgos">
+        @for (h of r.resp.hallazgos; track h.codigo + h.mensaje) { <li [attr.data-tipo]="h.tipo">{{ h.mensaje }}</li> }
+      </ul>
+    }
+    @if (r.trace?.truncated) {
+      <p class="aviso-viejo">Traza truncada: Java emitió {{ r.trace!.totalEvents }} eventos y se reproducen los {{ r.trace!.shownEvents }} primeros.
+        Las métricas son exactas; el árbol y la prueba de escritorio son parciales.</p>
+    }
+    @if (r.error; as err) { <p class="error" role="alert">{{ err }}</p> }
+    @if (r.scenario && r.trace) {
+      <hq-backtrack-lab [scenario]="r.scenario" [trace]="r.trace" [template]="templateFor(r.estrategia)" [truncated]="r.trace.truncated" />
+    } @else if (!r.error) {
+      <p class="nota">Esta respuesta no trae eventos (el motor la resolvió sin buscar): no hay recorrido que reproducir.</p>
+    }
+  </section>
+}

@@ -1,0 +1,72 @@
+<div class="escena" [attr.data-tipo]="step().kind">
+  <section class="fila" aria-label="Fila de espera">
+    <h3 class="fila__titulo">Esperan turno</h3>
+    <ol class="fila__lista">
+      @for (g of queue(); track g.key) {
+        <li class="espera" [class.espera--actual]="g.isCurrent" [class.espera--regresa]="g.justReturned" [class.hl]="hl.is(g.key)"
+          (pointerenter)="hl.enter(g.key)" (pointerleave)="hl.leave(g.key)">
+          <button type="button" class="persona" (click)="hl.toggle(g.key)" (focus)="hl.enter(g.key)" (blur)="hl.leave(g.key)"
+            [attr.aria-pressed]="hl.pinned() === g.key" [attr.aria-label]="g.name + ', pos ' + g.pos + (g.isCurrent ? ', invitado actual' : ', espera')">
+            <hq-character class="figura" [appearance]="appearanceOf(g)" [name]="g.name" [expression]="g.isCurrent ? expression() : 'tranquilo'" />
+            <span class="rotulo"><strong>{{ g.name }}</strong><span class="t-codigo">pos {{ g.pos }}</span></span>
+          </button>
+          @if (g.isCurrent) { <span class="turno">su turno</span> }
+          @if (g.justReturned) { <span class="turno turno--regresa">regresa a la fila</span> }
+        </li>
+      } @empty {
+        <li class="vacia">Nadie espera: todos tienen mesa.</li>
+      }
+    </ol>
+  </section>
+
+  <section class="salon" aria-label="Mesas del caso">
+    @if (banner(); as b) {
+      <p class="aviso" [attr.data-tono]="b.tone" aria-live="polite">{{ b.text }}</p>
+    }
+    <ol class="mesas" [style.--columnas]="tables().length > 3 ? 2 : tables().length">
+      @for (t of tables(); track t.index) {
+        <li class="mesa" [class.mesa--evaluada]="t.evaluated" [attr.data-veredicto]="t.verdict" [class.mesa--resuelta]="t.solved">
+          <div class="plano">
+            <div class="tablero" [class.tablero--llena]="t.count >= t.capacity">
+              <span class="tablero__nombre">{{ name(t.index) }}</span>
+              <span class="tablero__dato t-numero">{{ t.count }}/{{ t.capacity }}</span>
+              <span class="tablero__dato t-codigo">ocupacion[{{ t.index }}]</span>
+            </div>
+            @for (s of t.seats; track $index) {
+              <div class="silla" [class.silla--libre]="!s.guest" [style.left.%]="s.x" [style.top.%]="s.y">
+                @if (s.guest; as g) {
+                  <button type="button" class="sentado" [class.sentado--llega]="g.arrived" [class.sentado--sale]="g.leaving" [class.hl]="hl.is(g.key)"
+                    (pointerenter)="hl.enter(g.key)" (pointerleave)="hl.leave(g.key)" (focus)="hl.enter(g.key)" (blur)="hl.leave(g.key)"
+                    (click)="hl.toggle(g.key)" [attr.aria-pressed]="hl.pinned() === g.key"
+                    [attr.aria-label]="g.name + (g.leaving ? ' se levanta de la ' : ' sentado en la ') + name(t.index)" [title]="g.name">
+                    <hq-character class="figura" [appearance]="appearanceOf(g)" [name]="g.name" [expression]="g.leaving ? 'preocupacion' : 'tranquilo'" />
+                  </button>
+                }
+              </div>
+            }
+            @if (visiting() === t.index && current(); as c) {
+              <div class="visitante" [class.hl]="hl.is(c.key)" (pointerenter)="hl.enter(c.key)" (pointerleave)="hl.leave(c.key)">
+                <hq-character class="figura figura--grande" [appearance]="appearanceOf(c)" [name]="c.name" [expression]="expression()" />
+                <span class="visitante__nombre">{{ c.name }}</span>
+              </div>
+            }
+            @if (t.verdict === 'poda') {
+              <span class="sello sello--poda" aria-hidden="true">✕</span>
+            } @else if (t.verdict === 'eleccion') {
+              <span class="sello sello--ok" aria-hidden="true">✓</span>
+            }
+          </div>
+          <p class="pie">
+            @if (t.nearCouple) { <span class="chip-zona">cerca de los novios</span> }
+            @if (t.neighbors.length) { vecina de {{ t.neighbors.join(' y ') }} } @else { sin vecinas }
+          </p>
+          @if (t.evaluated && step().failed; as f) {
+            <p class="regla" data-tono="conflicto"><hq-icon name="poda" [size]="14" /> {{ ruleLabel[f.rule] }}: {{ f.detail }}</p>
+          } @else if (t.evaluated) {
+            <p class="regla" [attr.data-tono]="meta().tone"><hq-icon [name]="meta().icon" [size]="14" /> {{ meta().label }}</p>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+</div>

@@ -1,0 +1,48 @@
+<section class="superior" aria-label="Estado de la demostración">
+  <div class="estado" [attr.data-tono]="tone()">
+    <p class="tipo">{{ kindLabel[step().kind] }}</p>
+    <p class="texto" aria-live="polite">{{ step().text }}</p>
+  </div>
+  <label class="campo-n">
+    <span>Valor inicial de <code>n</code></span>
+    <select class="control" [value]="start()" (change)="setStart($event)">
+      @for (o of options; track o) { <option [value]="o" [selected]="o === start()">cuenta({{ o }})</option> }
+    </select>
+  </label>
+  <hq-player-controls [player]="player" />
+</section>
+
+<div class="cuerpo">
+  <section class="panel" aria-labelledby="r-pila">
+    <h2 id="r-pila" class="panel__titulo"><hq-icon name="pila" [size]="18" /> Pila de llamadas</h2>
+    @if (frames().length) {
+      <ol class="pila" aria-label="Pila, de la llamada más reciente a la más antigua">
+        @for (f of frames(); track f.n) {
+          <li class="marco" [class.marco--activo]="f.active">
+            <code>cuenta(n = {{ f.n }})</code>
+            <span>{{ f.active ? 'Activa' : 'En espera en la línea 7' }}</span>
+          </li>
+        }
+      </ol>
+    } @else {
+      <p class="vacia">Pila vacía.</p>
+    }
+    <p class="nota">Altura máxima con n = {{ start() }}: {{ maxDepth() }} marcos ({{ start() }} llamadas que imprimen y 1 que llega al caso base).</p>
+  </section>
+
+  <section class="panel" aria-labelledby="r-codigo">
+    <h2 id="r-codigo" class="panel__titulo"><hq-icon name="codigo" [size]="18" /> Código Java</h2>
+    <hq-code-panel [template]="template" [active]="lines()" [tone]="tone()" />
+  </section>
+
+  <section class="panel" aria-labelledby="r-salida">
+    <h2 id="r-salida" class="panel__titulo"><hq-icon name="historial" [size]="18" /> Salida en consola</h2>
+    <pre class="consola" aria-live="polite">{{ step().output.join('\n') || ' ' }}</pre>
+    <ul class="claves">
+      <li><strong>Caso base:</strong> <code>n == 0</code>. Sin él, la pila crecería sin fin.</li>
+      <li><strong>Llamada recursiva:</strong> <code>cuenta(n - 1)</code>, un problema más pequeño.</li>
+      <li><strong>Al volver:</strong> la llamada que esperaba continúa justo después de la línea 7.</li>
+    </ul>
+    <p class="nota">Aquí no hay ninguna decisión: es solo recursividad. El backtracking añade un for que prueba opciones (nivel 2).</p>
+  </section>
+</div>

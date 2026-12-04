@@ -1,0 +1,55 @@
+<section class="comparacion" aria-labelledby="titulo-comparacion">
+  <h2 id="titulo-comparacion">Antes y después</h2>
+
+  @if (!cambios().length) {
+    <p class="vacio">
+      Todavía no hay una reorganización que comparar. Calcula una distribución inicial, agrega o retira invitados
+      o cambia restricciones, y pide al motor que reorganice con mínimos cambios.
+    </p>
+  } @else {
+    <div class="resumen" role="group" aria-label="Filtrar por tipo de cambio">
+      <button type="button" class="ficha" [attr.aria-pressed]="filter() === 'TODOS'" (click)="filter.set('TODOS')">
+        Todos <strong>{{ cambios().length }}</strong>
+      </button>
+      @for (t of tipos; track t) {
+        <button type="button" class="ficha" [attr.data-tipo]="t" [attr.aria-pressed]="filter() === t" (click)="filter.set(t)">
+          <span class="ficha__marca" aria-hidden="true"></span>{{ label[t] }} <strong>{{ counts()[t] }}</strong>
+        </button>
+      }
+    </div>
+
+    <table class="tabla">
+      <caption>Cada invitado frente a su mesa anterior y la propuesta</caption>
+      <thead>
+        <tr><th scope="col">Invitado</th><th scope="col">Antes</th><th scope="col">Después</th><th scope="col">Resultado</th></tr>
+      </thead>
+      <tbody>
+        @for (c of visibles(); track c.invitadoId) {
+          <tr [attr.data-tipo]="c.tipo">
+            <th scope="row">{{ c.nombre }}</th>
+            <td>{{ mesa(c.mesaAnterior) }}</td>
+            <td>{{ mesa(c.mesaNueva) }}</td>
+            <td><span class="etiqueta" [attr.data-tipo]="c.tipo"><span class="ficha__marca" aria-hidden="true"></span>{{ label[c.tipo] }}</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <details class="mesas">
+      <summary>Ver por mesa</summary>
+      <div class="mesas__rejilla">
+        @for (m of porMesa(); track m.numero) {
+          <div class="mesa">
+            <p class="mesa__nombre">Mesa {{ m.numero }}</p>
+            <p class="mesa__lista"><small>Antes</small>
+              @for (c of m.antes; track c.invitadoId) { <span [attr.data-tipo]="c.tipo">{{ c.nombre }}</span> } @empty { <span>vacía</span> }
+            </p>
+            <p class="mesa__lista"><small>Después</small>
+              @for (c of m.despues; track c.invitadoId) { <span [attr.data-tipo]="c.tipo">{{ c.nombre }}</span> } @empty { <span>vacía</span> }
+            </p>
+          </div>
+        }
+      </div>
+    </details>
+  }
+</section>

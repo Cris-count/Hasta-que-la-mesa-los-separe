@@ -1,0 +1,181 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.traza {
+  display: grid;
+  gap: var(--sp-4);
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+  }
+}
+
+.vacio,
+.nota {
+  margin: 0;
+  max-width: var(--ancho-texto);
+  color: var(--c-texto-suave);
+  font-size: var(--fs-sm);
+}
+
+.sr {
+  @include solo-lectores;
+}
+
+.mandos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.deslizador {
+  flex: 1 1 10rem;
+  input {
+    width: 100%;
+    accent-color: var(--c-borgona);
+  }
+}
+
+.paso {
+  font-family: var(--font-code);
+  font-size: var(--fs-xs);
+}
+
+.evento {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border: 1px solid var(--c-linea);
+  border-left: 5px solid var(--c-eleccion);
+  background: var(--c-superficie);
+  &[data-tipo='ASIGNACION_VALIDA'] { border-left-color: var(--c-valido); }
+  &[data-tipo='PODA'] { border-left: 5px double var(--c-conflicto); }
+  &[data-tipo='RETROCESO'],
+  &[data-tipo='DESHACER_ASIGNACION'] { border-left: 5px dashed var(--c-retroceso); }
+  &[data-tipo='SOLUCION_ENCONTRADA'],
+  &[data-tipo='MEJOR_SOLUCION_ENCONTRADA'] { border-left-color: var(--c-valido); background: var(--c-valido-velo); }
+}
+
+.evento__tipo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.restriccion {
+  margin-left: var(--sp-2);
+  padding: 0.1em 0.6em;
+  border: 1px solid var(--c-conflicto);
+  border-radius: var(--r-pastilla);
+  color: var(--c-conflicto);
+  font-family: var(--font-text);
+  font-size: var(--fs-xs);
+  vertical-align: middle;
+}
+
+.evento__motivo {
+  margin: 0;
+}
+
+.evento__datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  dt {
+    font-size: var(--fs-xs);
+    color: var(--c-texto-suave);
+  }
+  dd {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.evento__codigo {
+  margin: 0;
+  code {
+    font-family: var(--font-code);
+    font-size: var(--fs-xs);
+    color: var(--c-borgona);
+  }
+}
+
+.sol__titulo {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+  code {
+    font-family: var(--font-code);
+  }
+}
+
+.sol__celdas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    width: 2.1rem;
+    text-align: center;
+    border: 1px solid var(--c-linea);
+    background: var(--c-superficie);
+    &.vacia {
+      background: transparent;
+      border-style: dashed;
+      color: var(--c-texto-tenue);
+    }
+    &.actual {
+      outline: 2px solid var(--c-borgona);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.sol__pos {
+  font-size: 0.65rem;
+  color: var(--c-texto-tenue);
+  border-bottom: 1px solid var(--c-linea-suave);
+}
+
+.sol__mesa {
+  font-family: var(--font-code);
+  font-size: var(--fs-sm);
+}
+
+.historial {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  li {
+    padding: var(--sp-1) var(--sp-2);
+    color: var(--c-texto-suave);
+    &.actual {
+      color: var(--c-texto);
+      font-weight: 600;
+      background: var(--c-dorado-velo);
+    }
+    &[data-tipo='PODA'] {
+      color: var(--c-conflicto);
+    }
+  }
+}
+
+.historial__paso {
+  display: inline-block;
+  min-width: 3.5em;
+  font-family: var(--font-code);
+}

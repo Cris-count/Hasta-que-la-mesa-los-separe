@@ -1,0 +1,47 @@
+<figure class="boceto">
+  <div class="lienzo">
+    <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" role="img"
+      aria-label="Árbol de decisiones del caso de seis invitados y tres mesas, con podas, un retroceso y la solución">
+      @for (l of levels; track l.y) {
+        <text class="nivel" x="8" [attr.y]="l.y + 5">{{ l.label }}</text>
+      }
+      @for (n of nodes; track n.node.id) {
+        @if (n.parent) {
+          <line [class]="'arista arista--' + n.state" [attr.x1]="n.parent.x" [attr.y1]="n.parent.y + 13" [attr.x2]="n.x" [attr.y2]="n.y - 13" />
+        }
+      }
+      @for (n of nodes; track n.node.id) {
+        <g [class]="'hijo hijo--' + n.state" [attr.transform]="'translate(' + n.x + ' ' + n.y + ')'">
+          <circle class="nodo" r="13" />
+          @if (n.state === 'solucion') { <circle class="anillo" r="17" /> }
+          <text class="nodo__texto" y="5">{{ n.label }}</text>
+          @if (n.state === 'podado') { <path class="cruz" d="M9 9 l8 8 M17 9 l-8 8" /> }
+          @if (n.state === 'agotado') { <text class="marca" x="18" y="-12">retroceso</text> }
+        </g>
+      }
+    </svg>
+  </div>
+
+  <figcaption>
+    <p>
+      Seis invitados y tres mesas (mesa 1 con 3 puestos; mesas 2 y 3 con 2). Cada fila es un invitado; cada círculo, la mesa probada.
+      Fernando entra en la mesa {{ retroceso.mesa }}, pero entonces {{ retroceso.blocked }} no cabe en ninguna: el algoritmo
+      retrocede, saca a {{ retroceso.guest }} y prueba la mesa siguiente.
+    </p>
+    <details class="podas">
+      <summary>Las {{ podas.length }} podas, una por una</summary>
+      <ol>
+        @for (p of podas; track p.index) {
+          <li><strong>{{ p.guest }}, mesa {{ p.mesa }}</strong> · {{ p.rule }}: {{ p.cause }}.</li>
+        }
+      </ol>
+      <p>Resultado: {{ solution }}.</p>
+    </details>
+    <div class="leyenda">
+      <hq-state-badge state="poda" />
+      <hq-state-badge state="retroceso" />
+      <hq-state-badge state="valido" />
+      <hq-state-badge state="demo" text="Caso reducido del laboratorio" />
+    </div>
+  </figcaption>
+</figure>

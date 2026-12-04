@@ -1,0 +1,135 @@
+@use 'mixins' as *;
+
+.tarjeta {
+  @include filete-doble(8px);
+  position: relative;
+  background: var(--c-blanco);
+  box-shadow: var(--sombra-elevada);
+  padding: clamp(1.5rem, 1rem + 3vw, 3.25rem);
+  max-height: min(92dvh, 860px);
+  overflow-y: auto;
+}
+
+.cerrar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+}
+
+.encabezado {
+  text-align: center;
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+
+  h2 {
+    font-size: var(--fs-2xl);
+  }
+}
+
+.actos {
+  display: grid;
+  gap: var(--sp-6);
+  @include desde($bp-tableta) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+}
+
+.acto {
+  text-align: center;
+  @include desde($bp-tableta) {
+    padding-inline: var(--sp-5);
+    & + & {
+      border-left: 1px solid var(--c-linea-suave);
+    }
+  }
+}
+
+.acto__numeral {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--c-dorado-hondo);
+}
+
+.acto__titulo {
+  font-size: var(--fs-lg);
+  margin-top: var(--sp-2);
+}
+
+.acto__lema {
+  font-size: var(--fs-sm);
+  color: var(--c-texto-suave);
+  margin: var(--sp-2) auto var(--sp-4);
+  max-width: 22rem;
+}
+
+.escenas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.escena {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--r-control);
+  color: var(--c-chocolate);
+  text-decoration: none;
+  text-align: left;
+  transition: background-color var(--dur-rapida);
+
+  // Línea de puntos entre título y estado, como un menú impreso.
+  &::after {
+    content: '';
+    order: 1;
+    flex: 1;
+    border-bottom: 1px dotted var(--c-linea);
+    transform: translateY(-0.25em);
+  }
+
+  &:hover {
+    background: var(--c-borgona-velo);
+  }
+
+  &.activa .escena__titulo {
+    color: var(--c-borgona);
+    font-weight: 500;
+  }
+}
+
+.escena__titulo {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+
+.escena__estado {
+  order: 2;
+  font-size: var(--fs-xs);
+  color: var(--c-valido);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.escena__estado--pendiente {
+  color: var(--c-texto-tenue);
+  font-weight: 400;
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-linea-suave);
+}

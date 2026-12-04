@@ -1,0 +1,455 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.pagina {
+  padding-top: var(--sp-7);
+}
+
+.cabecera {
+  display: grid;
+  gap: var(--sp-3);
+  max-width: 46rem;
+  margin-bottom: var(--sp-7);
+
+  h1 {
+    font-size: var(--fs-display);
+    line-height: 1;
+  }
+}
+
+.disposicion {
+  display: grid;
+  gap: var(--sp-6);
+  @include desde($bp-escritorio) {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+}
+
+.indice {
+  @include desde($bp-escritorio) {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-3);
+    counter-reset: indice;
+
+    @include desde($bp-escritorio) {
+      display: grid;
+      gap: var(--sp-1);
+      border-left: 1px solid var(--c-linea);
+    }
+  }
+
+  a {
+    display: block;
+    padding: 0.3rem 0.8rem;
+    color: var(--c-texto-suave);
+    text-decoration: none;
+    font-size: var(--fs-sm);
+    &:hover {
+      color: var(--c-borgona);
+    }
+  }
+}
+
+.seccion {
+  padding-bottom: var(--sp-8);
+  margin-bottom: var(--sp-7);
+  border-bottom: 1px solid var(--c-linea-suave);
+  scroll-margin-top: 96px;
+  display: grid;
+  gap: var(--sp-4);
+
+  h2 {
+    font-size: var(--fs-2xl);
+  }
+}
+
+.descripcion {
+  max-width: 44rem;
+  color: var(--c-texto-suave);
+}
+
+.subtitulo {
+  font-size: var(--fs-lg);
+  margin-top: var(--sp-3);
+}
+
+.muestra {
+  padding: var(--sp-5);
+  background: var(--c-blanco);
+  border: 1px solid var(--c-linea-suave);
+  border-radius: var(--r-tarjeta);
+}
+
+.muestra--centrada {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--sp-3);
+  margin: 0;
+  text-align: center;
+
+  figcaption {
+    font-size: var(--fs-xs);
+    color: var(--c-texto-tenue);
+  }
+}
+
+.muestra--fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.identidad {
+  display: grid;
+  gap: var(--sp-4);
+  @include desde($bp-tableta) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ornamentos {
+  display: grid;
+  gap: var(--sp-4);
+  width: 100%;
+}
+
+.ornamentos__fila {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-6);
+}
+
+// ---------- Color ----------
+.muestras-color {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: var(--sp-4);
+}
+
+.color {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.color__muestra {
+  height: 88px;
+  border-radius: var(--r-tarjeta);
+  border: 1px solid var(--c-linea-suave);
+  margin-bottom: var(--sp-2);
+  box-shadow: inset 0 -18px 0 color-mix(in oklab, var(--c-chocolate) 6%, transparent);
+}
+
+.color__nombre {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.color__hex {
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+}
+
+.color__uso {
+  font-size: var(--fs-xs);
+  color: var(--c-texto-tenue);
+}
+
+// ---------- Tipografía ----------
+.especimenes {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.especimen {
+  display: grid;
+  gap: var(--sp-2);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px dotted var(--c-linea);
+}
+
+.especimen__meta {
+  font-size: var(--fs-xs);
+  color: var(--c-texto-tenue);
+}
+
+.escala {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-5);
+
+  div {
+    display: grid;
+    gap: var(--sp-1);
+  }
+  dt {
+    order: 2;
+    font-size: var(--fs-xs);
+    color: var(--c-texto-tenue);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+// ---------- Iconos ----------
+.iconos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 1px;
+  background: var(--c-linea-suave);
+  border: 1px solid var(--c-linea-suave);
+
+  li {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-4) var(--sp-2);
+    background: var(--c-blanco);
+    color: var(--c-chocolate);
+  }
+
+  span {
+    font-family: var(--font-code);
+    font-size: 0.72rem;
+    color: var(--c-texto-tenue);
+  }
+}
+
+// ---------- Formularios ----------
+.formulario {
+  display: grid;
+  gap: var(--sp-5);
+  @include desde($bp-tableta) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.campo--ancho {
+  @include desde($bp-tableta) {
+    grid-column: 1 / -1;
+  }
+}
+
+.grupo {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  legend {
+    margin-bottom: var(--sp-2);
+  }
+}
+
+.alerta {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  padding: var(--sp-4);
+  border: 1px solid color-mix(in oklab, var(--c-conflicto) 40%, transparent);
+  border-left: 4px solid var(--c-conflicto);
+  border-radius: var(--r-control);
+  background: var(--c-conflicto-velo);
+  font-size: var(--fs-sm);
+
+  hq-icon {
+    color: var(--c-conflicto);
+    margin-top: 2px;
+  }
+}
+
+// ---------- Estados ----------
+.estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.lineas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-6);
+  font-size: var(--fs-sm);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  svg {
+    width: 64px;
+    height: 8px;
+  }
+}
+
+.linea {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.linea--union { stroke: var(--c-valido); }
+.linea--conflicto { stroke: var(--c-conflicto); }
+.linea--grave { stroke: var(--c-conflicto); stroke-dasharray: 8 6; }
+.linea--parentesco { stroke: var(--c-dorado); stroke-width: 2; }
+
+// ---------- Papelería ----------
+.papeleria {
+  display: grid;
+  gap: var(--sp-5);
+  @include desde($bp-tableta) {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+}
+
+.marco-muestra {
+  display: grid;
+}
+
+// ---------- Personajes ----------
+.expresiones,
+.avatares {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.expresiones {
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+
+  li {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-2);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-md);
+  }
+}
+
+.retrato {
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, var(--c-blanco), var(--c-marfil-hondo));
+  border: 1.5px solid var(--c-dorado);
+
+  hq-character {
+    width: 106%;
+    margin: 7% 0 0 -3%;
+  }
+}
+
+.retrato--pequeno {
+  width: 56px;
+  flex: none;
+}
+
+.personajes {
+  display: grid;
+  gap: var(--sp-6);
+  margin-top: var(--sp-4);
+  @include desde($bp-tableta) {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+}
+
+.novios-muestra {
+  display: flex;
+  gap: var(--sp-5);
+
+  figure {
+    margin: 0;
+    flex: 1;
+    display: grid;
+    gap: var(--sp-3);
+    justify-items: center;
+  }
+  hq-character {
+    width: min(100%, 170px);
+  }
+  figcaption {
+    font-size: var(--fs-sm);
+    color: var(--c-texto-suave);
+    text-align: center;
+    strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: var(--fs-lg);
+      color: var(--c-chocolate);
+    }
+  }
+}
+
+.avatares li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+  }
+}
+
+// ---------- Movimiento ----------
+.tokens-movimiento {
+  margin: 0;
+  display: grid;
+  gap: var(--sp-3);
+  @include desde($bp-tableta) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  div {
+    padding: var(--sp-3) var(--sp-4);
+    border-left: 2px solid var(--c-dorado);
+    background: var(--c-blanco);
+  }
+  dt {
+    font-family: var(--font-code);
+    font-size: var(--fs-xs);
+    color: var(--c-borgona);
+  }
+  dd {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+}

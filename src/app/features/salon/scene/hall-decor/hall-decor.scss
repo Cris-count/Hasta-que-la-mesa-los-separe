@@ -1,0 +1,74 @@
+:host {
+  display: contents;
+}
+
+.pieza {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+svg {
+  display: block;
+  overflow: visible;
+}
+
+.novio {
+  position: relative;
+  width: 42px;
+  margin-left: -21px;
+
+  .trono {
+    position: absolute;
+    left: 1px;
+    top: 4px;
+    overflow: visible;
+  }
+  .recorte {
+    position: relative;
+    width: 42px;
+    height: 66px;
+    overflow: hidden;
+  }
+  hq-character {
+    width: 42px;
+    display: block;
+  }
+}
+
+.trono-respaldo { fill: var(--c-dorado); stroke: color-mix(in oklab, var(--c-dorado) 60%, var(--c-chocolate)); stroke-width: 1; }
+.trono-cojin { fill: var(--c-rosa); }
+
+.sombra { fill: color-mix(in oklab, var(--c-chocolate) 20%, transparent); }
+.mantel { fill: var(--c-blanco); stroke: var(--c-dorado); stroke-width: 1.4; }
+.mantel-frente { fill: var(--c-marfil); stroke: var(--c-dorado); stroke-width: 1; }
+.festón { fill: none; stroke: var(--c-dorado); stroke-width: 1.6; }
+.monograma { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 15px; fill: var(--c-borgona); }
+.rosa { fill: var(--c-borgona); stroke: color-mix(in oklab, var(--c-borgona) 60%, black); stroke-width: 0.7; }
+.rosa--b { fill: var(--c-rosa); }
+.rosa--c { fill: color-mix(in oklab, var(--c-borgona) 65%, var(--c-rosa)); }
+.poste { fill: none; stroke: var(--c-dorado); stroke-width: 4; stroke-linecap: round; }
+.arco { fill: none; stroke: var(--c-dorado); stroke-width: 5; }
+.velo { fill: color-mix(in oklab, var(--c-blanco) 75%, transparent); stroke: color-mix(in oklab, var(--c-dorado) 40%, transparent); stroke-width: 0.6; }
+.medallon { fill: var(--c-borgona); stroke: var(--c-dorado); stroke-width: 2.4; }
+.medallon-texto { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 13px; fill: var(--c-marfil); }
+.vela { fill: var(--c-blanco); stroke: color-mix(in oklab, var(--c-dorado) 60%, transparent); stroke-width: 0.6; }
+.llama { fill: var(--c-dorado); }
+.halo { fill: color-mix(in oklab, var(--c-dorado) 22%, transparent); }
+.piso { fill: var(--c-blanco); stroke: color-mix(in oklab, var(--c-dorado) 70%, var(--c-marfil)); stroke-width: 1; }
+.cinta { stroke: var(--c-rosa); stroke-width: 2.4; }
+.topper { stroke: var(--c-dorado); stroke-width: 1.6; fill: none; }
+.caja-d { fill: color-mix(in oklab, var(--c-chocolate) 88%, black); }
+.caja-i { fill: var(--c-chocolate); }
+.caja-i.dorado { fill: color-mix(in oklab, var(--c-chocolate) 55%, var(--c-dorado)); }
+.caja-sup { fill: color-mix(in oklab, var(--c-chocolate) 70%, var(--c-marfil)); }
+.caja-sup.marmol { fill: var(--c-marfil); stroke: var(--c-dorado); stroke-width: 1; }
+.altavoz { fill: color-mix(in oklab, var(--c-chocolate) 60%, black); stroke: var(--c-dorado); stroke-width: 0.8; }
+.plato-dj { fill: color-mix(in oklab, var(--c-chocolate) 40%, black); stroke: var(--c-dorado); stroke-width: 1; }
+.nota { fill: none; stroke: var(--c-dorado); stroke-width: 1.6; }
+.copa { fill: color-mix(in oklab, var(--c-blanco) 60%, transparent); stroke: color-mix(in oklab, var(--c-chocolate) 50%, transparent); stroke-width: 0.7; }
+.urna { fill: var(--c-dorado); stroke: color-mix(in oklab, var(--c-dorado) 60%, var(--c-chocolate)); stroke-width: 0.8; }
+.urna-borde { fill: color-mix(in oklab, var(--c-dorado) 80%, var(--c-blanco)); }

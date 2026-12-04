@@ -1,0 +1,27 @@
+<section class="contenedor proto">
+  <h1>Prototipo de rendimiento del salón</h1>
+  <p class="nota">
+    Evaluación técnica interna de la Fase 05: no forma parte de la experiencia. Cada prueba dibuja 8 mesas, 48 sillas,
+    42 personajes (40 invitados y los novios) y 60 adornos, hace caminar a todos los personajes, mueve y acerca la cámara
+    durante 6 segundos y mide el tiempo entre fotogramas con <code>requestAnimationFrame</code>.
+  </p>
+  <div class="acciones">
+    <button type="button" class="btn btn--primario btn--compacto" (click)="run('svg')" [disabled]="running()">Medir: SVG único</button>
+    <button type="button" class="btn btn--primario btn--compacto" (click)="run('hibrido')" [disabled]="running()">Medir: híbrido SVG + DOM</button>
+    @if (running(); as m) { <span role="status">Midiendo «{{ m }}»…</span> }
+  </div>
+  @if (results().length) {
+    <table class="resultados">
+      <thead><tr><th>Modo</th><th>Fotogramas</th><th>FPS medio</th><th>ms medio</th><th>ms p95</th><th>ms máx.</th><th>&gt; 50 ms</th><th>Montaje (ms)</th><th>Selección</th></tr></thead>
+      <tbody>
+        @for (r of results(); track $index) {
+          <tr><td>{{ r.mode }}</td><td>{{ r.frames }}</td><td>{{ r.fps.toFixed(1) }}</td><td>{{ r.avg.toFixed(1) }}</td><td>{{ r.p95.toFixed(1) }}</td><td>{{ r.max.toFixed(1) }}</td><td>{{ r.largos }}</td><td>{{ r.montaje.toFixed(0) }}</td><td>{{ r.seleccion }}</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+  <div #stage class="escenario"></div>
+  <div #sprites class="sprites" aria-hidden="true">
+    @for (a of appearances; track $index) { <hq-character [appearance]="a" pose="cuerpo" /> }
+  </div>
+</section>

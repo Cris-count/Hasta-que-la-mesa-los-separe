@@ -1,0 +1,314 @@
+<div class="contenedor pagina">
+  <header class="cabecera">
+    <p class="t-formula">Fase 01 · Referencia viva</p>
+    <h1>Romance y caos</h1>
+    <p class="t-lead">
+      El sistema de diseño de «Hasta que la mesa los separe»: la elegancia de una invitación de boda frente al caos
+      de cuarenta invitados. Todo lo que aparece aquí sale de los mismos tokens y componentes que usa la aplicación.
+    </p>
+  </header>
+
+  <div class="disposicion">
+    <nav class="indice" aria-label="Secciones del sistema de diseño">
+      <ol>
+        <li><a routerLink="." fragment="identidad">Identidad</a></li>
+        <li><a routerLink="." fragment="color">Color</a></li>
+        <li><a routerLink="." fragment="tipografia">Tipografía</a></li>
+        <li><a routerLink="." fragment="iconos">Iconografía</a></li>
+        <li><a routerLink="." fragment="botones">Botones</a></li>
+        <li><a routerLink="." fragment="formularios">Formularios</a></li>
+        <li><a routerLink="." fragment="estados">Estados</a></li>
+        <li><a routerLink="." fragment="papeleria">Papelería</a></li>
+        <li><a routerLink="." fragment="personajes">Personajes</a></li>
+        <li><a routerLink="." fragment="movimiento">Movimiento</a></li>
+      </ol>
+    </nav>
+
+    <div class="secciones">
+      <!-- Identidad -->
+      <section id="identidad" class="seccion" aria-labelledby="t-identidad">
+        <h2 id="t-identidad">Identidad</h2>
+        <p class="descripcion">
+          El monograma convierte los dos anillos entrelazados en el centro de una mesa redonda con seis puestos: el
+          matrimonio y la organización de los invitados en una sola marca.
+        </p>
+        <div class="identidad">
+          <figure class="muestra muestra--centrada">
+            <hq-monogram [size]="168" />
+            <figcaption>Sello de lacre · portada e invitaciones</figcaption>
+          </figure>
+          <figure class="muestra muestra--centrada">
+            <hq-monogram variant="emblema" [size]="120" />
+            <figcaption>Emblema lineal · cabecera y pie</figcaption>
+          </figure>
+          <figure class="muestra muestra--centrada">
+            <div class="ornamentos">
+              <hq-ornament variant="divisor" />
+              <div class="ornamentos__fila">
+                <hq-ornament variant="rosa" />
+                <hq-ornament variant="esquina" />
+              </div>
+            </div>
+            <figcaption>Separador floral, rosa borgoña y esquina de marco</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Color -->
+      <section id="color" class="seccion" aria-labelledby="t-color">
+        <h2 id="t-color">Color</h2>
+        <p class="descripcion">
+          Paleta cerrada. Los tonos intermedios se obtienen mezclando estos valores con <code>color-mix()</code>; no
+          se introducen colores nuevos. El dorado y el rosa no alcanzan contraste de texto sobre claro: se reservan a
+          ornamentos y superficies.
+        </p>
+        <h3 class="subtitulo">Principales</h3>
+        <ul class="muestras-color">
+          @for (s of principal; track s.token) {
+            <li class="color">
+              <span class="color__muestra" [style.background]="'var(' + s.token + ')'"></span>
+              <span class="color__nombre">{{ s.name }}</span>
+              <code class="color__hex">{{ s.hex }} · {{ s.token }}</code>
+              <span class="color__uso">{{ s.use }}</span>
+            </li>
+          }
+        </ul>
+        <h3 class="subtitulo">Semánticos del algoritmo</h3>
+        <ul class="muestras-color">
+          @for (s of semantica; track s.token) {
+            <li class="color">
+              <span class="color__muestra" [style.background]="'var(' + s.token + ')'"></span>
+              <span class="color__nombre">{{ s.name }}</span>
+              <code class="color__hex">{{ s.hex }} · {{ s.token }}</code>
+              <span class="color__uso">{{ s.use }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <!-- Tipografía -->
+      <section id="tipografia" class="seccion" aria-labelledby="t-tipografia">
+        <h2 id="t-tipografia">Tipografía</h2>
+        <div class="especimenes">
+          <div class="especimen">
+            <p class="especimen__meta">Cormorant Garamond · títulos, personajes, textos editoriales</p>
+            <p class="t-display">Hasta que la mesa</p>
+            <p class="t-formula">tienen el honor de invitarle a organizar su boda</p>
+          </div>
+          <div class="especimen">
+            <p class="especimen__meta">DM Sans · interfaz, formularios, botones y navegación</p>
+            <p class="t-lead">Cada mesa tiene una capacidad máxima configurable.</p>
+            <p>Dos invitados con un conflicto normal no pueden compartir mesa. Con un conflicto grave tampoco pueden ocupar mesas vecinas.</p>
+          </div>
+          <div class="especimen">
+            <p class="especimen__meta">JetBrains Mono · código Java, registros y estructuras de datos</p>
+<pre><code>if (esValido(sol, pos, mesa)) &#123;
+    sol[pos] = mesa;
+    backtracking(sol, pos + 1);
+    sol[pos] = -1; // deshacer
+&#125;</code></pre>
+          </div>
+          <dl class="escala">
+            <div><dt>Display</dt><dd style="font-size: var(--fs-display)">Aa</dd></div>
+            <div><dt>3xl</dt><dd style="font-size: var(--fs-3xl)">Aa</dd></div>
+            <div><dt>2xl · 41</dt><dd style="font-size: var(--fs-2xl)">Aa</dd></div>
+            <div><dt>xl · 33</dt><dd style="font-size: var(--fs-xl)">Aa</dd></div>
+            <div><dt>lg · 26</dt><dd style="font-size: var(--fs-lg)">Aa</dd></div>
+            <div><dt>md · 21</dt><dd style="font-size: var(--fs-md)">Aa</dd></div>
+            <div><dt>base · 17</dt><dd style="font-size: var(--fs-base)">Aa</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Iconografía -->
+      <section id="iconos" class="seccion" aria-labelledby="t-iconos">
+        <h2 id="t-iconos">Iconografía</h2>
+        <p class="descripcion">Dibujada para el proyecto: retícula de 24 px, trazo de 1,6 y extremos redondeados. Sin emojis.</p>
+        <ul class="iconos">
+          @for (name of icons; track name) {
+            <li>
+              <hq-icon [name]="name" [size]="26" />
+              <span>{{ name }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <!-- Botones -->
+      <section id="botones" class="seccion" aria-labelledby="t-botones">
+        <h2 id="t-botones">Botones</h2>
+        <p class="descripcion">
+          Radio mínimo y filete dorado interior, como un sello grabado. Las muestras de esta sección no ejecutan
+          acciones. Un control que aún no está conectado al motor se dibuja con borde discontinuo y lo dice.
+        </p>
+        <div class="muestra muestra--fila" aria-label="Muestras de botones sin acción">
+          <button type="button" class="btn btn--primario">
+            <hq-icon name="conflicto" [size]="18" />
+            Descubre el caos familiar
+          </button>
+          <button type="button" class="btn btn--secundario">
+            <hq-icon name="arbol" [size]="18" />
+            Aprende cómo funciona
+          </button>
+          <button type="button" class="btn btn--sutil">Ver expediente</button>
+          <button type="button" class="btn btn--primario btn--compacto">
+            <hq-icon name="agregar" [size]="16" />
+            Agregar invitado
+          </button>
+        </div>
+        <div class="muestra muestra--fila">
+          <button type="button" class="btn" aria-disabled="true" aria-describedby="nota-no-conectado">
+            <hq-icon name="reproducir" [size]="18" />
+            Ejecutar backtracking
+          </button>
+          <hq-state-badge state="no-conectado" />
+          <p class="t-nota" id="nota-no-conectado">Disponible cuando se conecte el motor Java mediante la API REST.</p>
+        </div>
+      </section>
+
+      <!-- Formularios -->
+      <section id="formularios" class="seccion" aria-labelledby="t-formularios">
+        <h2 id="t-formularios">Formularios</h2>
+        <p class="descripcion">Campos con línea dorada inferior, como una tarjeta de confirmación. Los errores dicen qué pasó y cómo resolverlo.</p>
+        <div class="formulario muestra">
+          <div class="campo">
+            <label class="campo__etiqueta" for="ds-nombre">Nombre del invitado</label>
+            <input
+              id="ds-nombre"
+              class="control"
+              placeholder="Por ejemplo, Cristina"
+              [value]="nombre()"
+              (input)="nombre.set($any($event.target).value)"
+              (blur)="nombreTocado.set(true)"
+              [attr.aria-invalid]="nombreTocado() && !nombre().trim()"
+              aria-describedby="ds-nombre-ayuda ds-nombre-error"
+            />
+            <span class="campo__ayuda" id="ds-nombre-ayuda">Así aparecerá en su tarjeta de mesa.</span>
+            @if (nombreTocado() && !nombre().trim()) {
+              <span class="campo__error" id="ds-nombre-error">
+                <hq-icon name="info" [size]="15" /> Escribe un nombre para poder sentarlo.
+              </span>
+            }
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="ds-familia">Familia</label>
+            <select id="ds-familia" class="control">
+              <option>Familia de la novia</option>
+              <option>Familia del novio</option>
+            </select>
+          </div>
+          <div class="campo campo--ancho">
+            <label class="campo__etiqueta" for="ds-historia">Historia personal</label>
+            <textarea id="ds-historia" class="control" placeholder="Antigua amante de Roberto..."></textarea>
+          </div>
+          <fieldset class="campo campo--ancho grupo">
+            <legend class="campo__etiqueta">Gravedad del conflicto</legend>
+            <label class="opcion"><input type="radio" name="ds-gravedad" checked /> Normal: no comparten mesa</label>
+            <label class="opcion"><input type="radio" name="ds-gravedad" /> Grave: tampoco mesas vecinas</label>
+            <label class="opcion"><input type="checkbox" checked /> Debe mantenerse lejos de los novios</label>
+          </fieldset>
+          <div class="campo campo--ancho">
+            <span class="campo__etiqueta">Validación de restricciones contradictorias</span>
+            <div class="alerta" role="note">
+              <hq-icon name="conflicto" [size]="20" />
+              <p>
+                <strong>Restricciones contradictorias.</strong> Sofía debe compartir mesa con Camila y a la vez la
+                marcaste como incompatible con ella. Quita una de las dos para continuar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estados -->
+      <section id="estados" class="seccion" aria-labelledby="t-estados">
+        <h2 id="t-estados">Estados</h2>
+        <p class="descripcion">Cada estado combina icono, texto y color: nunca depende solo del color.</p>
+        <div class="estados">
+          @for (s of states; track s) {
+            <hq-state-badge [state]="s" />
+          }
+        </div>
+        <ul class="lineas">
+          <li><svg viewBox="0 0 80 8" aria-hidden="true"><line x1="0" y1="4" x2="80" y2="4" class="linea linea--union" /></svg> Unión obligatoria</li>
+          <li><svg viewBox="0 0 80 8" aria-hidden="true"><line x1="0" y1="4" x2="80" y2="4" class="linea linea--conflicto" /></svg> Incompatibilidad</li>
+          <li><svg viewBox="0 0 80 8" aria-hidden="true"><line x1="0" y1="4" x2="80" y2="4" class="linea linea--grave" /></svg> Conflicto grave</li>
+          <li><svg viewBox="0 0 80 8" aria-hidden="true"><line x1="0" y1="4" x2="80" y2="4" class="linea linea--parentesco" /></svg> Parentesco informativo</li>
+        </ul>
+      </section>
+
+      <!-- Papelería -->
+      <section id="papeleria" class="seccion" aria-labelledby="t-papeleria">
+        <h2 id="t-papeleria">Papelería</h2>
+        <p class="descripcion">
+          En lugar de tarjetas genéricas, la interfaz usa objetos de boda: tarjetas de mesa para las cifras y marcos de
+          invitación para los contenidos principales.
+        </p>
+        <div class="papeleria">
+          <div class="muestra muestra--fila">
+            <hq-escort-card value="40" label="invitados" note="de dos familias" [tilt]="-2" />
+            <hq-escort-card value="Mesa 3" label="Roberto" note="tarjeta de invitado" [tilt]="1.5" />
+          </div>
+          <hq-frame class="marco-muestra">
+            <p class="t-formula">Marco de invitación</p>
+            <p>Filete dorado doble, esquinas ornamentadas y papel blanco cálido.</p>
+          </hq-frame>
+        </div>
+      </section>
+
+      <!-- Personajes -->
+      <section id="personajes" class="seccion" aria-labelledby="t-personajes">
+        <h2 id="t-personajes">Personajes</h2>
+        <p class="descripcion">
+          Ilustraciones provisionales en SVG, generadas a partir de los datos de cada invitado. Mantienen una sola
+          dirección artística (cabeza grande, sombreado suave, vestuario de gala) y podrán sustituirse por las
+          ilustraciones definitivas sin cambiar los componentes.
+        </p>
+        <h3 class="subtitulo">Expresiones · {{ model.name }}, {{ model.relation.toLowerCase() }}</h3>
+        <ul class="expresiones">
+          @for (e of expressions; track e) {
+            <li>
+              <div class="retrato"><hq-character [appearance]="model.appearance" [expression]="e" [name]="model.name" /></div>
+              <span>{{ expressionLabel[e] }}</span>
+            </li>
+          }
+        </ul>
+        <div class="personajes">
+          <div class="novios-muestra">
+            @for (c of couple; track c.key) {
+              <figure>
+                <hq-character [appearance]="c.appearance" [expression]="c.mood" pose="cuerpo" [name]="c.name" />
+                <figcaption><strong>{{ c.name }}</strong> {{ c.description }}</figcaption>
+              </figure>
+            }
+          </div>
+          <ul class="avatares">
+            @for (g of sample; track g.id) {
+              <li>
+                <div class="retrato retrato--pequeno"><hq-character [appearance]="g.appearance" [expression]="g.mood" [name]="g.name" /></div>
+                <span><strong>{{ g.name }}</strong> · {{ g.relation }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Movimiento -->
+      <section id="movimiento" class="seccion" aria-labelledby="t-movimiento">
+        <h2 id="t-movimiento">Movimiento</h2>
+        <p class="descripcion">
+          El movimiento cuenta algo: la entrada de la invitación, un invitado que llega, una poda o un retroceso. Con
+          «reducir movimiento» activado en el sistema, todas las animaciones se desactivan.
+        </p>
+        <dl class="tokens-movimiento">
+          <div><dt>--ease-elegante</dt><dd>Entradas y transiciones de interfaz</dd></div>
+          <div><dt>--ease-teatral</dt><dd>Personajes, sellos y tarjetas: un pequeño rebote</dd></div>
+          <div><dt>--dur-rapida · 160 ms</dt><dd>Cambios de estado de controles</dd></div>
+          <div><dt>--dur-media · 320 ms</dt><dd>Menús y paneles</dd></div>
+          <div><dt>--dur-lenta · 700 ms</dt><dd>Apariciones de contenido</dd></div>
+          <div><dt>Telón entre actos · 1,5 s</dt><dd>Solo al cambiar de acto</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</div>

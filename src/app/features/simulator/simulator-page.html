@@ -1,0 +1,111 @@
+<div class="pagina">
+  <header class="portada">
+    <p class="acto">Acto III · Que comience el caos</p>
+    <h1>Panel del simulador</h1>
+    <p class="entrada">
+      Agrega o retira invitados, cambia las restricciones y pide al motor de backtracking en Java una distribución.
+      Cada número de esta página viene de la API; si el motor no responde, se dice.
+    </p>
+    <div class="modo" role="radiogroup" aria-label="Modo de trabajo">
+      <label class="opcion"><input type="radio" name="modo" [checked]="mode() === 'simulacion'" (change)="mode.set('simulacion')" /> Simulación: resultados y cambios</label>
+      <label class="opcion"><input type="radio" name="modo" [checked]="mode() === 'educativo'" (change)="mode.set('educativo')" /> Educativo: además, la traza paso a paso</label>
+    </div>
+  </header>
+
+  @if (notice(); as n) {
+    <div class="aviso" role="status">
+      <p>{{ n.text }}</p>
+      @for (w of n.warnings; track w) { <p class="aviso__extra">{{ w }}</p> }
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="notice.set(null)">Cerrar aviso</button>
+    </div>
+  }
+
+  <div class="rejilla">
+    <section class="invitados" aria-labelledby="titulo-invitados">
+      <div class="invitados__cabecera">
+        <h2 id="titulo-invitados">Invitados <span class="cuenta">{{ data.guests().length }}</span></h2>
+        <button type="button" class="btn btn--primario btn--compacto" (click)="openCreate()">Agregar invitado</button>
+      </div>
+
+      <div class="sorpresas">
+        <p>Llegadas inesperadas del enunciado:</p>
+        @for (s of data.surprises; track s.key) {
+          <button type="button" class="btn btn--secundario btn--compacto" [disabled]="data.surpriseAdded(s.key)" (click)="openSurprise(s.key)">
+            {{ data.surpriseAdded(s.key) ? s.name + ' ya llegó' : 'Llega ' + s.name }}
+          </button>
+        }
+      </div>
+
+      @if (sinMesa().length) {
+        <p class="pendientes"><strong>{{ sinMesa().length }}</strong> invitado(s) sin mesa en la distribución vigente:
+          @for (g of sinMesa(); track g.id; let last = $last) { {{ g.name }}{{ last ? '.' : ', ' }} }
+        </p>
+      }
+
+      <label class="buscar">
+        <span class="sr">Buscar invitado</span>
+        <input class="control" type="search" placeholder="Buscar por nombre o parentesco" [value]="query()" (input)="query.set($any($event.target).value)" />
+      </label>
+
+      <ul class="lista">
+        @for (g of guests(); track g.id) {
+          <li class="invitado" [class.invitado--nuevo]="g.origin === 'agregado'">
+            <span class="invitado__id">{{ g.id }}</span>
+            <span class="invitado__texto">
+              <strong>{{ g.name }}</strong>
+              @if (g.nickname) { <em>«{{ g.nickname }}»</em> }
+              <small>{{ g.relation }}{{ g.isMinor ? ' · menor' : '' }}{{ g.origin === 'agregado' ? ' · agregado' : '' }}</small>
+            </span>
+            <span class="invitado__mesa">{{ tableOf(g.id) }}</span>
+            <span class="invitado__acciones">
+              <button type="button" class="btn btn--sutil btn--compacto" (click)="openEdit(g.id)" [attr.aria-label]="'Editar a ' + g.name">Editar</button>
+              <button type="button" class="btn btn--sutil btn--compacto" (click)="remove(g.id)" [attr.aria-label]="(confirmRemove() === g.id ? 'Confirmar retirar a ' : 'Retirar a ') + g.name">
+                {{ confirmRemove() === g.id ? '¿Seguro? Retirar' : 'Retirar' }}
+              </button>
+            </span>
+          </li>
+        } @empty {
+          <li class="vacio">Nadie coincide con la búsqueda.</li>
+        }
+      </ul>
+
+      <p class="restaurar">
+        @if (data.modified()) { Los datos tienen cambios respecto al enunciado y se guardan en este navegador. }
+        <button type="button" class="btn btn--sutil btn--compacto" (click)="reset()">{{ confirmReset() ? '¿Seguro? Volver al caso inicial' : 'Volver al caso inicial' }}</button>
+      </p>
+    </section>
+
+    <div class="motor">
+      <hq-engine-panel />
+      <p class="enlaces">
+        <a routerLink="/salon">Ver la distribución en el salón</a> ·
+        <a routerLink="/resultados">Ver antes y después</a>
+      </p>
+    </div>
+  </div>
+
+  @if (form(); as f) {
+    <div id="formulario-invitado" class="formulario">
+      @switch (f.mode) {
+        @case ('crear') {
+          @for (k of [f.key]; track k) {
+            <hq-guest-form [preset]="f.preset" (done)="formDone($event)" (cancel)="form.set(null)" />
+          }
+        }
+        @case ('editar') {
+          @for (k of [f.key]; track k) {
+            <hq-guest-form [editId]="f.id" (done)="formDone($event)" (cancel)="form.set(null)" />
+          }
+        }
+      }
+    </div>
+  }
+
+  <hq-restrictions-panel class="bloque" />
+
+  <hq-comparison-view class="bloque" />
+
+  @if (mode() === 'educativo') {
+    <hq-trace-view class="bloque" />
+  }
+</div>

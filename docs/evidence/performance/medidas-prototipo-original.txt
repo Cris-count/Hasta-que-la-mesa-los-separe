@@ -1,0 +1,9 @@
+Medición prototipo /salon/prototipo — 2026-12-03, panel de navegador de la app (Chromium 156, Windows 11, 16 hilos lógicos, dpr 1.25, ventana 746x718, escenario 678x501), servidor de desarrollo (ng serve, no build prod). 6 s por corrida, cámara entre ajustar y 2.5x + paneo, 42 personajes caminando.
+Ronda válida (tras corregir encuadre, salón completo visible):
+svg 335 55.8 17.9 33.3 41.7 0 5 correcta
+hibrido 273 45.5 22.0 33.4 37.6 0 7 correcta
+svg 341 56.8 17.6 20.8 37.6 0 4 correcta
+hibrido 335 55.6 18.0 21.0 38.4 0 4 correcta
+svg 350 58.2 17.2 19.7 37.5 0 5 correcta
+hibrido 349 58.1 17.2 19.2 36.5 0 5 correcta
+Rondas previas descartadas: encuadre erróneo (solo una esquina visible).

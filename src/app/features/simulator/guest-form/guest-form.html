@@ -1,0 +1,174 @@
+<form class="tarjeta" (submit)="submit($event)" [attr.aria-labelledby]="'titulo-formulario'">
+  <header class="tarjeta__cabecera">
+    <p class="tarjeta__aviso">Tenemos un pequeño problema...</p>
+    <h3 id="titulo-formulario">{{ editing() ? 'Editar a ' + name() : 'Llegó alguien que no estaba en la lista' }}</h3>
+  </header>
+
+  <div class="tarjeta__cuerpo">
+    <div class="retrato" aria-hidden="true">
+      <hq-character [appearance]="appearance()" [expression]="mood()" pose="cuerpo" [name]="name()" />
+    </div>
+
+    <div class="campos">
+      <div class="fila">
+        <label class="campo">
+          <span class="campo__etiqueta">Nombre</span>
+          <input class="control" required [value]="name()" (input)="name.set(value($event))" autocomplete="off" />
+        </label>
+        <label class="campo">
+          <span class="campo__etiqueta">Apodo <span class="opcional">(opcional)</span></span>
+          <input class="control" [value]="nickname()" (input)="nickname.set(value($event))" autocomplete="off" />
+        </label>
+      </div>
+      <div class="fila">
+        <label class="campo">
+          <span class="campo__etiqueta">Parentesco o relación</span>
+          <input class="control" required [value]="relation()" (input)="relation.set(value($event))" placeholder="Prima lejana, amiga del novio…" />
+        </label>
+        <label class="campo">
+          <span class="campo__etiqueta">Familia</span>
+          <select class="control" [value]="family()" (change)="family.set($any(value($event)))">
+            @for (f of families; track f[0]) {
+              <option [value]="f[0]" [selected]="f[0] === family()">{{ f[1] }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <label class="campo">
+        <span class="campo__etiqueta">Historia</span>
+        <textarea class="control" rows="3" [value]="story()" (input)="story.set(value($event))" placeholder="¿Por qué su llegada complica la distribución?"></textarea>
+      </label>
+
+      <fieldset class="grupo">
+        <legend>Apariencia y expresión</legend>
+        <div class="rejilla">
+          <label class="campo"><span class="campo__etiqueta">Edad</span>
+            <select class="control" (change)="setAppearance('age', $any(value($event)))">
+              @for (a of ages; track a[0]) { <option [value]="a[0]" [selected]="a[0] === appearance().age">{{ a[1] }}</option> }
+            </select>
+          </label>
+          <label class="campo"><span class="campo__etiqueta">Tono de piel</span>
+            <select class="control" (change)="setAppearance('skin', $any(+value($event)))">
+              @for (s of skins; track s) { <option [value]="s" [selected]="s === appearance().skin">Tono {{ s }}</option> }
+            </select>
+          </label>
+          <label class="campo"><span class="campo__etiqueta">Cabello</span>
+            <select class="control" (change)="setAppearance('hair', $any(value($event)))">
+              @for (h of hairs; track h) { <option [value]="h" [selected]="h === appearance().hair">{{ h }}</option> }
+            </select>
+          </label>
+          <label class="campo"><span class="campo__etiqueta">Color de cabello</span>
+            <select class="control" (change)="setAppearance('hairColor', $any(value($event)))">
+              @for (h of hairColors; track h) { <option [value]="h" [selected]="h === appearance().hairColor">{{ h }}</option> }
+            </select>
+          </label>
+          <label class="campo"><span class="campo__etiqueta">Vestuario</span>
+            <select class="control" (change)="setAppearance('outfit', $any(value($event)))">
+              @for (o of outfits; track o) { <option [value]="o" [selected]="o === appearance().outfit">{{ o }}</option> }
+            </select>
+          </label>
+          <label class="campo"><span class="campo__etiqueta">Color del vestuario</span>
+            <select class="control" (change)="setAppearance('outfitColor', $any(value($event)))">
+              @for (o of outfitColors; track o) { <option [value]="o" [selected]="o === appearance().outfitColor">{{ o }}</option> }
+            </select>
+          </label>
+          <label class="campo"><span class="campo__etiqueta">Expresión</span>
+            <select class="control" (change)="mood.set($any(value($event)))">
+              @for (x of expressions; track x.id) { <option [value]="x.id" [selected]="x.id === mood()">{{ x.label }}</option> }
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Edad legal</legend>
+        <label class="opcion">
+          <input type="checkbox" [checked]="isMinor()" (change)="isMinor.set(checked($event))" />
+          Es menor de edad
+        </label>
+        @if (isMinor() && !editing()) {
+          <label class="campo">
+            <span class="campo__etiqueta">Adulto responsable (se sentarán juntos)</span>
+            <select class="control" (change)="responsible.set(num($event))">
+              <option value="" [selected]="responsible() === null">Elige un adulto…</option>
+              @for (g of adults(); track g.id) { <option [value]="g.id" [selected]="g.id === responsible()">{{ g.name }} · {{ g.relation }}</option> }
+            </select>
+          </label>
+        }
+      </fieldset>
+
+      @if (!editing()) {
+        <fieldset class="grupo">
+          <legend>Conflictos <span class="cuenta">{{ conflicts().length }}</span></legend>
+          <p class="ayuda">Normal: no comparten mesa. Grave: tampoco ocupan mesas vecinas. Los conflictos son simétricos.</p>
+          @for (c of conflicts(); track $index; let i = $index) {
+            <div class="renglon">
+              <select class="control" aria-label="Persona en conflicto" (change)="patchConflict(i, { with: num($event) })">
+                <option value="" [selected]="c.with === null">¿Con quién?</option>
+                @for (g of others(); track g.id) { <option [value]="g.id" [selected]="g.id === c.with">{{ g.name }}</option> }
+              </select>
+              <select class="control corto" aria-label="Gravedad" (change)="patchConflict(i, { severity: $any(value($event)) })">
+                <option value="normal" [selected]="c.severity === 'normal'">Normal</option>
+                <option value="grave" [selected]="c.severity === 'grave'">Grave</option>
+              </select>
+              <input class="control" aria-label="Motivo del conflicto" placeholder="Motivo" [value]="c.reason" (input)="patchConflict(i, { reason: value($event) })" />
+              <button type="button" class="btn btn--sutil btn--compacto" (click)="removeConflict(i)">Quitar</button>
+            </div>
+          }
+          <button type="button" class="btn btn--secundario btn--compacto" (click)="addConflict()">Agregar conflicto</button>
+        </fieldset>
+
+        <fieldset class="grupo">
+          <legend>Uniones obligatorias <span class="cuenta">{{ unions().length }}</span></legend>
+          <p class="ayuda">Deben compartir mesa.</p>
+          @for (u of unions(); track $index; let i = $index) {
+            <div class="renglon">
+              <select class="control" aria-label="Persona unida" (change)="patchUnion(i, { with: num($event) })">
+                <option value="" [selected]="u.with === null">¿Con quién?</option>
+                @for (g of others(); track g.id) { <option [value]="g.id" [selected]="g.id === u.with">{{ g.name }}</option> }
+              </select>
+              <select class="control corto" aria-label="Tipo de unión" (change)="patchUnion(i, { kind: $any(value($event)) })">
+                <option value="pareja" [selected]="u.kind === 'pareja'">Pareja</option>
+                <option value="familia" [selected]="u.kind === 'familia'">Familia</option>
+                <option value="menor" [selected]="u.kind === 'menor'">Menor</option>
+              </select>
+              <input class="control" aria-label="Motivo de la unión" placeholder="Motivo" [value]="u.reason" (input)="patchUnion(i, { reason: value($event) })" />
+              <button type="button" class="btn btn--sutil btn--compacto" (click)="removeUnion(i)">Quitar</button>
+            </div>
+          }
+          <button type="button" class="btn btn--secundario btn--compacto" (click)="addUnion()">Agregar unión</button>
+        </fieldset>
+
+        <fieldset class="grupo">
+          <legend>Reglas de ubicación <span class="cuenta">{{ rules().length }}</span></legend>
+          <p class="ayuda">«Solo en» obliga a sentarse en esa zona; «evitar» la prohíbe.</p>
+          @for (r of rules(); track $index; let i = $index) {
+            <div class="renglon">
+              <select class="control corto" aria-label="Modo" (change)="patchRule(i, { mode: $any(value($event)) })">
+                <option value="evitar" [selected]="r.mode === 'evitar'">Evitar</option>
+                <option value="preferir" [selected]="r.mode === 'preferir'">Solo en</option>
+              </select>
+              <select class="control" aria-label="Zona" (change)="patchRule(i, { zone: $any(value($event)) })">
+                @for (z of zones; track z[0]) { <option [value]="z[0]" [selected]="z[0] === r.zone">{{ z[1] }}</option> }
+              </select>
+              <input class="control" aria-label="Motivo de la regla" placeholder="Motivo" [value]="r.reason" (input)="patchRule(i, { reason: value($event) })" />
+              <button type="button" class="btn btn--sutil btn--compacto" (click)="removeRule(i)">Quitar</button>
+            </div>
+          }
+          <button type="button" class="btn btn--secundario btn--compacto" (click)="addRule()">Agregar regla</button>
+        </fieldset>
+      }
+
+      @if (errors().length) {
+        <ul class="errores" role="alert">
+          @for (e of errors(); track e) { <li class="campo__error">{{ e }}</li> }
+        </ul>
+      }
+
+      <div class="acciones">
+        <button type="submit" class="btn btn--primario">{{ editing() ? 'Guardar cambios' : 'Agregar a la boda' }}</button>
+        <button type="button" class="btn btn--sutil" (click)="cancel.emit()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</form>

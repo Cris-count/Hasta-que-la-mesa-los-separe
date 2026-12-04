@@ -1,0 +1,103 @@
+@let s = shapes();
+@for (p of pieces(); track track(p)) {
+  <div class="pieza" [attr.data-pieza]="p.kind" [style.transform]="'translate(' + p.x + 'px,' + p.y + 'px)'" [style.z-index]="p.z">
+    @switch (p.kind) {
+      @case ('novio') {
+        <div class="novio" [style.margin-top.px]="-84 - s.zDais">
+          <svg class="trono" width="40" height="70" viewBox="-20 -66 40 70" aria-hidden="true">
+            <path class="trono-respaldo" d="M-15,-14 L-15,-52 Q0,-66 15,-52 L15,-14 Z" />
+            <path class="trono-cojin" d="M-10,-18 L-10,-48 Q0,-57 10,-48 L10,-18 Z" />
+          </svg>
+          <div class="recorte">
+            <hq-character pose="cuerpo" [appearance]="couple[p.data!].appearance" expression="feliz" [name]="couple[p.data!].name" />
+          </div>
+        </div>
+      }
+      @default {
+        <svg width="1" height="1" aria-hidden="true" focusable="false">
+          @switch (p.kind) {
+            @case ('mesa-novios') {
+              <polygon class="mantel-frente" [attr.points]="s.head.front" />
+              <polygon class="mantel" [attr.points]="s.head.top" />
+              <!-- Guirnalda de rosas sobre el borde frontal -->
+              @for (i of [-56, -40, -24, -8, 8, 24, 40, 56]; track i) {
+                <circle class="rosa" [class.rosa--b]="i % 16 === 0" [attr.cx]="i" [attr.cy]="-40 - s.zDais + 12" r="4.4" />
+              }
+              <path class="festón" [attr.d]="'M-64,' + (-30 - s.zDais + 12) + ' Q-32,' + (-14 - s.zDais + 12) + ' 0,' + (-30 - s.zDais + 12) + ' Q32,' + (-14 - s.zDais + 12) + ' 64,' + (-30 - s.zDais + 12)" />
+              <text class="monograma" x="0" [attr.y]="-4 - s.zDais" text-anchor="middle">V &amp; S</text>
+            }
+            @case ('arco') {
+              <ellipse class="sombra" cx="0" cy="2" rx="92" ry="16" />
+              <path class="poste" d="M-86,0 L-86,-118 M86,0 L86,-118" />
+              <path class="arco" d="M-86,-118 A86,58 0 0 1 86,-118" />
+              <path class="velo" d="M-80,-120 Q-60,-60 -70,0 L-56,0 Q-50,-70 -30,-150 Z" />
+              <path class="velo" d="M80,-120 Q60,-60 70,0 L56,0 Q50,-70 30,-150 Z" />
+              @for (a of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; track a) {
+                <circle class="rosa" [class.rosa--b]="a % 3 === 1" [class.rosa--c]="a % 3 === 2"
+                  [attr.cx]="-86 * cos(a)" [attr.cy]="-118 - 58 * sin(a)" [attr.r]="a % 2 ? 6 : 7.5" />
+              }
+              <circle class="medallon" cx="0" cy="-182" r="17" />
+              <text class="medallon-texto" x="0" y="-177.5" text-anchor="middle">V&amp;S</text>
+            }
+            @case ('candelabro') {
+              <ellipse class="sombra" cx="0" cy="1" rx="12" ry="5" />
+              <path class="poste" d="M0,0 L0,-92 M-14,-92 Q0,-76 14,-92 M-7,-6 L7,-6" />
+              <rect class="vela" x="-16" y="-104" width="4" height="12" />
+              <rect class="vela" x="-2" y="-110" width="4" height="16" />
+              <rect class="vela" x="12" y="-104" width="4" height="12" />
+              <ellipse class="llama" cx="-14" cy="-107" rx="2" ry="3.5" />
+              <ellipse class="llama" cx="0" cy="-113" rx="2" ry="3.5" />
+              <ellipse class="llama" cx="14" cy="-107" rx="2" ry="3.5" />
+              <ellipse class="halo" cx="0" cy="-108" rx="30" ry="22" />
+            }
+            @case ('pastel') {
+              <ellipse class="sombra" cx="0" cy="2" [attr.rx]="s.cakeTable.rx" [attr.ry]="s.cakeTable.ry" />
+              <path class="mantel-frente" [attr.d]="'M' + -s.cakeTable.rx + ',-39 L' + -s.cakeTable.rx + ',0 A' + s.cakeTable.rx + ',' + s.cakeTable.ry + ' 0 0 0 ' + s.cakeTable.rx + ',0 L' + s.cakeTable.rx + ',-39 Z'" />
+              <ellipse class="mantel" cx="0" cy="-39" [attr.rx]="s.cakeTable.rx" [attr.ry]="s.cakeTable.ry" />
+              <rect class="piso" x="-20" y="-62" width="40" height="20" rx="3" />
+              <rect class="piso" x="-14" y="-80" width="28" height="18" rx="3" />
+              <rect class="piso" x="-9" y="-95" width="18" height="15" rx="3" />
+              <path class="cinta" d="M-20,-48 H20 M-14,-66 H14 M-9,-84 H9" />
+              <circle class="rosa" cx="-6" cy="-97" r="3.5" />
+              <circle class="rosa rosa--b" cx="3" cy="-99" r="3.2" />
+              <path class="topper" d="M-4,-102 L-4,-114 M4,-102 L4,-114 M-7,-114 H7" />
+            }
+            @case ('dj') {
+              @for (sp of s.spk; track $index; let i = $index) {
+                <g [attr.transform]="'translate(' + s.spkOffset[i].x + ' ' + s.spkOffset[i].y + ')'">
+                  <polygon class="caja-d" [attr.points]="sp.right" />
+                  <polygon class="caja-i" [attr.points]="sp.left" />
+                  <polygon class="caja-sup" [attr.points]="sp.top" />
+                  <circle class="altavoz" cx="-6" cy="-30" r="5.5" />
+                  <circle class="altavoz" cx="-6" cy="-56" r="3.5" />
+                </g>
+              }
+              <polygon class="caja-d" [attr.points]="s.dj.right" />
+              <polygon class="caja-i dorado" [attr.points]="s.dj.left" />
+              <polygon class="caja-sup" [attr.points]="s.dj.top" />
+              <ellipse class="plato-dj" cx="-14" cy="-58" rx="9" ry="4.5" />
+              <ellipse class="plato-dj" cx="14" cy="-58" rx="9" ry="4.5" />
+              <path class="nota" d="M-6,-30 v-10 l9,-3 v10 M-6,-30 a3,2 0 1 1 -1,0 M3,-33 a3,2 0 1 1 -1,0" />
+            }
+            @case ('servicio') {
+              <polygon class="caja-d" [attr.points]="s.bar.right" />
+              <polygon class="caja-i" [attr.points]="s.bar.left" />
+              <polygon class="caja-sup marmol" [attr.points]="s.bar.top" />
+              @for (g of s.barGlasses; track $index) {
+                <path class="copa" [attr.d]="'M' + g.x + ',' + g.y + ' v-6 m-3,-6 h6 l-1.5,6 h-3 z'" />
+              }
+            }
+            @case ('flores') {
+              <ellipse class="sombra" cx="0" cy="2" [attr.rx]="s.urn.rx + 4" [attr.ry]="s.urn.ry + 2" />
+              <path class="urna" d="M-9,0 L9,0 L6,-10 L13,-36 L-13,-36 L-6,-10 Z" />
+              <ellipse class="urna-borde" cx="0" cy="-36" rx="14" ry="4" />
+              @for (r of [[-10, -46], [0, -52], [10, -46], [-5, -58], [6, -60], [0, -42], [-14, -40], [14, -40]]; track $index; let i = $index) {
+                <circle class="rosa" [class.rosa--b]="i % 3 === 1" [class.rosa--c]="i % 3 === 2" [attr.cx]="r[0]" [attr.cy]="r[1]" r="6" />
+              }
+            }
+          }
+        </svg>
+      }
+    }
+  </div>
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "tipo": "contradictoria",
+    "estado": "SIN_SOLUCION",
+    "hallazgos": [
+      {
+        "tipo": "IMPOSIBLE",
+        "codigo": "UNION_CONTRADICTORIA",
+        "mensaje": "Roberto y Patricia deben compartir mesa (directa o indirectamente por uniones) pero tienen un conflicto.",
+        "invitados": [
+          0,
+          1
+        ]
+      },
+      {
+        "tipo": "IMPOSIBLE",
+        "codigo": "UNION_CONTRADICTORIA",
+        "mensaje": "Roberto y Fernando deben compartir mesa (directa o indirectamente por uniones) pero tienen un conflicto.",
+        "invitados": [
+          0,
+          3
+        ]
+      },
+      {
+        "tipo": "IMPOSIBLE",
+        "codigo": "UNION_CONTRADICTORIA",
+        "mensaje": "Patricia y Marcela deben compartir mesa (directa o indirectamente por uniones) pero tienen un conflicto.",
+        "invitados": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "tipo": "sinZona",
+    "estado": "SIN_SOLUCION",
+    "hallazgos": [
+      {
+        "tipo": "IMPOSIBLE",
+        "codigo": "SIN_MESA_PERMITIDA",
+        "mensaje": "El grupo de unión de Roberto no tiene ninguna mesa permitida común con capacidad suficiente.",
+        "invitados": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "tipo": "invalida",
+    "estado": "ENTRADA_INVALIDA",
+    "hallazgos": [
+      {
+        "tipo": "ERROR",
+        "codigo": "INVITADO_DUPLICADO",
+        "mensaje": "El id de invitado 0 está repetido.",
+        "invitados": [
+          0
+        ]
+      }
+    ]
+  }
+]

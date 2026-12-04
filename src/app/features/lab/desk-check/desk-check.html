@@ -1,0 +1,47 @@
+<div class="barra">
+  <p class="nota">Cada fila es una fotografía de un paso. Selecciona el número de paso para mostrarlo arriba.
+    @if (first() > 0) { Las filas sin botón son anteriores al inicio de este nivel. }</p>
+  <label class="opcion">
+    <input type="checkbox" [checked]="showAll()" (change)="showAll.set(!showAll())" />
+    Mostrar la secuencia completa
+  </label>
+</div>
+<div class="tabla-marco" tabindex="0" aria-label="Prueba de escritorio, desplazable">
+  <table>
+    <caption class="solo-lectores">Prueba de escritorio del escenario {{ scenario().title }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Paso</th>
+        <th scope="col">pos</th>
+        <th scope="col">Invitado</th>
+        <th scope="col">Mesa</th>
+        <th scope="col">Validación</th>
+        <th scope="col">sol[]</th>
+        <th scope="col">Ocupación</th>
+        <th scope="col">Acción</th>
+        <th scope="col">Motivo</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of rows(); track r.index) {
+        <tr [attr.data-tono]="r.tone" [class.actual]="r.current" [class.futura]="r.future" [class.previa]="r.before" [attr.aria-current]="r.current ? 'step' : null">
+          <td>
+            @if (r.before) {
+              <span class="mono" title="Paso previo al inicio de este nivel">{{ r.index + 1 }}</span>
+            } @else {
+              <button type="button" class="ir" (click)="jump.emit(r.index)" [attr.aria-label]="'Ir al paso ' + (r.index + 1)">{{ r.index + 1 }}</button>
+            }
+          </td>
+          <td class="mono">{{ r.pos }}</td>
+          <td>{{ r.guest }}</td>
+          <td class="mono">{{ r.mesa }}</td>
+          <td>{{ r.validation }}</td>
+          <td class="mono">{{ r.sol }}</td>
+          <td class="mono">{{ r.occ }}</td>
+          <td class="accion">{{ r.action }}</td>
+          <td class="motivo">{{ r.reason }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

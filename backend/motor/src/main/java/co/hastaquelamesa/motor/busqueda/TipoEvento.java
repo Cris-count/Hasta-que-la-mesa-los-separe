@@ -1,0 +1,19 @@
+package co.hastaquelamesa.motor.busqueda;
+
+/** Tipos de evento del motor (ver docs/TRACE_EVENT_CONTRACT.md). */
+public enum TipoEvento {
+    SEARCH_STARTED,
+    INVITADO_SELECCIONADO,
+    MESA_EVALUADA,
+    ASIGNACION_VALIDA,
+    PODA,
+    LLAMADA_RECURSIVA,
+    RETORNO,
+    RETROCESO,
+    DESHACER_ASIGNACION,
+    SOLUCION_ENCONTRADA,
+    MEJOR_SOLUCION_ENCONTRADA,
+    SEARCH_FINISHED,
+    SEARCH_CANCELLED,
+    LIMIT_REACHED
+}

@@ -1,0 +1,106 @@
+:host {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.bloque {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-family: var(--font-text);
+  font-weight: 600;
+}
+
+code {
+  font-family: var(--font-code);
+}
+
+.celdas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.celda {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 5.6rem;
+  padding: var(--sp-2) var(--sp-2) var(--sp-1);
+  background: var(--c-blanco);
+  border: 1px solid var(--c-linea);
+  border-radius: var(--r-control);
+  font-size: var(--fs-xs);
+  position: relative;
+}
+
+.idx {
+  font-family: var(--font-code);
+  color: var(--c-texto-suave);
+}
+
+.valor {
+  font-family: var(--font-code);
+  font-size: var(--fs-xl);
+  line-height: 1;
+  font-weight: 500;
+
+  small {
+    font-size: var(--fs-xs);
+    color: var(--c-texto-suave);
+  }
+}
+
+.mesa {
+  font-weight: 600;
+}
+
+.quien {
+  color: var(--c-texto-suave);
+}
+
+.celda--vacia .valor {
+  color: var(--c-texto-tenue);
+}
+
+.celda--actual {
+  border: 2px solid var(--c-borgona);
+  background: var(--c-borgona-velo);
+}
+
+.celda--cambio {
+  box-shadow: 0 0 0 3px var(--c-dorado-velo);
+}
+
+.celda--llena .mesa {
+  color: var(--c-conflicto);
+}
+
+.marca {
+  font-family: var(--font-code);
+  color: var(--c-borgona);
+  font-weight: 600;
+}
+
+.literal {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-marfil-hondo);
+  border-radius: var(--r-control);
+  font-size: var(--fs-sm);
+  overflow-x: auto;
+}
+
+.aclaracion {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+  max-width: 60ch;
+}

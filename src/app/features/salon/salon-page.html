@@ -1,0 +1,111 @@
+<div class="pagina">
+  <header class="portada">
+    <p class="acto">Acto III · Que comience el caos</p>
+    <h1>El salón</h1>
+    <p class="procedencia" [class.procedencia--motor]="fromEngine()">
+      @if (fromEngine()) {
+        <span class="marca" aria-hidden="true"></span> Distribución calculada por el motor Java
+        @if (session.state() === 'desactualizado') { · los datos cambiaron desde entonces }
+      } @else if (store.hasDistribution()) {
+        <span class="marca" aria-hidden="true"></span> Distribución ilustrativa (demostración, no calculada)
+      } @else {
+        <span class="marca" aria-hidden="true"></span> Sin distribución: los invitados esperan en la recepción
+      }
+    </p>
+  </header>
+
+  <div class="disposicion">
+    <div class="escena">
+      <hq-hall-scene />
+      <p class="anuncio" role="status" aria-live="polite">{{ store.busy() ?? store.announcement() }}</p>
+      @if (store.playback(); as p) {
+        <div class="reproduccion" role="group" aria-label="Reproducción de la secuencia">
+          <p class="reproduccion__rotulo">
+            {{ store.playbackSource() === 'motor-java' ? 'Traza real del motor Java' : 'Secuencia de demostración (escrita a mano)' }}
+            · paso {{ p.index }} de {{ p.events.length }}
+          </p>
+          @if (caption(); as c) { <p class="reproduccion__texto">{{ c }}</p> }
+          <div class="reproduccion__mandos">
+            <button type="button" class="btn btn--sutil btn--compacto" (click)="store.stepStateDemo(-1)">Anterior</button>
+            <button type="button" class="btn btn--secundario btn--compacto" (click)="store.stepStateDemo(1)">Siguiente</button>
+            <button type="button" class="btn btn--sutil btn--compacto" (click)="store.stepStateDemo(25)">Avanzar 25</button>
+            <button type="button" class="btn btn--sutil btn--compacto" (click)="store.stopStateDemo()">Terminar</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <aside class="panel" aria-label="Controles del salón">
+      <section class="bloque">
+        <h2>Motor Java</h2>
+        <p class="estado" [attr.data-estado]="session.state()">{{ stateLabel[session.state()] }}</p>
+        <div class="acciones">
+          <button type="button" class="btn btn--primario btn--compacto" [disabled]="!session.vigente() || !!store.busy()" (click)="applyEngine()">
+            Sentar según el motor
+          </button>
+          <button type="button" class="btn btn--secundario btn--compacto" [disabled]="!hasTrace()" (click)="playTrace()">
+            Reproducir la traza real
+          </button>
+        </div>
+          @if (!session.vigente()) {
+            <p class="nota">La configuración actual necesita una distribución validada. <a routerLink="/simulador">Calcúlala en el panel del simulador</a>.</p>
+        } @else {
+          <p class="nota">Solo caminan quienes cambian de mesa en la distribución confirmada. <a routerLink="/simulador">Ir al simulador</a>.</p>
+        }
+      </section>
+
+      @if (selected(); as s) {
+        <section class="bloque seleccion" aria-live="polite">
+          <h2>{{ s.title }}</h2>
+          @if (s.kind === 'mesa') {
+            <p>{{ s.guests.length }} de {{ s.capacity }} puestos ocupados.</p>
+            <ul class="nombres">@for (g of s.guests; track g.id) { <li>{{ g.name }}</li> }</ul>
+          } @else {
+            <p>{{ s.relation }} · {{ s.table === null ? 'sin mesa' : 'mesa ' + s.table }}</p>
+            @if (s.conflicts.length) { <p class="nota">En conflicto con: {{ s.conflicts.join(', ') }}.</p> }
+          }
+          <button type="button" class="btn btn--sutil btn--compacto" (click)="store.select(null)">Quitar selección</button>
+        </section>
+      }
+
+      <details class="bloque demos">
+        <summary>Demostraciones (no usan el motor)</summary>
+        <p class="nota">Animaciones rotuladas como demostración. No cambian la distribución confirmada por Java.</p>
+        <div class="acciones">
+          <button type="button" class="btn btn--sutil btn--compacto" [disabled]="store.cristina() !== 'ausente'" (click)="store.cristinaArrives()">Llega Cristina (escena)</button>
+          <button type="button" class="btn btn--sutil btn--compacto" (click)="store.movementDemo(5)">Demostración de movimiento</button>
+          <button type="button" class="btn btn--sutil btn--compacto" (click)="store.startStateDemo()">Secuencia de estados</button>
+          <button type="button" class="btn btn--sutil btn--compacto" [disabled]="!!store.busy()" (click)="store.showIllustrative(!store.hasDistribution())">
+            {{ store.hasDistribution() ? 'Vaciar el salón' : 'Distribución ilustrativa' }}
+          </button>
+          <button type="button" class="btn btn--sutil btn--compacto" (click)="store.neighborMode.set(!store.neighborMode())">
+            {{ store.neighborMode() ? 'Ocultar vecindad' : 'Ver vecindad y zonas' }}
+          </button>
+          <button type="button" class="btn btn--sutil btn--compacto" (click)="store.resetScene(); store.syncWedding()">Restaurar escena</button>
+        </div>
+      </details>
+
+      <section class="bloque">
+        <h2>Lista del salón</h2>
+        <ul class="mesas">
+          @for (x of tables(); track x.t.index) {
+            <li>
+              <button type="button" class="mesa" [attr.aria-pressed]="store.selection()?.kind === 'mesa' && $any(store.selection()).index === x.t.index"
+                (click)="store.select({ kind: 'mesa', index: x.t.index })">
+                <strong>Mesa {{ x.t.number }}</strong> <span>{{ x.guests.length }}/{{ x.t.capacity }}</span>
+              </button>
+              <span class="mesa__gente">
+                @for (g of x.guests; track g.id; let last = $last) {
+                  <button type="button" class="persona" (click)="store.select({ kind: 'invitado', id: g.id })">{{ g.name }}</button>{{ last ? '' : ', ' }}
+                } @empty { <em>vacía</em> }
+              </span>
+            </li>
+          }
+        </ul>
+        @if (store.unassigned().length || store.pending().length) {
+          <p class="nota">Sin mesa: {{ store.unassigned().length + store.pending().length }} persona(s).</p>
+        }
+      </section>
+    </aside>
+  </div>
+</div>

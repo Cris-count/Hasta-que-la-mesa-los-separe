@@ -1,0 +1,102 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.adelanto {
+  padding-block: var(--sp-7) var(--sp-4);
+}
+
+.intro {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: start;
+  max-width: 44rem;
+  margin-bottom: var(--sp-7);
+}
+
+.pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-4);
+  counter-reset: paso;
+
+  @include desde($bp-tableta) {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+  }
+}
+
+// Cada paso es una secuencia real: la numeración aporta información.
+.paso {
+  --tono: var(--c-chocolate);
+  counter-increment: paso;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  border-top: 3px solid var(--tono);
+  background: color-mix(in oklab, var(--tono) 6%, var(--c-blanco));
+
+  @include desde($bp-tableta) {
+    & + & {
+      border-left: 1px solid var(--c-linea-suave);
+    }
+  }
+
+  &::before {
+    content: counter(paso);
+    position: absolute;
+    top: var(--sp-3);
+    right: var(--sp-4);
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    line-height: 1;
+    color: color-mix(in oklab, var(--tono) 35%, transparent);
+  }
+}
+
+.paso--eleccion { --tono: var(--c-eleccion); }
+.paso--valido { --tono: var(--c-valido); }
+.paso--conflicto { --tono: var(--c-conflicto); }
+.paso--retroceso { --tono: var(--c-retroceso); }
+.paso--reubicado { --tono: var(--c-reubicado); }
+
+.paso__icono {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--tono);
+  color: var(--c-blanco);
+}
+
+.paso__titulo {
+  font-size: var(--fs-lg);
+}
+
+.paso__linea {
+  font-size: var(--fs-sm);
+  color: var(--c-texto-suave);
+}
+
+.paso__cita {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  margin-top: auto;
+  padding-top: var(--sp-2);
+}
+
+.cierre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}

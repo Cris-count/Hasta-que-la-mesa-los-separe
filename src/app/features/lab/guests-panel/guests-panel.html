@@ -1,0 +1,44 @@
+<ol class="lista" aria-label="Invitados en el orden de búsqueda">
+  @for (g of guests(); track g.key) {
+    <li class="invitado" [class.invitado--actual]="g.current" [attr.aria-current]="g.current ? 'step' : null">
+      <hq-character class="mini" [appearance]="g.appearance" [name]="g.name" />
+      <div class="datos">
+        <p class="nombre">
+          <span class="t-codigo pos">pos {{ g.pos }}</span> {{ g.name }}
+          @if (g.current) { <span class="ahora">ahora</span> }
+        </p>
+        <p class="id">{{ g.idLabel }} · {{ g.mesa === -1 ? 'sin mesa' : 'Mesa ' + (g.mesa + 1) }}</p>
+        @if (g.conflicts.length || g.unions.length) {
+          <p class="reglas">
+            @for (c of g.conflicts; track c.with) {
+              <span class="chip" [class.chip--grave]="c.grave" [class.chip--conflicto]="!c.grave">{{ c.grave ? 'Grave' : 'Incompatible' }}: {{ c.with }}</span>
+            }
+            @for (u of g.unions; track u) {
+              <span class="chip chip--valido">Unión: {{ u }}</span>
+            }
+          </p>
+        }
+      </div>
+    </li>
+  }
+</ol>
+<p class="aclaracion">
+  <strong>pos</strong> es el lugar en el orden de búsqueda (el índice de <code>sol[]</code>).
+  El <strong>id</strong> es el identificador estable del invitado en los 40 de la boda: no cambia aunque cambie el orden.
+</p>
+
+@if (preview(); as p) {
+  <div class="vista-previa">
+    <p class="titulo">Qué respondería <code>esValida</code> para {{ p.guest }} ahora</p>
+    <ul>
+      @for (r of p.rows; track r.mesa) {
+        <li [class.no]="!r.ok">
+          <strong>Mesa {{ r.mesa + 1 }}:</strong>
+          @if (r.ok) { válida } @else { no válida — {{ ruleLabel[r.failed!.rule] }}: {{ r.failed!.detail }} }
+          @for (pd of r.pending; track pd.rule) { <span class="pendiente">(pendiente: {{ pd.detail }})</span> }
+        </li>
+      }
+    </ul>
+    <p class="aclaracion">Vista de consulta: no cambia la demostración. El for las prueba en orden y se queda con la primera válida.</p>
+  </div>
+}

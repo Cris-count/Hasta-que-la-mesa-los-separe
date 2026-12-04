@@ -1,0 +1,51 @@
+<section class="portada contenedor" aria-labelledby="titulo-portada">
+  <hq-frame class="invitacion">
+    <div class="invitacion__rejilla">
+      <div class="texto">
+        <hq-monogram class="sello" [size]="104" />
+
+        <p class="t-formula formula">
+          Valentina y Sebastián,<br />
+          junto con sus familias —lamentablemente, todas—,<br />
+          tienen el honor de invitarle a organizar su boda.
+        </p>
+
+        <h1 class="titulo" id="titulo-portada">
+          <span class="titulo__enlace">Hasta que</span>
+          <span class="titulo__linea">la mesa</span>
+          <span class="titulo__linea titulo__linea--sangria">los separe</span>
+        </h1>
+
+        <p class="subtitulo">Una boda, demasiados conflictos y un algoritmo dispuesto a resolverlos.</p>
+
+        <div class="acciones">
+          <a routerLink="/familia" class="btn btn--primario btn--grande">
+            <hq-icon name="conflicto" [size]="20" />
+            Descubre el caos familiar
+          </a>
+          <a routerLink="/aprende" class="btn btn--secundario btn--grande">
+            <hq-icon name="arbol" [size]="20" />
+            Aprende cómo funciona
+          </a>
+        </div>
+
+        <div class="cifras" role="list" aria-label="El caso en cifras">
+          <hq-escort-card role="listitem" class="cifra" [value]="stats().guests" label="invitados" note="de dos familias" [tilt]="-2.2" />
+          <hq-escort-card role="listitem" class="cifra" [value]="stats().tables" label="mesas" [note]="'de ' + stats().seatsPerTable + ' puestos'" [tilt]="1.4" />
+          <hq-escort-card role="listitem" class="cifra" [value]="stats().seats" label="puestos" note="y una mesa para los novios" [tilt]="-0.8" />
+        </div>
+      </div>
+
+      <hq-hero-scene class="escena" />
+    </div>
+  </hq-frame>
+
+  <div class="lema">
+    <hq-ornament variant="divisor" />
+    <p>El amor es infinito. Los puestos disponibles, no.</p>
+  </div>
+</section>
+
+<hq-family-lineup />
+<hq-acts-program />
+<hq-algorithm-teaser />

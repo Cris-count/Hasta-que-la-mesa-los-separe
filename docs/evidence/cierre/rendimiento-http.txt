@@ -1,0 +1,10 @@
+Fecha: 2026-12-04T05:24:45.228Z  Motor: Java 25 · backtracking 1.0.0  Node v24.19.0  repeticiones=30
+Tiempos de ida y vuelta HTTP (cliente Node en la misma máquina), en ms. «motor» = metricas.milisegundos de Java.
+
+Calentamiento: 5 llamadas a /seating/solve descartadas.
+
+solve OPTIMIZADO (40 invitados)    n=30  mín=5.1  mediana=15.4  media=14.9  p95=23.4  máx=28.3 ms  estado=SOLUCION_ENCONTRADA llamadas=41 motor(mediana)=0 ms
+solve BASICO (40 invitados)        n=30  mín=7.6  mediana=15.7  media=15.9  p95=24.6  máx=29.9 ms  estado=SOLUCION_ENCONTRADA llamadas=19885 motor(mediana)=2 ms
+reorganize + Cristina              n=30  mín=8.9  mediana=15.8  media=16.3  p95=24.9  máx=31.6 ms  estado=OPTIMO_DEMOSTRADO movimientos=1 llamadas=42
+
+Tamaño de la respuesta con traza completa (431 eventos): 108.7 KiB

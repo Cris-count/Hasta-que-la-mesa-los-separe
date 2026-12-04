@@ -1,0 +1,32 @@
+// Panel común de los paneles del laboratorio.
+@use 'mixins' as *;
+
+@mixin panel {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-4);
+  background: var(--c-superficie);
+  border: 1px solid var(--c-linea-suave);
+  border-radius: var(--r-tarjeta);
+  min-width: 0;
+}
+
+@mixin panel-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: var(--lh-title);
+}
+
+@mixin tono($prop: border-color) {
+  &[data-tono='conflicto'] { #{$prop}: var(--c-conflicto); }
+  &[data-tono='retroceso'] { #{$prop}: var(--c-retroceso); }
+  &[data-tono='valido'] { #{$prop}: var(--c-valido); }
+  &[data-tono='eleccion'] { #{$prop}: var(--c-eleccion); }
+  &[data-tono='solucion'] { #{$prop}: var(--c-dorado-hondo); }
+}

@@ -1,0 +1,15 @@
+:host { display: block; padding-block: var(--sp-6); }
+.proto { display: grid; gap: var(--sp-3); }
+.nota { max-width: 75ch; margin: 0; }
+.acciones { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
+.resultados { border-collapse: collapse; font-size: var(--fs-sm); }
+.resultados th, .resultados td { padding: 4px 8px; border-bottom: 1px solid var(--c-linea-suave); text-align: right; }
+.escenario { position: relative; height: 70vh; overflow: hidden; border: 1px solid var(--c-linea); background: var(--c-marfil); }
+.sprites { position: absolute; left: -9999px; top: 0; width: 120px; }
+.sprites hq-character { width: 120px; display: block; }
+:host ::ng-deep .prueba { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+:host ::ng-deep .capa { position: absolute; left: 0; top: 0; }
+:host ::ng-deep .capa > * { position: absolute; left: 0; top: 0; }
+:host ::ng-deep .silla { width: 18px; height: 30px; background: var(--c-dorado); }
+:host ::ng-deep .fig { width: 42px; padding: 0; border: 0; background: none; }
+:host ::ng-deep .fig hq-character { width: 42px; display: block; }

@@ -1,0 +1,157 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.familias {
+  padding-block: var(--sp-8) var(--sp-6);
+}
+
+.encabezado {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: center;
+  text-align: center;
+  margin-bottom: var(--sp-7);
+
+  h2 {
+    max-width: 18ch;
+  }
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: start;
+
+  @include desde($bp-escritorio) {
+    grid-template-columns: 1fr minmax(15rem, 18rem) 1fr;
+    gap: var(--sp-5);
+  }
+}
+
+.familia__titulo {
+  font-size: var(--fs-lg);
+  text-align: center;
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--c-linea);
+}
+
+.medallones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: var(--sp-4) var(--sp-2);
+}
+
+.medallon {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+}
+
+.medallon__retrato {
+  width: 68px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, var(--c-blanco), var(--c-marfil-hondo));
+  border: 1.5px solid var(--c-dorado);
+  box-shadow:
+    inset 0 0 0 3px var(--c-blanco),
+    var(--sombra-papel);
+  transition: transform var(--dur-media) var(--ease-teatral);
+
+  hq-character {
+    width: 108%;
+    margin: 6% 0 0 -4%;
+  }
+}
+
+.medallon:hover .medallon__retrato {
+  transform: translateY(-3px) rotate(-3deg);
+}
+
+.familia--novio .medallon:hover .medallon__retrato {
+  transform: translateY(-3px) rotate(3deg);
+}
+
+.medallon__nombre {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.marcador {
+  @include filete-doble(6px);
+  background: var(--c-blanco);
+  padding: var(--sp-5);
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: center;
+  text-align: center;
+  box-shadow: var(--sombra-papel);
+
+  @include desde($bp-escritorio) {
+    margin-top: 3.4rem;
+  }
+}
+
+.marcador__titulo {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lg);
+  line-height: 1.1;
+}
+
+.marcador__lista {
+  margin: 0;
+  display: grid;
+  gap: var(--sp-3);
+  width: 100%;
+
+  div {
+    display: grid;
+    gap: 0.1rem;
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px dotted var(--c-linea);
+  }
+
+  dt {
+    font-size: var(--fs-xs);
+    color: var(--c-texto-suave);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--c-conflicto);
+  }
+}
+
+.marcador__extra {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  justify-items: start;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  hq-icon {
+    color: var(--c-borgona);
+  }
+}

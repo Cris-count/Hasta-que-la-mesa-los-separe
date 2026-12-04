@@ -1,0 +1,109 @@
+:host {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.nota {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+}
+
+.tabla-marco {
+  overflow: auto;
+  max-height: 26rem;
+  border: 1px solid var(--c-linea-suave);
+  border-radius: var(--r-control);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--c-marfil-hondo);
+  text-align: left;
+  padding: var(--sp-2);
+  white-space: nowrap;
+}
+
+td {
+  padding: 6px var(--sp-2);
+  border-top: 1px solid var(--c-linea-suave);
+  vertical-align: top;
+}
+
+.mono {
+  font-family: var(--font-code);
+  white-space: nowrap;
+}
+
+.motivo {
+  min-width: 18rem;
+}
+
+.accion {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+tr[data-tono='conflicto'] .accion {
+  color: var(--c-conflicto);
+}
+tr[data-tono='retroceso'] .accion {
+  color: var(--c-retroceso-texto);
+}
+tr[data-tono='valido'] .accion {
+  color: var(--c-valido);
+}
+
+tr[data-tono='conflicto'] td:first-child {
+  box-shadow: inset 3px 0 var(--c-conflicto);
+}
+tr[data-tono='retroceso'] td:first-child {
+  box-shadow: inset 3px 0 var(--c-retroceso);
+}
+
+tr.actual td {
+  background: var(--c-borgona-velo);
+}
+
+tr.futura {
+  color: var(--c-texto-tenue);
+}
+
+.ir {
+  font: inherit;
+  font-family: var(--font-code);
+  min-width: 2.2rem;
+  padding: 2px 6px;
+  border: 1px solid var(--c-linea);
+  border-radius: var(--r-control);
+  background: var(--c-blanco);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--c-borgona);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--c-foco);
+    outline-offset: 1px;
+  }
+}
+
+tr.previa {
+  color: var(--c-texto-suave);
+  font-style: italic;
+}

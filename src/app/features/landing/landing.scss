@@ -1,0 +1,132 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.portada {
+  padding-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+}
+
+.invitacion {
+  animation: hq-aparecer 700ms var(--ease-elegante) both;
+}
+
+.invitacion__rejilla {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+
+  @include desde($bp-escritorio) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--sp-5);
+  }
+}
+
+.texto {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-5);
+  padding-block: var(--sp-2);
+}
+
+.sello {
+  animation: hq-sello 700ms var(--ease-teatral) 200ms both;
+}
+
+.formula {
+  max-width: 30rem;
+  animation: hq-aparecer 700ms var(--ease-elegante) 420ms both;
+}
+
+// Tratamiento tipográfico de invitación: conector pequeño en cursiva,
+// líneas principales grandes y la última con sangría.
+.titulo {
+  display: grid;
+  font-size: var(--fs-display);
+  line-height: 0.92;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.titulo__enlace {
+  font-size: 0.42em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--c-texto-suave);
+  margin-bottom: 0.08em;
+  animation: hq-aparecer 700ms var(--ease-elegante) 560ms both;
+}
+
+.titulo__linea {
+  animation: hq-aparecer 800ms var(--ease-elegante) 680ms both;
+}
+
+.titulo__linea--sangria {
+  padding-left: 0.9em;
+  animation-delay: 820ms;
+}
+
+.subtitulo {
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--c-texto-suave);
+  max-width: 28rem;
+  animation: hq-aparecer 700ms var(--ease-elegante) 980ms both;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  animation: hq-aparecer 700ms var(--ease-elegante) 1120ms both;
+
+  @include hasta($bp-movil) {
+    width: 100%;
+    .btn {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+.cifra {
+  animation: hq-aparecer 600ms var(--ease-teatral) both;
+  &:nth-child(1) { animation-delay: 1300ms; }
+  &:nth-child(2) { animation-delay: 1400ms; }
+  &:nth-child(3) { animation-delay: 1500ms; }
+
+  @include hasta($bp-movil) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.escena {
+  width: 100%;
+  max-width: 640px;
+  justify-self: center;
+}
+
+.lema {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: center;
+  text-align: center;
+  padding-block: var(--sp-8) var(--sp-4);
+
+  p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-xl);
+    line-height: 1.2;
+    max-width: 34ch;
+  }
+}

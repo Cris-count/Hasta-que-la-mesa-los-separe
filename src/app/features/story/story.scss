@@ -1,0 +1,306 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  padding-bottom: var(--sp-10);
+}
+
+.apertura {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--sp-3);
+  padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) var(--sp-6);
+
+  .t-lead {
+    max-width: 34rem;
+  }
+}
+
+.apertura__titulo {
+  font-size: var(--fs-display);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.escenas {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+}
+
+// Cada escena es una doble página: texto e ilustración alternan de lado.
+.escena {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  border-top: 1px solid var(--c-linea);
+
+  @include desde($bp-tableta) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+
+    &:nth-child(even) .escena__texto {
+      order: 2;
+    }
+  }
+}
+
+.escena__texto {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-4);
+  max-width: 34rem;
+
+  h2 {
+    font-size: var(--fs-2xl);
+    line-height: 1.05;
+  }
+  p {
+    color: var(--c-texto-suave);
+  }
+}
+
+.escena__numero {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 0.8;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--c-dorado);
+}
+
+.escena__ilustracion {
+  min-width: 0;
+  margin: 0;
+}
+
+// 1 · Novios
+.novio {
+  font-size: var(--fs-sm);
+  strong {
+    color: var(--c-chocolate);
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+  }
+}
+
+.novios {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  padding: var(--sp-8) var(--sp-4) var(--sp-4);
+  isolation: isolate;
+}
+
+.arco {
+  position: absolute;
+  inset: 0 12% 6%;
+  z-index: -1;
+  border: 2px solid var(--c-dorado);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: radial-gradient(ellipse at 50% 30%, var(--c-blanco), var(--c-marfil-hondo) 80%);
+  box-shadow: inset 0 0 0 8px var(--c-blanco), inset 0 0 0 9px var(--c-dorado-velo);
+}
+
+.novios__figura {
+  width: min(34%, 170px);
+  margin-inline: -1.5%;
+}
+
+.novios__ornamento {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 40%;
+  width: 7rem;
+  color: var(--c-dorado);
+}
+
+// 2 · Duelos
+.duelos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-4);
+  @include desde($bp-movil) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.duelo {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-3);
+  background: var(--c-blanco);
+  border: 1px solid var(--c-linea-suave);
+  box-shadow: var(--sombra-papel);
+}
+
+.duelo__par {
+  display: flex;
+  align-items: center;
+}
+
+.duelo__busto {
+  width: 5.5rem;
+  border-radius: 50%;
+  background: var(--c-marfil);
+  border: 1px solid var(--c-linea);
+  overflow: hidden;
+}
+
+.duelo__rayo {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-inline: -0.5rem;
+  z-index: 1;
+  border-radius: 50%;
+  background: var(--c-conflicto);
+  color: var(--c-blanco);
+  box-shadow: 0 0 0 3px var(--c-blanco);
+}
+
+.duelo__nombres {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-md);
+  color: var(--c-chocolate);
+}
+
+.duelo__motivo {
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+}
+
+// 3 · Plano
+.cifra-grande {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-4);
+  color: var(--c-borgona);
+
+  .t-numero {
+    font-size: clamp(3rem, 2rem + 4vw, 5rem);
+    line-height: 1;
+  }
+}
+
+.cifra-grande__aprox {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  color: var(--c-chocolate);
+}
+
+.plano {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  background: var(--c-blanco);
+  border: 1px solid var(--c-linea-suave);
+  box-shadow: var(--sombra-papel);
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.plano__principal {
+  fill: var(--c-borgona);
+}
+
+.plano__rotulo {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--c-blanco);
+}
+
+.plano__mesa {
+  fill: var(--c-marfil);
+  stroke: var(--c-dorado);
+  stroke-width: 1.5;
+}
+
+.plano__mesa--cerca .plano__mesa {
+  fill: var(--c-dorado-velo);
+  stroke-width: 2.5;
+}
+
+.plano__silla {
+  fill: var(--c-disponible);
+  stroke: var(--c-blanco);
+  stroke-width: 2;
+}
+
+.plano__numero {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--c-chocolate);
+}
+
+// 4 · Sorpresas
+.sorpresa__frase {
+  font-size: var(--fs-xl);
+  color: var(--c-borgona);
+}
+
+.sorpresas {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.sorpresa {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--sp-2);
+
+  &:nth-child(2) {
+    translate: 0 -1.25rem;
+  }
+}
+
+.sorpresa__retrato {
+  width: 100%;
+  max-width: 9rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--c-rosa-velo);
+  border: 2px dashed var(--c-rosa);
+}
+
+.sorpresa__nombre {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.sorpresa__situacion {
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+}
+
+// 5 · Algoritmo
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}

@@ -1,0 +1,77 @@
+:host {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+
+svg {
+  display: block;
+  overflow: visible;
+}
+
+.pozo-0 { stop-color: var(--c-blanco); stop-opacity: 0.55; }
+.pozo-1 { stop-color: var(--c-blanco); stop-opacity: 0; }
+.rosa-0 { stop-color: var(--c-rosa); stop-opacity: 0.45; }
+.aplique-0 { stop-color: var(--c-dorado); stop-opacity: 0.4; }
+.pared-alta { stop-color: var(--c-marfil); }
+.pared-baja { stop-color: var(--c-marfil-hondo); }
+
+.pared { fill: url(#hq-pared-i); stroke: var(--c-linea); stroke-width: 1; }
+.pared--d { fill: color-mix(in oklab, var(--c-marfil) 88%, var(--c-chocolate)); }
+.zocalo { fill: color-mix(in oklab, var(--c-chocolate) 78%, var(--c-marfil)); }
+.zocalo--d { fill: color-mix(in oklab, var(--c-chocolate) 70%, var(--c-marfil)); }
+.moldura { fill: none; stroke: var(--c-dorado); stroke-width: 2; }
+.cornisa { fill: var(--c-dorado); opacity: 0.85; }
+.cortina { fill: var(--c-borgona); stroke: color-mix(in oklab, var(--c-borgona) 70%, black); stroke-width: 0.8; }
+.pliegue { fill: none; stroke: color-mix(in oklab, var(--c-borgona) 60%, black); stroke-width: 1.2; opacity: 0.55; }
+.lazo { fill: var(--c-dorado); }
+.halo { mix-blend-mode: screen; }
+.aplique { fill: var(--c-dorado); stroke: var(--c-chocolate); stroke-width: 0.6; }
+.llama { fill: var(--c-blanco); stroke: var(--c-dorado); stroke-width: 0.8; }
+.marco-puerta { fill: var(--c-dorado); }
+.puerta { fill: color-mix(in oklab, var(--c-chocolate) 85%, black); transition: fill 600ms; }
+.puerta--luz { fill: color-mix(in oklab, var(--c-dorado) 55%, var(--c-blanco)); }
+.hoja { fill: color-mix(in oklab, var(--c-chocolate) 92%, var(--c-dorado)); stroke: var(--c-dorado); stroke-width: 0.8; transition: opacity 600ms; }
+.hoja--abierta { opacity: 0.18; }
+.columna { fill: color-mix(in oklab, var(--c-marfil) 80%, var(--c-dorado)); stroke: var(--c-dorado); stroke-width: 1; }
+
+.marmol { fill: var(--c-marfil); stroke: var(--c-dorado); stroke-width: 2; }
+.junta { fill: none; stroke: color-mix(in oklab, var(--c-dorado) 30%, transparent); stroke-width: 0.8; }
+.veta { fill: none; stroke: color-mix(in oklab, var(--c-chocolate) 12%, transparent); stroke-width: 1.1; }
+.filete { fill: none; stroke: var(--c-dorado); stroke-width: 2.2; }
+.filete--fino { stroke-width: 0.8; }
+
+.alfombra { fill: var(--c-borgona); }
+.alfombra-borde { fill: none; stroke: var(--c-dorado); stroke-width: 1.4; }
+.pista-borde { fill: var(--c-dorado); }
+.pista { fill: var(--c-chocolate); }
+.parquet { fill: color-mix(in oklab, var(--c-chocolate) 80%, var(--c-dorado)); stroke: color-mix(in oklab, var(--c-chocolate) 70%, black); stroke-width: 0.4; }
+.parquet--oscuro { fill: var(--c-chocolate); }
+.roseta { fill: none; stroke: var(--c-dorado); stroke-width: 1.6; }
+.roseta--fina { stroke-width: 0.8; stroke-dasharray: 3 4; }
+
+.tarima { fill: color-mix(in oklab, var(--c-rosa) 35%, var(--c-marfil)); }
+.tarima-lado { fill: color-mix(in oklab, var(--c-rosa) 45%, var(--c-chocolate) 15%); }
+.tarima-lado--i { fill: color-mix(in oklab, var(--c-rosa) 55%, var(--c-chocolate) 25%); }
+.tarima-filete { fill: none; stroke: var(--c-dorado); stroke-width: 1.2; }
+
+.luz-entrada { animation: latido 1.6s ease-in-out infinite alternate; }
+@keyframes latido { from { opacity: 0.55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .luz-entrada { animation: none; }
+  .puerta, .hoja { transition: none; }
+}
+
+/* Enlaces de vecindad: trazo discontinuo; el activo, continuo y grueso. */
+.enlace { stroke: var(--c-dorado); stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.8; }
+.enlace--activo { stroke: var(--c-borgona); stroke-width: 3.5; stroke-dasharray: none; opacity: 1; }
+
+/* Anillos de estado: forma del trazo + color + rótulo (en la capa de etiquetas). */
+.anillo { fill: none; stroke: transparent; stroke-width: 2.5; }
+.anillo[data-estado='seleccionada'] { stroke: var(--c-borgona); stroke-width: 4; }
+.anillo[data-estado='evaluacion'] { stroke: var(--c-eleccion); stroke-dasharray: 10 6; stroke-width: 3; }
+.anillo[data-estado='conflicto'] { stroke: var(--c-conflicto); stroke-dasharray: 3 5; stroke-width: 4; }
+.anillo[data-estado='valida'] { stroke: var(--c-valido); stroke-width: 3; }
+.anillo[data-estado='reorganizada'] { stroke: var(--c-reubicado); stroke-dasharray: 14 4 2 4; stroke-width: 3; }
+.anillo[data-vecindad='vecina'] { stroke: var(--c-dorado); stroke-width: 3; stroke-dasharray: 8 5; }
+.anillo[data-vecindad='seleccionada'] { stroke: var(--c-borgona); stroke-width: 4.5; stroke-dasharray: none; }

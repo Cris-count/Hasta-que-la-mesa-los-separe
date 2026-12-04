@@ -1,0 +1,82 @@
+@let g = geo();
+<svg [attr.width]="frame().width" [attr.height]="frame().height" [attr.viewBox]="'0 0 ' + frame().width + ' ' + frame().height" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="hq-pozo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" class="pozo-0" />
+      <stop offset="1" class="pozo-1" />
+    </radialGradient>
+    <radialGradient id="hq-pozo-rosa" cx="50%" cy="50%" r="50%">
+      <stop offset="0" class="rosa-0" />
+      <stop offset="1" class="pozo-1" />
+    </radialGradient>
+    <radialGradient id="hq-aplique" cx="50%" cy="50%" r="50%">
+      <stop offset="0" class="aplique-0" />
+      <stop offset="1" class="pozo-1" />
+    </radialGradient>
+    <linearGradient id="hq-pared-i" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="pared-alta" />
+      <stop offset="1" class="pared-baja" />
+    </linearGradient>
+  </defs>
+
+  <!-- Paredes del fondo (capa 2: arquitectura) -->
+  <polygon class="pared pared--i" [attr.points]="g.wallL" />
+  <polygon class="pared pared--d" [attr.points]="g.wallR" />
+  <polygon class="zocalo" [attr.points]="g.wainL" />
+  <polygon class="zocalo zocalo--d" [attr.points]="g.wainR" />
+  @for (m of g.mold; track $index) { <polyline class="moldura" [attr.points]="m" /> }
+  <polygon class="cornisa" [attr.points]="g.crown" />
+  @for (c of g.curtains; track $index) {
+    <polygon class="cortina" [attr.points]="c.body" />
+    @for (f of c.folds; track $index) { <polyline class="pliegue" [attr.points]="f" /> }
+    <polygon class="lazo" [attr.points]="c.tie" />
+  }
+  @for (s of g.sconces; track $index) {
+    <ellipse class="halo" [attr.cx]="s.x" [attr.cy]="s.y" rx="46" ry="38" fill="url(#hq-aplique)" />
+    <path class="aplique" [attr.d]="'M' + (s.x - 6) + ',' + (s.y + 10) + ' h12 l-3,-8 h-6 z M' + s.x + ',' + (s.y + 2) + ' v-7'" />
+    <ellipse class="llama" [attr.cx]="s.x" [attr.cy]="s.y - 8" rx="2.4" ry="4" />
+  }
+  <polygon class="marco-puerta" [attr.points]="g.doorFrame" />
+  <polygon class="puerta" [class.puerta--luz]="doorLit()" [attr.points]="g.door" />
+  @for (d of g.doorLeaves; track $index) { <polygon class="hoja" [class.hoja--abierta]="doorLit()" [attr.points]="d" /> }
+  @for (c of g.columns; track $index) { <polygon class="columna" [attr.points]="c" /> }
+
+  <!-- Suelo (capa 1) -->
+  <polygon class="marmol" [attr.points]="g.floor" />
+  @for (t of g.tiles; track $index) { <polyline class="junta" [attr.points]="t" /> }
+  @for (v of g.veins; track $index) { <path class="veta" [attr.d]="v" /> }
+  <polygon class="filete" [attr.points]="g.border1" />
+  <polygon class="filete filete--fino" [attr.points]="g.border2" />
+
+  <ellipse [attr.cx]="g.dancePool.x" [attr.cy]="g.dancePool.y" [attr.rx]="g.dancePool.rx" [attr.ry]="g.dancePool.ry" fill="url(#hq-pozo)" />
+  @for (p of g.pools; track $index) {
+    <ellipse [attr.cx]="p.x" [attr.cy]="p.y" [attr.rx]="p.rx" [attr.ry]="p.ry" fill="url(#hq-pozo)" />
+  }
+  <ellipse [attr.cx]="g.couplePool.x" [attr.cy]="g.couplePool.y" [attr.rx]="g.couplePool.rx" [attr.ry]="g.couplePool.ry" fill="url(#hq-pozo-rosa)" />
+
+  <polygon class="alfombra" [attr.points]="g.runner" />
+  @for (e of g.runnerEdges; track $index) { <polyline class="alfombra-borde" [attr.points]="e" /> }
+
+  <polygon class="pista-borde" [attr.points]="g.danceEdge" />
+  <polygon class="pista" [attr.points]="g.dance" />
+  @for (t of g.parquet; track $index) { <polygon class="parquet" [class.parquet--oscuro]="t.dark" [attr.points]="t.p" /> }
+  <ellipse class="roseta" [attr.cx]="g.rosette.x" [attr.cy]="g.rosette.y" [attr.rx]="g.rosette.rx" [attr.ry]="g.rosette.ry" />
+  <ellipse class="roseta roseta--fina" [attr.cx]="g.rosette.x" [attr.cy]="g.rosette.y" [attr.rx]="g.rosette.rx * 0.72" [attr.ry]="g.rosette.ry * 0.72" />
+
+  <polygon class="tarima-lado" [attr.points]="g.dais.right" />
+  <polygon class="tarima-lado tarima-lado--i" [attr.points]="g.dais.left" />
+  <polygon class="tarima" [attr.points]="g.dais.top" />
+  <polygon class="tarima-filete" [attr.points]="g.dais.edge" />
+
+  @if (doorLit()) {
+    <ellipse class="luz-entrada" [attr.cx]="g.doorGlow.x" [attr.cy]="g.doorGlow.y" [attr.rx]="g.doorGlow.rx" [attr.ry]="g.doorGlow.ry" fill="url(#hq-aplique)" />
+  }
+
+  <!-- Indicadores sobre el suelo (capa 6) -->
+  @for (l of linkViews(); track $index) {
+    <line class="enlace" [class.enlace--activo]="l.active" [attr.x1]="l.x1" [attr.y1]="l.y1" [attr.x2]="l.x2" [attr.y2]="l.y2" />
+  }
+  @for (r of ringViews(); track r.index) {
+    <ellipse class="anillo" [attr.data-estado]="r.state" [attr.data-vecindad]="r.neighbor" [attr.cx]="r.x" [attr.cy]="r.y" [attr.rx]="r.rx" [attr.ry]="r.ry" />
+  }
+</svg>

@@ -1,0 +1,58 @@
+<article class="panel" aria-live="polite">
+  <header class="panel__cabecera">
+    <span class="panel__retrato">
+      <hq-character [appearance]="guest().appearance" [expression]="guest().mood" />
+    </span>
+    <div>
+      <h2 class="panel__nombre">{{ guest().name }}</h2>
+      <p class="panel__parentesco">{{ guest().relation }} · {{ familyLabel[guest().family] }}</p>
+    </div>
+    <button type="button" class="btn btn--sutil btn--compacto panel__cerrar" (click)="cleared.emit()">
+      <hq-icon name="cerrar" [size]="16" /><span class="solo-lectores">Quitar selección</span>
+    </button>
+  </header>
+  <p class="panel__situacion">«{{ guest().situation }}»</p>
+
+  @if (rows().conflicts.length) {
+    <h3>Conflictos</h3>
+    <ul>
+      @for (c of rows().conflicts; track c.key) {
+        <li>
+          <hq-state-badge [state]="c.grave ? 'grave' : 'conflicto'" [text]="c.grave ? 'Grave' : 'Normal'" />
+          <button type="button" class="persona" (click)="pick.emit(c.other.id)">{{ c.other.name }}</button>
+          <span class="motivo">{{ c.reason }}</span>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (rows().unions.length) {
+    <h3>Debe compartir mesa con</h3>
+    <ul>
+      @for (u of rows().unions; track u.key) {
+        <li>
+          <hq-state-badge state="valido" text="Unión" />
+          <button type="button" class="persona" (click)="pick.emit(u.other.id)">{{ u.other.name }}</button>
+          <span class="motivo">{{ u.reason }}</span>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (rows().kin.length) {
+    <h3>Familia directa</h3>
+    <p class="parientes">
+      @for (k of rows().kin; track k.key; let last = $last) {
+        <button type="button" class="persona persona--suave" (click)="pick.emit(k.other.id)">{{ k.other.name }}</button>@if (!last) {<span>, </span>}
+      }
+    </p>
+  }
+
+  @if (!rows().conflicts.length && !rows().unions.length && !rows().kin.length) {
+    <p class="motivo">Sin vínculos en las capas visibles.</p>
+  }
+
+  <a class="btn btn--primario btn--compacto panel__expediente" routerLink="/familia" [queryParams]="{ invitado: guest().id }">
+    <hq-icon name="libro" [size]="16" /> Abrir expediente completo
+  </a>
+</article>

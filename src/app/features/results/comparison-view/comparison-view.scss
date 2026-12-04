@@ -1,0 +1,183 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.comparacion {
+  display: grid;
+  gap: var(--sp-4);
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+  }
+}
+
+.vacio {
+  margin: 0;
+  max-width: var(--ancho-texto);
+  color: var(--c-texto-suave);
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-linea);
+  border-radius: var(--r-pastilla);
+  background: var(--c-superficie);
+  color: var(--c-texto);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  @include foco-visible;
+  &[aria-pressed='true'] {
+    border-color: var(--c-chocolate);
+    background: var(--c-chocolate);
+    color: var(--c-marfil);
+  }
+}
+
+// Marca con forma distinta por tipo (no depende solo del color).
+.ficha__marca {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border: 2px solid currentColor;
+}
+[data-tipo='CAMBIA'] .ficha__marca,
+.etiqueta[data-tipo='CAMBIA'] .ficha__marca {
+  border-color: var(--c-reubicado);
+  background: var(--c-reubicado);
+  transform: rotate(45deg);
+}
+[data-tipo='NUEVO'] .ficha__marca {
+  border-color: var(--c-valido);
+  border-radius: 50%;
+  background: var(--c-valido);
+}
+[data-tipo='RETIRADO'] .ficha__marca {
+  border-color: var(--c-conflicto);
+  height: 2px;
+  border-width: 1px;
+}
+[data-tipo='PERMANECE'] .ficha__marca {
+  border-color: var(--c-texto-tenue);
+  border-radius: 50%;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  caption {
+    text-align: left;
+    color: var(--c-texto-suave);
+    padding-bottom: var(--sp-2);
+  }
+  th,
+  td {
+    padding: var(--sp-2) var(--sp-3);
+    border-bottom: 1px solid var(--c-linea-suave);
+    text-align: left;
+  }
+  thead th {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--c-texto-suave);
+  }
+  tbody th {
+    font-weight: 500;
+  }
+  tr[data-tipo='CAMBIA'] {
+    background: var(--c-reubicado-velo);
+  }
+  tr[data-tipo='NUEVO'] {
+    background: var(--c-valido-velo);
+  }
+  tr[data-tipo='RETIRADO'] {
+    background: var(--c-conflicto-velo);
+    color: var(--c-texto-suave);
+  }
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+@media (max-width: 30rem) {
+  .tabla :is(th, td) {
+    padding-inline: var(--sp-1);
+    overflow-wrap: anywhere;
+  }
+  // Las cabeceras son palabras cortas: partirlas («Despu/és») no gana espacio.
+  .tabla thead th {
+    overflow-wrap: normal;
+  }
+}
+
+.mesas summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mesas__rejilla {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+.mesa {
+  padding: var(--sp-3);
+  border: 1px solid var(--c-linea-suave);
+  background: var(--c-superficie);
+}
+
+.mesa__nombre {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.mesa__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-xs);
+  small {
+    width: 100%;
+    color: var(--c-texto-tenue);
+  }
+  span {
+    padding: 0.1em 0.5em;
+    border: 1px solid var(--c-linea-suave);
+    border-radius: var(--r-pastilla);
+  }
+  [data-tipo='CAMBIA'] {
+    border: 2px solid var(--c-reubicado);
+    font-weight: 600;
+  }
+  [data-tipo='NUEVO'] {
+    border: 2px dashed var(--c-valido);
+    font-weight: 600;
+  }
+  [data-tipo='RETIRADO'] {
+    text-decoration: line-through;
+  }
+}

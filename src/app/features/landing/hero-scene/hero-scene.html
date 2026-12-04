@@ -1,0 +1,120 @@
+<div class="escena" role="group" aria-label="Escena: Valentina y Sebastián bajo el arco floral; al fondo, invitados incompatibles sentados en la misma mesa">
+  <!-- Capa 1: salón, luz y arco -->
+  <svg class="capa capa--fondo" viewBox="0 0 600 640" aria-hidden="true">
+    <defs>
+      <radialGradient id="hq-luz-calida" cx="50%" cy="58%" r="50%">
+        <stop offset="0%" class="luz-centro" />
+        <stop offset="100%" class="luz-borde" />
+      </radialGradient>
+      <radialGradient id="hq-bombilla" r="50%">
+        <stop offset="0%" class="bombilla-centro" />
+        <stop offset="100%" class="bombilla-borde" />
+      </radialGradient>
+    </defs>
+
+    <ellipse cx="300" cy="380" rx="300" ry="300" fill="url(#hq-luz-calida)" />
+
+    <!-- Suelo de mármol -->
+    <ellipse cx="300" cy="590" rx="300" ry="60" class="suelo" />
+    <path class="veta" d="M40 590 C120 570 160 612 240 596 S380 572 460 600 S560 590 590 582" />
+    <path class="veta veta--fina" d="M90 618 C170 604 230 630 320 614 S470 606 530 620" />
+
+    <!-- Guirnalda de luces -->
+    <path class="guirnalda" d="M-10 40 Q150 120 300 70 Q450 120 610 40" />
+    @for (b of bulbs; track $index) {
+      <circle [attr.cx]="b.x" [attr.cy]="b.y + 6" r="9" fill="url(#hq-bombilla)" class="bombilla" />
+      <circle [attr.cx]="b.x" [attr.cy]="b.y + 6" r="2.4" class="bombilla__nucleo" />
+    }
+
+    <!-- Sillas doradas con cojín borgoña detrás de cada invitado -->
+    @for (t of tables(); track t.index) {
+      @for (dx of [-44, 44]; track dx) {
+        <g [attr.transform]="'translate(' + (t.x + dx) + ' ' + (t.y - 84) + ')'">
+          <rect x="-19" y="0" width="38" height="58" rx="14" class="silla" />
+          <rect x="-13" y="8" width="26" height="40" rx="9" class="cojin" />
+        </g>
+      }
+    }
+
+    <!-- Arco floral -->
+    <path class="arco" pathLength="1" d="M160 600 V262 A140 140 0 0 1 440 262 V600" />
+    <path class="arco arco--interior" pathLength="1" d="M174 600 V264 A126 126 0 0 1 426 264 V600" />
+  </svg>
+
+  <!-- Capa 2: invitados en el fondo -->
+  @for (t of tables(); track t.index) {
+    <div class="invitado" [style.left.%]="t.leftX" [style.top.%]="t.seatY" [style.--i]="t.index * 2">
+      <hq-character [appearance]="t.left.appearance" [expression]="t.left.mood === 'tranquilo' ? 'celos' : t.left.mood" [name]="t.left.name + ', ' + t.left.relation" />
+    </div>
+    <div class="invitado" [style.left.%]="t.rightX" [style.top.%]="t.seatY" [style.--i]="t.index * 2 + 1">
+      <hq-character [appearance]="t.right.appearance" [expression]="t.right.mood === 'tranquilo' ? 'enojo' : t.right.mood" [name]="t.right.name + ', ' + t.right.relation" [flip]="true" />
+    </div>
+  }
+
+  <!-- Capa 3: mesas (tapan el torso de los invitados sentados) -->
+  <svg class="capa capa--mesas" viewBox="0 0 600 640" aria-hidden="true">
+    @for (t of tables(); track t.index) {
+      <g [attr.transform]="'translate(' + t.x + ' ' + t.y + ')'" class="mesa">
+        <ellipse cx="0" cy="50" rx="62" ry="9" class="mesa__sombra" />
+        <path d="M-64 0 L-58 46 Q0 58 58 46 L64 0 Z" class="mantel" />
+        <path d="M-40 6 L-38 50 M0 8 V54 M40 6 L38 50" class="mantel__pliegue" />
+        <ellipse cx="0" cy="0" rx="64" ry="18" class="mantel__tapa" />
+        <ellipse cx="0" cy="0" rx="58" ry="14.5" class="mantel__filete" />
+        <rect x="-5" y="-12" width="10" height="12" rx="2" class="florero" />
+        <path d="M-12 -14 q-9 -2 -12 5 q8 1 12 -5z M12 -14 q9 -2 12 5 q-8 1 -12 -5z" class="hoja" />
+        <circle cx="-7" cy="-17" r="6" class="rosa" />
+        <circle cx="7" cy="-17" r="6" class="rosa" />
+        <circle cx="0" cy="-24" r="6.5" class="rosa" />
+      </g>
+    }
+  </svg>
+
+  <!-- Capa 4: chispas de conflicto (interactivas) -->
+  @for (t of tables(); track t.index) {
+    <div class="chispa" [style.left.%]="t.sparkX" [style.top.%]="t.sparkY" [style.--i]="t.index" [class.chispa--abierta]="activeSpark() === t.index" [class]="'chispa chispa--' + t.side">
+      <button
+        type="button"
+        class="chispa__boton"
+        [class.chispa__boton--grave]="t.conflict.severity === 'grave'"
+        [attr.aria-expanded]="activeSpark() === t.index"
+        [attr.aria-describedby]="'chispa-nota-' + t.index"
+        (click)="toggle(t.index)"
+      >
+        <hq-icon [name]="t.conflict.severity === 'grave' ? 'grave' : 'conflicto'" [size]="18" [stroke]="2" />
+        <span class="solo-lectores">Conflicto entre {{ t.left.name }} y {{ t.right.name }}</span>
+      </button>
+      <div class="chispa__nota" role="tooltip" [id]="'chispa-nota-' + t.index">
+        <p class="chispa__pareja">{{ t.left.name }} y {{ t.right.name }}</p>
+        <p class="chispa__motivo">{{ t.conflict.reason }}</p>
+        <p class="chispa__veredicto">
+          {{ t.conflict.severity === 'grave' ? 'Conflicto grave: ni siquiera en mesas vecinas.' : 'Definitivamente no pueden compartir mesa.' }}
+        </p>
+      </div>
+    </div>
+  }
+
+  <!-- Capa 5: los novios -->
+  <div class="novios">
+    <hq-character class="novio" [appearance]="couple[1].appearance" [expression]="couple[1].mood" pose="cuerpo" [name]="couple[1].name + ', ' + couple[1].role" [flip]="true" />
+    <hq-character class="novia" [appearance]="couple[0].appearance" [expression]="couple[0].mood" pose="cuerpo" [name]="couple[0].name + ', ' + couple[0].role" />
+  </div>
+
+  <!-- Capa 6: flores en primer plano -->
+  <svg class="capa capa--flores" viewBox="0 0 600 640" aria-hidden="true">
+    @for (c of bouquets; track $index) {
+      <g [attr.transform]="'translate(' + c.x + ' ' + c.y + ') scale(' + c.s + ')'" class="ramillete">
+        <path d="M-14 4 q-14 -2 -20 8 q12 3 20 -8z M14 4 q14 -2 20 8 q-12 3 -20 -8z M-4 -12 q-6 -12 2 -20 q5 10 -2 20z" class="hoja" />
+        <circle cx="-10" cy="0" r="9" class="rosa" />
+        <circle cx="10" cy="0" r="9" class="rosa" />
+        <circle cx="0" cy="-9" r="10" class="rosa rosa--clara" />
+        <path d="M0 -9 m1.2 0 a1.2 1.2 0 1 1 -2.4 0 a3.6 3.6 0 1 1 7.2 0 a6 6 0 1 1 -12 0" class="espiral" />
+        <path d="M-10 0 m1 0 a1 1 0 1 1 -2 0 a3 3 0 1 1 6 0" class="espiral" />
+        <path d="M10 0 m1 0 a1 1 0 1 1 -2 0 a3 3 0 1 1 6 0" class="espiral" />
+      </g>
+    }
+  </svg>
+</div>
+<p class="leyenda">
+  <hq-icon name="conflicto" [size]="14" [stroke]="2" />
+  Toca los destellos: la distribución que alguien hizo a mano ya tiene problemas.
+</p>

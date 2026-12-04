@@ -1,0 +1,115 @@
+@use 'mixins' as *;
+
+// Botones de papelería: radio mínimo y filete dorado interior,
+// como un sello grabado sobre cartulina.
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-chocolate);
+  --btn-borde: var(--c-chocolate);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.7em 1.4em;
+  border: 1px solid var(--btn-borde);
+  border-radius: var(--r-control);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-media) var(--ease-elegante),
+    color var(--dur-media) var(--ease-elegante),
+    transform var(--dur-media) var(--ease-elegante),
+    box-shadow var(--dur-media) var(--ease-elegante);
+  @include foco-visible;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+
+  hq-icon {
+    flex: none;
+  }
+}
+
+.btn--primario {
+  --btn-bg: var(--c-borgona);
+  --btn-fg: var(--c-blanco);
+  --btn-borde: var(--c-borgona);
+  box-shadow: var(--sombra-boton);
+  position: relative;
+  // Filete dorado interior
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid color-mix(in oklab, var(--c-dorado) 75%, transparent);
+    border-radius: 1px;
+    pointer-events: none;
+  }
+  &:hover {
+    --btn-bg: var(--c-borgona-hondo);
+    color: var(--c-blanco);
+  }
+}
+
+.btn--secundario {
+  --btn-bg: var(--c-blanco);
+  --btn-borde: var(--c-chocolate);
+  &:hover {
+    --btn-bg: var(--c-chocolate);
+    --btn-fg: var(--c-marfil);
+  }
+}
+
+.btn--sutil {
+  --btn-borde: transparent;
+  padding-inline: 0.8em;
+  &:hover {
+    --btn-bg: var(--c-borgona-velo);
+    transform: none;
+  }
+}
+
+.btn--grande {
+  min-height: 56px;
+  padding: 0.85em 1.75em;
+  font-size: var(--fs-base);
+}
+
+.btn--compacto {
+  min-height: 36px;
+  padding: 0.45em 0.9em;
+  font-size: var(--fs-xs);
+}
+
+// Control todavía no conectado al motor: visible pero honesto.
+.btn--pendiente,
+.btn[aria-disabled='true'],
+.btn:disabled {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-texto-tenue);
+  --btn-borde: var(--c-disponible);
+  border-style: dashed;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  &::before {
+    display: none;
+  }
+  &:hover {
+    --btn-bg: transparent;
+    --btn-fg: var(--c-texto-tenue);
+    transform: none;
+  }
+}

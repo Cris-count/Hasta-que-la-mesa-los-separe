@@ -1,0 +1,118 @@
+:host {
+  display: block;
+}
+
+.boceto {
+  margin: 0;
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.lienzo {
+  overflow-x: auto;
+}
+
+svg {
+  width: 100%;
+  min-width: 30rem;
+  height: auto;
+}
+
+.nivel {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  fill: var(--c-texto-suave);
+}
+
+.arista {
+  stroke: var(--c-chocolate);
+  stroke-width: 1.5;
+}
+
+.arista--podado {
+  stroke: var(--c-conflicto);
+  stroke-dasharray: 4 3;
+}
+
+.arista--agotado {
+  stroke: var(--c-retroceso);
+}
+
+.nodo {
+  fill: var(--c-blanco);
+  stroke: var(--c-chocolate);
+  stroke-width: 1.5;
+}
+
+.nodo__texto {
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--c-texto);
+}
+
+.hijo--podado .nodo {
+  fill: var(--c-conflicto-velo);
+  stroke: var(--c-conflicto);
+}
+
+.cruz {
+  stroke: var(--c-conflicto);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.hijo--agotado .nodo {
+  fill: var(--c-retroceso-velo);
+  stroke: var(--c-retroceso);
+  stroke-dasharray: 3 2;
+}
+
+.marca {
+  font-family: var(--font-text);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--c-retroceso-texto);
+}
+
+.hijo--solucion .nodo,
+.hijo--actual .nodo {
+  fill: var(--c-valido-velo);
+  stroke: var(--c-valido);
+}
+
+.anillo {
+  fill: none;
+  stroke: var(--c-valido);
+}
+
+figcaption {
+  display: grid;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+
+  p {
+    margin: 0;
+  }
+}
+
+.podas {
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  ol {
+    margin: var(--sp-2) 0;
+    padding-left: 1.3em;
+    display: grid;
+    gap: 3px;
+  }
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}

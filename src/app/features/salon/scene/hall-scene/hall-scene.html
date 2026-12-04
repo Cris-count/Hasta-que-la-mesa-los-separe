@@ -1,0 +1,57 @@
+@let f = frame();
+<div #visor class="visor" tabindex="0" role="region"
+  aria-label="Salón isométrico. Flechas para desplazar, más y menos para acercar o alejar, cero para ajustar. Para elegir mesas e invitados con teclado, usa la lista del salón."
+  (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)" (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerUp($event)" (wheel)="onWheel($event)" (keydown)="onKey($event)" (click)="onBackground($event)">
+  <div class="mundo" [class.suave]="smooth()" [style.width.px]="f.width" [style.height.px]="f.height"
+    [style.transform]="transform()" [style.--etiqueta]="labelScale()">
+    <hq-hall-floor [layout]="store.layout()" [frame]="f" [doorLit]="doorLit()" [rings]="rings()" [links]="links()" />
+    <div class="objetos" [style.transform]="'translate(' + f.ox + 'px,' + f.oy + 'px)'">
+      <hq-hall-decor [layout]="store.layout()" [frame]="f" />
+      @for (x of tables(); track x.t.index) {
+        <hq-scene-table [table]="x.t" [state]="x.state" (pick)="pickTable($event)"
+          [style.transform]="'translate(' + x.pos.x + 'px,' + x.pos.y + 'px)'" [style.z-index]="x.z" />
+      }
+      @for (c of chairs(); track c.c.id) {
+        <hq-scene-chair [side]="c.c.side" [occupied]="c.occupied"
+          [style.transform]="'translate(' + c.pos.x + 'px,' + c.pos.y + 'px)'" [style.z-index]="c.z" />
+      }
+      @for (g of figures(); track g.a.person.id) {
+        <hq-scene-figure [actor]="g.a" [selected]="g.selected" (pick)="pickGuest($event)"
+          [style.transform]="'translate(' + g.pos.x + 'px,' + g.pos.y + 'px)'" [style.z-index]="g.a.z" />
+      }
+    </div>
+    <div class="etiquetas">
+      @for (l of landmarks(); track l.key) {
+        <span class="hito" [style.left.px]="l.x" [style.top.px]="l.y"><hq-icon [name]="l.icon" [size]="12" /> {{ l.label }}</span>
+      }
+      @for (x of tables(); track x.t.index) {
+        <button type="button" tabindex="-1" class="rotulo" [attr.data-estado]="x.state" [attr.data-vecindad]="x.neighbor"
+          [style.left.px]="x.lx" [style.top.px]="x.ly" (click)="pickTable(x.t.index); $event.stopPropagation()">
+          <strong>Mesa {{ x.t.number }}</strong> <span class="t-numero">{{ x.occ }}/{{ x.t.capacity }}</span>
+          @if (x.icon) { <span class="estado"><hq-icon [name]="x.icon" [size]="12" /> {{ x.stateLabel }}@if (x.isSearch) { · {{ store.playbackSource() === 'motor-java' ? 'motor Java' : 'demostración' }} }</span> }
+          @if (x.neighbor === 'vecina') { <span class="estado"><hq-icon name="union" [size]="12" /> Vecina</span> }
+          @if (x.neighbor === 'no-vecina') { <span class="estado">No vecina</span> }
+          @if (store.neighborMode()) { <span class="zona">{{ x.zone }}</span> }
+        </button>
+      }
+      @for (n of nameTags(); track n.id) {
+        <span class="nombre" [class.nombre--sel]="n.selected" [style.left.px]="n.x" [style.top.px]="n.y">
+          @if (n.pending) { <hq-icon name="ubicacion" [size]="11" /> }{{ n.name }}@if (n.pending) { · pendiente }
+        </span>
+      }
+      @if (bubble(); as b) {
+        <span class="globo" role="status" [style.left.px]="b.x" [style.top.px]="b.y">{{ b.text }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="controles" role="group" aria-label="Cámara del salón">
+    <button type="button" class="btn btn--secundario btn--compacto" (click)="zoom(1.25)" aria-label="Acercar">+</button>
+    <span class="t-numero zoom" aria-live="polite">{{ zoomPercent() }} %</span>
+    <button type="button" class="btn btn--secundario btn--compacto" (click)="zoom(0.8)" aria-label="Alejar">−</button>
+    <button type="button" class="btn btn--secundario btn--compacto" (click)="fit()">Ajustar</button>
+  </div>
+  <p class="ayuda">Arrastra para desplazar · Ctrl + rueda o pellizco para acercar</p>
+  @if (wheelHint()) { <p class="aviso" role="status">Para ampliar el salón usa Ctrl + rueda o los botones</p> }
+</div>

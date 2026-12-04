@@ -1,0 +1,320 @@
+<div class="pagina">
+  <header class="portada">
+    <p class="acto">Acto III · Que comience el caos</p>
+    <h1>Detrás del algoritmo</h1>
+    <p class="entrada">
+      Cómo el motor en Java decide quién se sienta con quién: la representación con arreglos y matrices,
+      las cuatro preguntas del método, la poda, el retroceso y el costo de hacerlo.
+    </p>
+  </header>
+
+  <div class="cuerpo">
+    <nav class="indice" aria-label="Secciones">
+      <ol>
+        @for (s of indice; track s[0]) { <li><a routerLink="/detras-del-algoritmo" [fragment]="s[0]">{{ s[1] }}</a></li> }
+      </ol>
+    </nav>
+
+    <article class="texto">
+      <section id="enunciado">
+        <h2>Enunciado</h2>
+        <p>
+          Valentina y Sebastián se casan y deben sentar a {{ stats().guests }} invitados en {{ stats().tables }} mesas
+          ({{ stats().seats }} puestos en total). Las familias arrastran conflictos: hay personas que no pueden compartir
+          mesa y conflictos graves que tampoco admiten mesas vecinas. Además, hay parejas y menores que deben sentarse
+          juntos, e invitados que deben evitar ciertas zonas del salón.
+        </p>
+        <p>
+          Cuando todo parece resuelto llegan invitados inesperados con sus propios conflictos. Hay que reorganizar la
+          boda moviendo al menor número posible de personas, o demostrar que no hay forma de sentarlos.
+        </p>
+      </section>
+
+      <section id="objetivo-general">
+        <h2>Objetivo general</h2>
+        <p>
+          Resolver la distribución de invitados con un algoritmo de backtracking implementado en Java, capaz de
+          incorporar invitados y restricciones nuevas en tiempo real y de reorganizar la boda con el mínimo de
+          movimientos, comunicando con honestidad si la solución es válida, óptima o inexistente.
+        </p>
+      </section>
+
+      <section id="objetivos-especificos">
+        <h2>Objetivos específicos</h2>
+        <ul>
+          <li>Representar el problema con arreglos y matrices que permitan validar cada decisión en tiempo constante o lineal.</li>
+          <li>Implementar la versión académica (orden natural, primera solución) y una versión definitiva con orden heurístico y poda anticipada.</li>
+          <li>Aplicar las cuatro preguntas del método: representación de <code>sol[]</code>, caso base, opciones y restricciones.</li>
+          <li>Restaurar correctamente el estado al retroceder y comprobarlo con pruebas automáticas.</li>
+          <li>Minimizar los movimientos al reorganizar mediante ramificación y poda y demostrar el óptimo cuando la búsqueda termina.</li>
+          <li>Validar cada solución con un validador independiente y distinguir «sin solución» de «límite alcanzado».</li>
+          <li>Mostrar las decisiones reales del motor (traza, métricas y movimientos) en una interfaz Angular.</li>
+        </ul>
+      </section>
+
+      <section id="justificacion">
+        <h2>Justificación</h2>
+        <p>
+          Hay {{ stats().guests }} invitados y {{ stats().tables }} mesas. Probar todas las combinaciones significaría
+          revisar hasta {{ stats().tables }}<sup>{{ stats().guests }}</sup> distribuciones. Backtracking construye la
+          distribución invitado por invitado y, en cuanto una decisión viola una regla, abandona esa rama entera sin
+          completarla.
+        </p>
+        <p>
+          Es un problema de satisfacción de restricciones con decisiones discretas (una mesa por invitado). Ahí
+          backtracking es exacto: si existe una solución la encuentra, y si recorre todo el árbol sin hallarla, queda
+          demostrado que no existe. Una búsqueda interrumpida por un límite no demuestra nada, y así se informa.
+        </p>
+      </section>
+
+      <section id="representacion">
+        <h2>Representación</h2>
+        <p>
+          La solución es un arreglo <code>int[] sol</code> de tamaño n. <code>sol[pos]</code> representa la mesa asignada
+          al invitado situado en la posición <code>pos</code> del orden de búsqueda; vale −1 mientras no se ha decidido.
+          Un arreglo basta porque cada invitado tiene exactamente una mesa y se accede por posición en O(1).
+        </p>
+      </section>
+
+      <section id="estructuras">
+        <h2>Estructuras de datos</h2>
+        <dl class="estructuras">
+          <div><dt><code>int[] sol</code></dt><dd>Mesa de cada posición del orden de búsqueda; −1 si aún no tiene.</dd></div>
+          <div><dt><code>int[] orden</code></dt><dd><code>orden[pos]</code> = qué invitado se decide en esa posición (el motor definitivo usa un orden heurístico).</dd></div>
+          <div><dt><code>int[] ocupacion</code></dt><dd>Puestos usados por mesa: la capacidad se revisa en O(1).</dd></div>
+          <div><dt><code>int[][] conflictos</code></dt><dd>Matriz n × n: 0 sin conflicto, 1 normal, 2 grave. Simétrica.</dd></div>
+          <div><dt><code>boolean[][] juntos</code></dt><dd>Matriz n × n de uniones obligatorias (parejas, menores con su adulto, familia).</dd></div>
+          <div><dt><code>boolean[][] mesasVecinas</code></dt><dd>Matriz m × m: un conflicto grave también prohíbe mesas vecinas.</dd></div>
+          <div><dt><code>boolean[][] permitida</code></dt><dd>Matriz n × m: zonas prohibidas u obligatorias por invitado.</dd></div>
+        </dl>
+        <p>
+          Las matrices responden en tiempo constante «¿estos dos están en conflicto?», que es la pregunta que más se
+          repite durante la búsqueda. Cuestan O(n²) de memoria, que para 40 invitados son 1600 casillas.
+        </p>
+      </section>
+
+      <section id="preguntas">
+        <h2>Las cuatro preguntas</h2>
+        <ol class="preguntas">
+          <li><strong>¿Qué va en cada casilla?</strong> En <code>sol[pos]</code>, la mesa asignada al invitado situado en la posición <code>pos</code> del orden de búsqueda.</li>
+          <li><strong>¿Cuándo está completa la solución?</strong> El caso base ocurre cuando todos los invitados están asignados: <code>pos == n</code>.</li>
+          <li><strong>¿Qué opciones se prueban?</strong> Las opciones son las mesas disponibles: de la 0 a la m − 1. Al reorganizar, la mesa anterior del invitado se prueba primero.</li>
+          <li><strong>¿Qué restricciones existen?</strong> Capacidad, zona permitida, incompatibilidad (conflicto normal), conflicto grave en mesa vecina y uniones obligatorias. Las restricciones se evalúan antes de realizar la llamada recursiva.</li>
+        </ol>
+      </section>
+
+      <section id="caso-base">
+        <h2>Caso base</h2>
+        <p>
+          <code>if (pos == sol.length) return true;</code> Cuando la posición alcanza n, todos tienen mesa y cada
+          asignación pasó la validación: la distribución es válida. En la versión que minimiza movimientos, el caso base
+          guarda una <em>copia</em> de la solución y la búsqueda continúa para demostrar que no hay otra mejor.
+        </p>
+      </section>
+
+      <section id="llamadas">
+        <h2>Llamadas recursivas</h2>
+        <p>
+          Cada llamada <code>backtracking(pos)</code> decide un solo invitado y, si su elección es válida, se llama a sí
+          misma con <code>pos + 1</code>. La profundidad máxima de la pila es n (40 en la boda; 41 a 43 con las
+          sorpresas), muy lejos del límite de la pila de Java.
+        </p>
+      </section>
+
+      <section id="ciclo">
+        <h2>Ciclo de opciones</h2>
+        <p>
+          Dentro de cada llamada, un ciclo <code>for</code> recorre las mesas. Cada vuelta es una rama del árbol. El
+          ciclo se corta en cuanto una rama completa la solución (<code>return true</code>) y se agota cuando ninguna
+          mesa sirve.
+        </p>
+      </section>
+
+      <section id="validacion">
+        <h2>Validación</h2>
+        <p>
+          <code>esValida(pos, mesa)</code> solo compara con los invitados que ya tienen mesa: es una validación
+          <strong>parcial</strong>. La solución final se comprueba otra vez con un validador independiente que trabaja
+          con los identificadores originales y no reutiliza el código de la búsqueda (validación <strong>completa</strong>).
+          Si ese validador la rechaza, la respuesta se marca como error interno y no se confirma.
+        </p>
+      </section>
+
+      <section id="poda">
+        <h2>Poda</h2>
+        <p>
+          Cuando <code>esValida</code> devuelve <code>false</code>, esa mesa no se explora: el subárbol completo queda
+          descartado sin generarlo. El motor cuenta las podas por restricción (capacidad, incompatibilidad, vecindad,
+          unión, ubicación y costo). Además adelanta una poda: si a un grupo unido le faltan miembros por sentar y la
+          mesa ya no tiene sitio para todos, la rama se corta antes de llegar al choque.
+        </p>
+      </section>
+
+      <section id="retroceso">
+        <h2>Retroceso</h2>
+        <p>
+          Si ninguna mesa sirve para el invitado de la posición <code>pos</code>, la función devuelve
+          <code>false</code>. El control regresa a la llamada de <code>pos − 1</code>, que prueba su siguiente mesa. Eso
+          es retroceder: revisar una decisión anterior porque la actual no tiene salida.
+        </p>
+      </section>
+
+      <section id="deshacer">
+        <h2>Deshacer</h2>
+        <p>
+          Antes de probar la siguiente mesa se deshace la elección: <code>ocupacion[mesa]--</code> y
+          <code>sol[pos] = -1</code>. Si no se deshiciera, la ocupación quedaría inflada y las ramas siguientes verían
+          mesas llenas que en realidad están libres: el algoritmo descartaría soluciones válidas. Las pruebas
+          (<code>RestauracionTest</code>) comprueban que, tras una búsqueda completa, todo el estado vuelve a cero.
+        </p>
+      </section>
+
+      <section id="arbol">
+        <h2>Árbol de decisiones</h2>
+        <p>
+          Cada nivel del árbol es una posición <code>pos</code>; cada hijo, una mesa probada. Este es el árbol que recorre
+          la prueba de escritorio 1 (cuatro invitados, dos mesas de 3, conflicto A–B, unión C–D):
+        </p>
+        <ul class="arbol" aria-label="Árbol de decisiones de la prueba de escritorio 1">
+          <li>A → mesa 1 <span class="arbol__marca">válida</span>
+            <ul>
+              <li>B → mesa 1 <span class="arbol__marca arbol__marca--poda">poda: conflicto con A</span></li>
+              <li>B → mesa 2 <span class="arbol__marca">válida</span>
+                <ul>
+                  <li>C → mesa 1 <span class="arbol__marca">válida</span>
+                    <ul>
+                      <li>D → mesa 1 <span class="arbol__marca">válida: unida a C</span>
+                        <ul><li><strong>Caso base:</strong> solución</li></ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <p>
+          Cinco llamadas, una poda, cero retrocesos. Con mesas de 2 el mismo árbol se agota: 9 llamadas y 8 retrocesos
+          hasta volver a la raíz, lo que demuestra que no hay solución.
+        </p>
+      </section>
+
+      <section id="escritorio">
+        <h2>Prueba de escritorio</h2>
+        <p>Invitados A, B, C y D; dos mesas; conflicto normal A–B; unión obligatoria C–D. Versión básica (orden natural).</p>
+        <div class="tabla-envoltura">
+          <table class="escritorio">
+            <caption>Mesas de 3 puestos, numeradas desde 1 (en Java el índice empieza en 0). Cifras verificadas por <code>PruebaEscritorioTest</code></caption>
+            <thead><tr><th scope="col">Llamada</th><th scope="col">Invitado</th><th scope="col">Mesa 1</th><th scope="col">Mesa 2</th><th scope="col">sol[]</th></tr></thead>
+            <tbody>
+              <tr><td>backtracking(0)</td><td>A</td><td>válida: elegir</td><td>—</td><td><code>[1, ·, ·, ·]</code></td></tr>
+              <tr><td>backtracking(1)</td><td>B</td><td>poda: conflicto con A</td><td>válida: elegir</td><td><code>[1, 2, ·, ·]</code></td></tr>
+              <tr><td>backtracking(2)</td><td>C</td><td>válida: elegir</td><td>—</td><td><code>[1, 2, 1, ·]</code></td></tr>
+              <tr><td>backtracking(3)</td><td>D</td><td>válida (unida a C)</td><td>—</td><td><code>[1, 2, 1, 1]</code></td></tr>
+              <tr><td>backtracking(4)</td><td colspan="3">caso base: solución</td><td>5 llamadas, 1 poda, 0 retrocesos</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Con mesas de <strong>2</strong> puestos el mismo caso no tiene solución: A y B ocupan una silla en cada mesa y no
+          queda ninguna mesa con dos sillas libres para C y D. El algoritmo lo demuestra recorriendo todo el árbol:
+          9 llamadas, 18 opciones evaluadas, 8 asignaciones, 10 podas y 8 retrocesos. El documento
+          <code>DESKTOP_TRACE.md</code> contiene cuatro pruebas completas paso a paso; la cuarta es una reorganización con un
+          invitado inesperado, transcrita de la traza real del motor definitivo.
+        </p>
+      </section>
+
+      <section id="basico">
+        <h2>Java básico</h2>
+        <p>La versión que se escribe en la sustentación (<code>BacktrackingBasico.java</code>, simplificada sin contadores):</p>
+        <pre class="codigo"><code>{{ codigoBasico }}</code></pre>
+      </section>
+
+      <section id="definitivo">
+        <h2>Java definitivo</h2>
+        <p>
+          <code>MotorBacktracking</code> conserva la misma estructura y añade: un orden heurístico (primero los grupos
+          unidos y los invitados con menos mesas posibles), la anticipación de uniones, eventos de traza, límites de
+          tiempo y nodos, y cancelación. En la boda inicial, la versión básica necesita 19 885 llamadas; la definitiva,
+          41 (cifras de <code>BodaInicialTest</code>).
+        </p>
+      </section>
+
+      <section id="optimizacion">
+        <h2>Optimización de movimientos</h2>
+        <p>
+          Al llegar un invitado inesperado, primero se intenta ubicarlo sin mover a nadie. Si no es posible, se
+          reorganiza con <strong>ramificación y poda</strong>: el costo es el número de invitados ya ubicados que cambian
+          de mesa (los nuevos y los retirados no cuentan). Una rama se poda cuando su costo más los movimientos
+          inevitables ya alcanza la mejor solución conocida.
+        </p>
+        <pre class="codigo"><code>{{ codigoCosto }}</code></pre>
+        <p>
+          Solo cuando la búsqueda recorre el árbol completo sin interrupciones se informa «óptimo demostrado». Si se
+          agota el tiempo, se informa «mejor solución hasta el límite». Esta lógica se comparó con una enumeración
+          exhaustiva independiente en 120 casos de prueba.
+        </p>
+      </section>
+
+      <section id="complejidad">
+        <h2>Complejidad</h2>
+        <ul>
+          <li><strong>Espacio de búsqueda:</strong> m<sup>n</sup> asignaciones completas; el árbol incluye además los estados parciales: (m<sup>n+1</sup> − 1)/(m − 1) nodos.</li>
+          <li><strong>Tiempo, peor caso:</strong> versión básica O(m<sup>n</sup> · m · n), porque cada nodo prueba m mesas y cada validación revisa hasta n invitados. Al reorganizar, la cota de movimientos añade O(n²) por nodo: O(m<sup>n</sup> · n · (m + n)). Sigue siendo exponencial: la poda reduce las ramas exploradas, pero no garantiza que todo caso se resuelva rápido.</li>
+          <li><strong>Memoria:</strong> O(n² + m² + n·m) por las matrices de conflictos, uniones, vecindad y zonas permitidas; O(n + m) por <code>sol</code>, <code>mesaDe</code>, <code>ocupacion</code> y la copia de la mejor solución; pila de recursión de profundidad n + 1; y la traza, acotada por <code>maxEventos</code> (3000 por defecto), con una copia de <code>sol</code> en los eventos que la llevan. En total, O(n² + m² + n·m + E·n), con E = <code>maxEventos</code>.</li>
+          <li><strong>En la práctica:</strong> las cifras reales de cada búsqueda (llamadas, podas, retrocesos y tiempo) las muestra el <a routerLink="/simulador">panel del simulador</a>. Detalle en <code>BACKTRACKING_COMPLEXITY.md</code>.</li>
+        </ul>
+      </section>
+
+      <section id="resultados">
+        <h2>Resultados reales</h2>
+        <p>Cifras impresas por las pruebas Java (<code>BodaInicialTest</code>) y confirmadas por la API en el navegador:</p>
+        <div class="tabla-envoltura">
+          <table class="escritorio">
+            <caption>Boda inicial: 40 invitados, 8 mesas de 6 puestos</caption>
+            <thead><tr><th scope="col">Caso</th><th scope="col">Estado</th><th scope="col">Llamadas</th><th scope="col">Podas</th><th scope="col">Retrocesos</th><th scope="col">Movimientos</th></tr></thead>
+            <tbody>
+              <tr><td>Distribución inicial, versión básica</td><td>Primera solución</td><td>19 885</td><td>139 022</td><td>19 844</td><td>—</td></tr>
+              <tr><td>Distribución inicial, versión definitiva</td><td>Primera solución</td><td>41</td><td>114</td><td>0</td><td>—</td></tr>
+              <tr><td>Llega Cristina</td><td>Óptimo demostrado</td><td>42</td><td>287</td><td>41</td><td>1</td></tr>
+              <tr><td>Invitado sin conflictos</td><td>Óptimo demostrado</td><td>42</td><td>287</td><td>41</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Cristina no cabe en ninguna mesa sin mover a nadie, y el motor demostró que basta con mover a una persona. Una
+          unión que encadena a dos personas en conflicto se rechaza sin buscar («Demostrado sin buscar»). Los tiempos
+          medidos por HTTP rondan los 15 ms de mediana, casi todo transporte: el motor tarda 0–1 ms. Las 120
+          comparaciones con una enumeración exhaustiva coinciden en existencia y en mínimo de movimientos.
+        </p>
+      </section>
+
+      <section id="limitaciones">
+        <h2>Limitaciones</h2>
+        <ul>
+          <li>El peor caso es exponencial: con otras restricciones el motor puede alcanzar sus límites. En ese caso informa «límite alcanzado» y no afirma que no exista solución.</li>
+          <li>La optimalidad solo se garantiza para el criterio definido (número de invitados ya ubicados que cambian de mesa), no para preferencias que no estén modeladas.</li>
+          <li>La versión básica no atiende el tiempo máximo ni la cancelación; solo el límite de nodos.</li>
+          <li>La traza guarda como máximo los primeros eventos configurados; las métricas siempre son exactas.</li>
+          <li>Los niveles del laboratorio <a routerLink="/aprende">/aprende</a> son guiones educativos verificados, no ejecuciones del motor.</li>
+          <li>No hay base de datos: la configuración se guarda en el navegador y los trabajos del servidor se pierden al reiniciarlo.</li>
+        </ul>
+      </section>
+
+      <section id="conclusiones">
+        <h2>Conclusiones</h2>
+        <p>
+          Backtracking convierte un problema imposible de enumerar (8<sup>40</sup> combinaciones) en una búsqueda que,
+          gracias a la poda, termina en decenas de llamadas para esta boda. Las cuatro preguntas del método definen el
+          algoritmo completo, y la restauración del estado al retroceder es lo que lo hace correcto.
+        </p>
+        <p>
+          Con ramificación y poda la misma estructura responde además a la pregunta práctica: ¿a cuántas personas hay que
+          mover? Y lo responde con una demostración, no con una estimación. Separar validación parcial, validación
+          independiente y estados honestos («óptimo», «sin optimalidad demostrada», «límite alcanzado», «sin solución»)
+          permite confiar en lo que muestra la interfaz.
+        </p>
+      </section>
+    </article>
+  </div>
+</div>

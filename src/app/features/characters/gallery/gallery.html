@@ -1,0 +1,153 @@
+<header class="apertura contenedor">
+  <p class="t-formula">Acto I · La boda perfecta</p>
+  <h1 class="apertura__titulo">La familia imposible</h1>
+  <p class="t-lead">
+    {{ totalTexto() }}, dos familias y una lista de rencores. Abre cualquier tarjeta para leer su expediente.
+  </p>
+</header>
+
+<section class="contenedor" aria-label="Galería de invitados">
+  <form class="filtros" role="search" (submit)="$event.preventDefault()">
+    <div class="campo filtros__buscar">
+      <label class="campo__etiqueta" for="buscar">Buscar</label>
+      <div class="buscador">
+        <hq-icon name="buscar" [size]="18" />
+        <input id="buscar" class="control" type="search" placeholder="Nombre, parentesco o situación (sin importar tildes)"
+          [value]="filters().query" (input)="set('query', value($event))" />
+      </div>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-familia">Familia</label>
+      <select id="f-familia" class="control" (change)="set('family', $any(value($event)))">
+        <option value="" [selected]="filters().family === ''">Todas</option>
+        @for (fam of families(); track fam) {
+          <option [value]="fam" [selected]="filters().family === fam">{{ familyLabel[fam] }}</option>
+        }
+      </select>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-parentesco">Parentesco</label>
+      <select id="f-parentesco" class="control" (change)="set('group', value($event))">
+        <option value="" [selected]="filters().group === ''">Todos</option>
+        @for (g of availableGroups(); track g.id) {
+          <option [value]="g.id" [selected]="filters().group === g.id">{{ g.label }}</option>
+        }
+      </select>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-nivel">Conflictividad</label>
+      <select id="f-nivel" class="control" (change)="set('level', $any(value($event)))">
+        <option value="" [selected]="filters().level === ''">Cualquiera</option>
+        @for (l of levels; track l.id) {
+          <option [value]="l.id" [selected]="filters().level === l.id">{{ l.label }} ({{ l.hint }})</option>
+        }
+      </select>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-gravedad">Gravedad del conflicto</label>
+      <select id="f-gravedad" class="control" (change)="set('severity', $any(value($event)))">
+        <option value="" [selected]="filters().severity === ''">Cualquiera</option>
+        <option value="grave" [selected]="filters().severity === 'grave'">Con algún conflicto grave</option>
+        <option value="normal" [selected]="filters().severity === 'normal'">Con algún conflicto normal</option>
+        <option value="sin-conflictos" [selected]="filters().severity === 'sin-conflictos'">Sin conflictos</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-union">Uniones obligatorias</label>
+      <select id="f-union" class="control" (change)="set('union', $any(value($event)))">
+        <option value="" [selected]="filters().union === ''">Cualquiera</option>
+        <option value="con" [selected]="filters().union === 'con'">Debe compartir mesa con alguien</option>
+        <option value="sin" [selected]="filters().union === 'sin'">Sin uniones obligatorias</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="f-orden">Ordenar por</label>
+      <select id="f-orden" class="control" (change)="sort.set($any(value($event)))">
+        @for (o of sortOptions; track o.id) {
+          <option [value]="o.id" [selected]="sort() === o.id">{{ o.label }}</option>
+        }
+      </select>
+    </div>
+  </form>
+
+  <div class="resultado" aria-live="polite">
+    <p>
+      <strong>{{ visible().length }}</strong> de {{ cards().length }} invitados
+    </p>
+    @if (filtering() || sort() !== 'id') {
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="clear()">
+        <hq-icon name="reiniciar" [size]="16" />
+        Restablecer filtros y orden
+      </button>
+    }
+  </div>
+
+  @if (visible().length) {
+    <ul class="tarjetas">
+      @for (c of visible(); track c.guest.id) {
+        <li>
+          <a class="tarjeta" [class.tarjeta--novio]="c.guest.family === 'novio'" [class.tarjeta--externo]="c.group === 'allegados' || c.guest.family === 'externo'" routerLink="." [queryParams]="{ invitado: c.guest.id }"
+            [attr.aria-label]="c.guest.name + ', ' + c.guest.relation + '. ' + levelLabel(c.level) + '. Abrir expediente'">
+            <span class="tarjeta__retrato">
+              <hq-character [appearance]="c.guest.appearance" [expression]="c.guest.mood" />
+            </span>
+            <span class="tarjeta__nombre">{{ c.guest.name }}</span>
+            <span class="tarjeta__parentesco">
+              {{ c.guest.relation }}
+              <span class="tarjeta__familia">· {{ c.guest.family === 'externo' ? 'externo' : c.guest.family }}</span>
+            </span>
+            <span class="tarjeta__situacion">{{ c.guest.situation }}</span>
+            <span class="tarjeta__pie" [attr.data-nivel]="c.level">
+              <span class="medidor" aria-hidden="true">
+                @for (n of [0, 1, 2, 3]; track n) {
+                  <i [class.lleno]="n < c.conflicts"></i>
+                }
+              </span>
+              {{ levelLabel(c.level) }}
+              @if (c.conflicts) {
+                <span class="t-nota">· {{ c.conflicts }} {{ c.conflicts === 1 ? 'conflicto' : 'conflictos' }}</span>
+              }
+              @if (c.graves) {
+                <hq-icon class="grave" name="grave" [size]="15" label="Tiene un conflicto grave" />
+              }
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="vacio">
+      <p class="t-editorial">Nadie coincide con esa búsqueda.</p>
+      <p>Prueba con otro nombre o quita algún filtro.</p>
+      <button type="button" class="btn btn--secundario" (click)="clear()">Quitar filtros</button>
+    </div>
+  }
+
+  <p class="siguiente">
+    <a routerLink="/relaciones" class="btn btn--primario">
+      <hq-icon name="grafo" [size]="18" />
+      Ver quién no soporta a quién
+    </a>
+  </p>
+</section>
+
+<dialog #dialogo class="dialogo" (cancel)="$event.preventDefault(); close()" (click)="onBackdrop($event)"
+  aria-label="Expediente del invitado">
+  @if (selectedId() !== null) {
+    <hq-guest-dossier [guestId]="selectedId()!" (openGuest)="open($event)" (closed)="close()" />
+    <nav class="dialogo__pasos" aria-label="Recorrer expedientes">
+      @if (neighbors().prev; as p) {
+        <button type="button" class="btn btn--secundario btn--compacto" (click)="open(p.id)">
+          <hq-icon name="flecha-izquierda" [size]="16" /> {{ p.name }}
+        </button>
+      } @else {
+        <span></span>
+      }
+      @if (neighbors().next; as n) {
+        <button type="button" class="btn btn--secundario btn--compacto" (click)="open(n.id)">
+          {{ n.name }} <hq-icon name="flecha" [size]="16" />
+        </button>
+      }
+    </nav>
+  }
+</dialog>

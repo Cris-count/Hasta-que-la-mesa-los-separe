@@ -1,0 +1,600 @@
+{
+  "solicitud": {
+    "tipo": "RESOLVER",
+    "configuracion": {
+      "invitados": [
+        {
+          "id": 0,
+          "nombre": "Roberto",
+          "esMenor": false
+        },
+        {
+          "id": 1,
+          "nombre": "Patricia",
+          "esMenor": false
+        },
+        {
+          "id": 2,
+          "nombre": "Marcela",
+          "esMenor": false
+        },
+        {
+          "id": 3,
+          "nombre": "Fernando",
+          "esMenor": false
+        },
+        {
+          "id": 4,
+          "nombre": "Camila",
+          "esMenor": false
+        },
+        {
+          "id": 5,
+          "nombre": "Nicolás",
+          "esMenor": false
+        },
+        {
+          "id": 6,
+          "nombre": "Teresa",
+          "esMenor": false
+        },
+        {
+          "id": 7,
+          "nombre": "Eduardo",
+          "esMenor": false
+        },
+        {
+          "id": 8,
+          "nombre": "Mauricio",
+          "esMenor": false
+        },
+        {
+          "id": 9,
+          "nombre": "Claudia",
+          "esMenor": false
+        },
+        {
+          "id": 10,
+          "nombre": "Daniela",
+          "esMenor": false
+        },
+        {
+          "id": 11,
+          "nombre": "Andrés",
+          "esMenor": false
+        },
+        {
+          "id": 12,
+          "nombre": "Ricardo",
+          "esMenor": false
+        },
+        {
+          "id": 13,
+          "nombre": "Lucía",
+          "esMenor": false
+        },
+        {
+          "id": 14,
+          "nombre": "Sofía",
+          "esMenor": true
+        },
+        {
+          "id": 30,
+          "nombre": "Juliana",
+          "esMenor": false
+        },
+        {
+          "id": 31,
+          "nombre": "Manuela",
+          "esMenor": false
+        },
+        {
+          "id": 33,
+          "nombre": "Valeria",
+          "esMenor": false
+        },
+        {
+          "id": 35,
+          "nombre": "Alejandra",
+          "esMenor": false
+        },
+        {
+          "id": 37,
+          "nombre": "Viviana",
+          "esMenor": false
+        },
+        {
+          "id": 15,
+          "nombre": "Jorge",
+          "esMenor": false
+        },
+        {
+          "id": 16,
+          "nombre": "Beatriz",
+          "esMenor": false
+        },
+        {
+          "id": 17,
+          "nombre": "Sandra",
+          "esMenor": false
+        },
+        {
+          "id": 18,
+          "nombre": "Óscar",
+          "esMenor": false
+        },
+        {
+          "id": 19,
+          "nombre": "Felipe",
+          "esMenor": false
+        },
+        {
+          "id": 20,
+          "nombre": "Mariana",
+          "esMenor": false
+        },
+        {
+          "id": 21,
+          "nombre": "Gloria",
+          "esMenor": false
+        },
+        {
+          "id": 22,
+          "nombre": "Alberto",
+          "esMenor": false
+        },
+        {
+          "id": 23,
+          "nombre": "Verónica",
+          "esMenor": false
+        },
+        {
+          "id": 24,
+          "nombre": "Esteban",
+          "esMenor": false
+        },
+        {
+          "id": 25,
+          "nombre": "Santiago",
+          "esMenor": false
+        },
+        {
+          "id": 26,
+          "nombre": "Isabella",
+          "esMenor": false
+        },
+        {
+          "id": 27,
+          "nombre": "Martín",
+          "esMenor": false
+        },
+        {
+          "id": 28,
+          "nombre": "Carolina",
+          "esMenor": false
+        },
+        {
+          "id": 29,
+          "nombre": "Samuel",
+          "esMenor": true
+        },
+        {
+          "id": 32,
+          "nombre": "Salomé",
+          "esMenor": false
+        },
+        {
+          "id": 34,
+          "nombre": "Catalina",
+          "esMenor": false
+        },
+        {
+          "id": 36,
+          "nombre": "Daniel",
+          "esMenor": false
+        },
+        {
+          "id": 38,
+          "nombre": "Hernán",
+          "esMenor": false
+        },
+        {
+          "id": 39,
+          "nombre": "Gabriela",
+          "esMenor": false
+        }
+      ],
+      "mesas": [
+        {
+          "id": 0,
+          "numero": 1,
+          "capacidad": 6,
+          "zona": "CERCA_NOVIOS",
+          "vecinas": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": 1,
+          "numero": 2,
+          "capacidad": 6,
+          "zona": "CERCA_NOVIOS",
+          "vecinas": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": 2,
+          "numero": 3,
+          "capacidad": 6,
+          "zona": "CENTRO",
+          "vecinas": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": 3,
+          "numero": 4,
+          "capacidad": 6,
+          "zona": "FONDO",
+          "vecinas": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": 4,
+          "numero": 5,
+          "capacidad": 6,
+          "zona": "CENTRO",
+          "vecinas": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": 5,
+          "numero": 6,
+          "capacidad": 6,
+          "zona": "FONDO",
+          "vecinas": [
+            4,
+            7
+          ]
+        },
+        {
+          "id": 6,
+          "numero": 7,
+          "capacidad": 6,
+          "zona": "FONDO",
+          "vecinas": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": 7,
+          "numero": 8,
+          "capacidad": 6,
+          "zona": "FONDO",
+          "vecinas": [
+            5,
+            6
+          ]
+        }
+      ],
+      "conflictos": [
+        {
+          "a": 0,
+          "b": 1,
+          "gravedad": "GRAVE",
+          "motivo": "Divorcio conflictivo"
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "gravedad": "NORMAL",
+          "motivo": "Traición entre amigas"
+        },
+        {
+          "a": 0,
+          "b": 3,
+          "gravedad": "NORMAL",
+          "motivo": "Rivalidad personal"
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "gravedad": "NORMAL",
+          "motivo": "Ruptura amorosa"
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "gravedad": "NORMAL",
+          "motivo": "Relación con su exnovio"
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "gravedad": "NORMAL",
+          "motivo": "Deuda pendiente"
+        },
+        {
+          "a": 8,
+          "b": 9,
+          "gravedad": "NORMAL",
+          "motivo": "Divorcio"
+        },
+        {
+          "a": 7,
+          "b": 12,
+          "gravedad": "NORMAL",
+          "motivo": "Disputa por una herencia"
+        },
+        {
+          "a": 10,
+          "b": 13,
+          "gravedad": "NORMAL",
+          "motivo": "Secretos familiares"
+        },
+        {
+          "a": 15,
+          "b": 16,
+          "gravedad": "GRAVE",
+          "motivo": "Divorcio conflictivo"
+        },
+        {
+          "a": 16,
+          "b": 17,
+          "gravedad": "NORMAL",
+          "motivo": "Conflicto sentimental"
+        },
+        {
+          "a": 15,
+          "b": 18,
+          "gravedad": "NORMAL",
+          "motivo": "Rivalidad"
+        },
+        {
+          "a": 19,
+          "b": 25,
+          "gravedad": "NORMAL",
+          "motivo": "Negocio fallido"
+        },
+        {
+          "a": 20,
+          "b": 23,
+          "gravedad": "NORMAL",
+          "motivo": "Rumores familiares"
+        },
+        {
+          "a": 6,
+          "b": 21,
+          "gravedad": "GRAVE",
+          "motivo": "Discusión entre abuelas"
+        },
+        {
+          "a": 5,
+          "b": 26,
+          "gravedad": "NORMAL",
+          "motivo": "Ruptura amorosa"
+        },
+        {
+          "a": 5,
+          "b": 27,
+          "gravedad": "NORMAL",
+          "motivo": "Rivalidad"
+        },
+        {
+          "a": 30,
+          "b": 34,
+          "gravedad": "GRAVE",
+          "motivo": "Rivalidad por Sebastián"
+        },
+        {
+          "a": 30,
+          "b": 31,
+          "gravedad": "NORMAL",
+          "motivo": "Amenaza de revelar secretos"
+        },
+        {
+          "a": 30,
+          "b": 35,
+          "gravedad": "NORMAL",
+          "motivo": "Juntas intentan acercarse al novio"
+        },
+        {
+          "a": 31,
+          "b": 32,
+          "gravedad": "NORMAL",
+          "motivo": "Compartieron pareja"
+        },
+        {
+          "a": 31,
+          "b": 36,
+          "gravedad": "NORMAL",
+          "motivo": "Infidelidad"
+        },
+        {
+          "a": 32,
+          "b": 36,
+          "gravedad": "NORMAL",
+          "motivo": "Infidelidad"
+        },
+        {
+          "a": 31,
+          "b": 33,
+          "gravedad": "NORMAL",
+          "motivo": "Discusiones durante las fiestas"
+        },
+        {
+          "a": 10,
+          "b": 39,
+          "gravedad": "NORMAL",
+          "motivo": "Rivalidad por Andrés"
+        },
+        {
+          "a": 11,
+          "b": 39,
+          "gravedad": "NORMAL",
+          "motivo": "Relación secreta"
+        }
+      ],
+      "uniones": [
+        {
+          "a": 0,
+          "b": 2,
+          "tipo": "PAREJA",
+          "motivo": "Roberto llega con su nueva esposa"
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "tipo": "PAREJA",
+          "motivo": "Patricia y su esposo actual"
+        },
+        {
+          "a": 10,
+          "b": 11,
+          "tipo": "PAREJA",
+          "motivo": "Daniela y su pareja"
+        },
+        {
+          "a": 15,
+          "b": 17,
+          "tipo": "PAREJA",
+          "motivo": "Jorge llega con su nueva pareja"
+        },
+        {
+          "a": 16,
+          "b": 18,
+          "tipo": "PAREJA",
+          "motivo": "Beatriz y su esposo actual"
+        },
+        {
+          "a": 26,
+          "b": 27,
+          "tipo": "PAREJA",
+          "motivo": "Isabella y su pareja"
+        },
+        {
+          "a": 4,
+          "b": 14,
+          "tipo": "MENOR",
+          "motivo": "Sofía es menor y está a cargo de Camila"
+        },
+        {
+          "a": 20,
+          "b": 29,
+          "tipo": "MENOR",
+          "motivo": "Samuel es menor y está a cargo de Mariana"
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "tipo": "PAREJA",
+          "motivo": "Los abuelos de la novia"
+        },
+        {
+          "a": 21,
+          "b": 22,
+          "tipo": "PAREJA",
+          "motivo": "Los abuelos del novio"
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "tipo": "FAMILIA",
+          "motivo": "Sin motivo indicado"
+        }
+      ],
+      "reglasUbicacion": [
+        {
+          "invitado": 30,
+          "modo": "EVITAR",
+          "zona": "CERCA_NOVIOS",
+          "motivo": "Juliana está enamorada del novio"
+        },
+        {
+          "invitado": 34,
+          "modo": "EVITAR",
+          "zona": "CERCA_NOVIOS",
+          "motivo": "Catalina es exnovia de Sebastián"
+        }
+      ]
+    },
+    "estrategia": "OPTIMIZADO",
+    "limites": {
+      "maxMilisegundos": 10000,
+      "maxNodos": 20000000,
+      "maxEventos": 3000
+    }
+  },
+  "respuesta": {
+    "estado": "SIN_SOLUCION",
+    "mensaje": "Demostrado sin buscar: la configuración contiene contradicciones o le falta capacidad.",
+    "distribucion": null,
+    "movimientos": -1,
+    "optimalidadDemostrada": false,
+    "ordenBusqueda": [],
+    "metricas": {
+      "asignaciones": 0,
+      "llamadasRecursivas": 0,
+      "mejorCosto": -1,
+      "milisegundos": 0,
+      "opcionesEvaluadas": 0,
+      "podasCapacidad": 0,
+      "podasCosto": 0,
+      "podasIncompatibilidad": 0,
+      "podasSinClasificar": 0,
+      "podasUbicacion": 0,
+      "podasUnion": 0,
+      "podasVecindad": 0,
+      "profundidadMaxima": 0,
+      "retrocesos": 0,
+      "soluciones": 0
+    },
+    "eventos": [],
+    "eventosTotales": 0,
+    "trazaTruncada": false,
+    "hallazgos": [
+      {
+        "tipo": "IMPOSIBLE",
+        "codigo": "UNION_CONTRADICTORIA",
+        "mensaje": "Roberto y Patricia deben compartir mesa (directa o indirectamente por uniones) pero tienen un conflicto.",
+        "invitados": [
+          0,
+          1
+        ]
+      },
+      {
+        "tipo": "IMPOSIBLE",
+        "codigo": "UNION_CONTRADICTORIA",
+        "mensaje": "Roberto y Fernando deben compartir mesa (directa o indirectamente por uniones) pero tienen un conflicto.",
+        "invitados": [
+          0,
+          3
+        ]
+      },
+      {
+        "tipo": "IMPOSIBLE",
+        "codigo": "UNION_CONTRADICTORIA",
+        "mensaje": "Patricia y Marcela deben compartir mesa (directa o indirectamente por uniones) pero tienen un conflicto.",
+        "invitados": [
+          1,
+          2
+        ]
+      }
+    ],
+    "validacion": null,
+    "distribucionAnterior": null,
+    "anteriorValida": null,
+    "violacionesAnterior": [],
+    "ubicacionDirecta": [],
+    "cambios": []
+  }
+}

@@ -1,0 +1,73 @@
+// Escala del personaje: 120 × 254 unidades → 42 × 89 px (≈ 1,7 m a 52 px/m).
+$w: 42px;
+$h: 89px;
+
+:host {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: $w;
+  height: $h;
+  // Pies (y ≈ 244 de 254) sobre el punto de apoyo.
+  margin: -86px 0 0 -21px;
+  pointer-events: none;
+}
+
+.recorte {
+  width: $w;
+  height: $h;
+  pointer-events: none;
+  cursor: pointer;
+
+  hq-character {
+    width: $w;
+    display: block;
+  }
+  ::ng-deep svg * {
+    pointer-events: visiblePainted;
+  }
+}
+
+.huella {
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 30px;
+  height: 10px;
+  margin-left: -15px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--c-chocolate) 22%, transparent);
+}
+
+// Sentado: se muestra hasta la cadera (y ≈ 174 de 254 → 61 px), con la
+// cadera a la altura del asiento (0,45 m → 23 px).
+:host(.sentada) {
+  height: 66px;
+  margin-top: -84px;
+
+  .recorte {
+    height: 66px;
+    overflow: hidden;
+  }
+  .huella {
+    display: none;
+  }
+}
+
+:host(.seleccionada) .huella {
+  display: block;
+  bottom: -2px;
+  width: 40px;
+  height: 14px;
+  margin-left: -20px;
+  background: none;
+  border: 3px solid var(--c-borgona);
+}
+
+:host(.sentada.seleccionada) .huella {
+  bottom: -22px;
+}
+
+:host(.atenuada) {
+  opacity: 0.45;
+}

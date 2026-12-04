@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "name": "Boda completa y validación independiente",
+      "ok": true
+    },
+    {
+      "name": "40 personajes en movimiento",
+      "ok": true
+    },
+    {
+      "name": "Cristina, mínimo y retrocesos",
+      "ok": true
+    },
+    {
+      "name": "Invitada personalizada desde Angular",
+      "ok": true
+    },
+    {
+      "name": "Rutas y resoluciones",
+      "ok": true
+    },
+    {
+      "name": "Estrategia básica y límite desde el simulador",
+      "ok": true
+    },
+    {
+      "name": "Capacidad agotada en el simulador",
+      "ok": true
+    },
+    {
+      "name": "Entradas negativas HTTP",
+      "ok": true
+    },
+    {
+      "name": "Backend desconectado y conservación de datos",
+      "ok": true
+    },
+    {
+      "name": "Entrada incorrecta y unión contradictoria en Angular",
+      "ok": true
+    },
+    {
+      "name": "Sin ubicación permitida desde Angular",
+      "ok": true
+    },
+    {
+      "name": "Cambio de conflicto invalida el resultado anterior",
+      "ok": true
+    },
+    {
+      "name": "Cancelación de búsqueda real desde Angular",
+      "ok": true
+    },
+    {
+      "name": "Árbol agotado con puestos libres desde Angular",
+      "ok": true
+    }
+  ],
+  "external": [],
+  "errors": []
+}

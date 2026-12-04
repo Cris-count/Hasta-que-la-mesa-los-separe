@@ -1,0 +1,200 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/crisa/.m2/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Hasta que la mesa los separe � backend                             [pom]
+[INFO] Motor de backtracking (Java puro)                                  [jar]
+[INFO] API REST Spring Boot                                               [jar]
+[INFO] 
+[INFO] ---------------------< co.hastaquelamesa:backend >----------------------
+[INFO] Building Hasta que la mesa los separe � backend 1.0.0              [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ----------------------< co.hastaquelamesa:motor >-----------------------
+[INFO] Building Motor de backtracking (Java puro) 1.0.0                   [2/3]
+[INFO]   from motor\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ motor ---
+[INFO] skip non existing resourceDirectory C:\Users\crisa\AppData\Local\Temp\boda-build-411d6a84-7eb0-4887-a937-ec70efb580ca\motor\src\main\resources
+[INFO] skip non existing resourceDirectory C:\Users\crisa\AppData\Local\Temp\boda-build-411d6a84-7eb0-4887-a937-ec70efb580ca\motor\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ motor ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 29 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ motor ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ motor ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ motor ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running co.hastaquelamesa.motor.BodaInicialTest
+[B sin conflictos] estado=OPTIMO_DEMOSTRADO movimientos=0 llamadas=42 opciones=328 asignaciones=41 podas=287 (cap=99 inc=7 uni=62 ubi=4 vec=6 costo=109) retrocesos=41 profMax=41 soluciones=1 ms=4 eventos=823/823
+[A optimizado] estado=SOLUCION_ENCONTRADA movimientos=-1 llamadas=41 opciones=154 asignaciones=40 podas=114 (cap=93 inc=7 uni=5 ubi=4 vec=5 costo=0) retrocesos=0 profMax=40 soluciones=1 ms=0 eventos=431/431
+[D Cristina] estado=OPTIMO_DEMOSTRADO movimientos=1 llamadas=42 opciones=328 asignaciones=41 podas=287 (cap=90 inc=9 uni=67 ubi=6 vec=6 costo=109) retrocesos=41 profMax=41 soluciones=1 ms=1 eventos=823/823
+[D Cristina] ubicaci�n directa posible = false
+[A b�sico] estado=SOLUCION_ENCONTRADA movimientos=-1 llamadas=19885 opciones=158906 asignaciones=19884 podas=139022 (cap=0 inc=0 uni=0 ubi=0 vec=0 costo=0) retrocesos=19844 profMax=40 soluciones=1 ms=10 eventos=0/0
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.664 s -- in co.hastaquelamesa.motor.BodaInicialTest
+[INFO] Running co.hastaquelamesa.motor.busqueda.RestauracionTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in co.hastaquelamesa.motor.busqueda.RestauracionTest
+[INFO] Running co.hastaquelamesa.motor.MotorTest
+[INFO] Running Casos b�sicos
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in Casos b�sicos
+[INFO] Running Comparaci�n con enumeraci�n exhaustiva independiente
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.483 s -- in Comparaci�n con enumeraci�n exhaustiva independiente
+[INFO] Running Control de ejecuci�n y eventos
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in Control de ejecuci�n y eventos
+[INFO] Running Reorganizaci�n
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in Reorganizaci�n
+[INFO] Running Restricciones
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in Restricciones
+[INFO] Running Validaci�n independiente
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in Validaci�n independiente
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.698 s -- in co.hastaquelamesa.motor.MotorTest
+[INFO] Running Pruebas de escritorio (DESKTOP_TRACE.md)
+[ESCRITORIO4] 0 SEARCH_STARTED pos=-1 inv=-1 mesa=-1 nodo=-1 padre=-1 r=null costo=0 sol=- | Inicia la b�squeda: 4 invitados, 2 mesas, minimizando movimientos.
+[ESCRITORIO4] 1 INVITADO_SELECCIONADO pos=0 inv=2 mesa=-1 nodo=0 padre=-1 r=null costo=0 sol=- | Se decide la mesa de C (pos = 0).
+[ESCRITORIO4] 2 MESA_EVALUADA pos=0 inv=2 mesa=1 nodo=0 padre=-1 r=null costo=0 sol=- | �Puede C sentarse en la mesa 2?
+[ESCRITORIO4] 3 ASIGNACION_VALIDA pos=0 inv=2 mesa=1 nodo=0 padre=-1 r=null costo=0 sol=[1, -1, -1, -1] | C se sienta (provisionalmente) en la mesa 2.
+[ESCRITORIO4] 4 LLAMADA_RECURSIVA pos=1 inv=-1 mesa=-1 nodo=0 padre=-1 r=null costo=0 sol=- | backtracking(pos = 1)
+[ESCRITORIO4] 5 INVITADO_SELECCIONADO pos=1 inv=0 mesa=-1 nodo=1 padre=0 r=null costo=0 sol=- | Se decide la mesa de A (pos = 1).
+[ESCRITORIO4] 6 MESA_EVALUADA pos=1 inv=0 mesa=0 nodo=1 padre=0 r=null costo=0 sol=- | �Puede A sentarse en la mesa 1?
+[ESCRITORIO4] 7 ASIGNACION_VALIDA pos=1 inv=0 mesa=0 nodo=1 padre=0 r=null costo=0 sol=[1, 0, -1, -1] | A se sienta (provisionalmente) en la mesa 1.
+[ESCRITORIO4] 8 LLAMADA_RECURSIVA pos=2 inv=-1 mesa=-1 nodo=1 padre=0 r=null costo=0 sol=- | backtracking(pos = 2)
+[ESCRITORIO4] 9 INVITADO_SELECCIONADO pos=2 inv=3 mesa=-1 nodo=2 padre=1 r=null costo=0 sol=- | Se decide la mesa de D (pos = 2).
+[ESCRITORIO4] 10 MESA_EVALUADA pos=2 inv=3 mesa=0 nodo=2 padre=1 r=null costo=0 sol=- | �Puede D sentarse en la mesa 1?
+[ESCRITORIO4] 11 ASIGNACION_VALIDA pos=2 inv=3 mesa=0 nodo=2 padre=1 r=null costo=0 sol=[1, 0, 0, -1] | D se sienta (provisionalmente) en la mesa 1.
+[ESCRITORIO4] 12 LLAMADA_RECURSIVA pos=3 inv=-1 mesa=-1 nodo=2 padre=1 r=null costo=0 sol=- | backtracking(pos = 3)
+[ESCRITORIO4] 13 INVITADO_SELECCIONADO pos=3 inv=1 mesa=-1 nodo=3 padre=2 r=null costo=0 sol=- | Se decide la mesa de B (pos = 3).
+[ESCRITORIO4] 14 MESA_EVALUADA pos=3 inv=1 mesa=0 nodo=3 padre=2 r=null costo=0 sol=- | �Puede B sentarse en la mesa 1?
+[ESCRITORIO4] 15 PODA pos=3 inv=1 mesa=0 nodo=3 padre=2 r=CAPACIDAD costo=0 sol=- | La mesa 1 est� llena
+[ESCRITORIO4] 16 MESA_EVALUADA pos=3 inv=1 mesa=1 nodo=3 padre=2 r=null costo=0 sol=- | �Puede B sentarse en la mesa 2?
+[ESCRITORIO4] 17 ASIGNACION_VALIDA pos=3 inv=1 mesa=1 nodo=3 padre=2 r=null costo=1 sol=[1, 0, 0, 1] | B se sienta (provisionalmente) en la mesa 2.
+[ESCRITORIO4] 18 LLAMADA_RECURSIVA pos=4 inv=-1 mesa=-1 nodo=3 padre=2 r=null costo=1 sol=- | backtracking(pos = 4)
+[ESCRITORIO4] 19 MEJOR_SOLUCION_ENCONTRADA pos=4 inv=-1 mesa=-1 nodo=4 padre=3 r=null costo=1 sol=[1, 0, 0, 1] | Nueva mejor soluci�n con 1 movimiento(s).
+[ESCRITORIO4] 20 DESHACER_ASIGNACION pos=3 inv=1 mesa=1 nodo=3 padre=2 r=null costo=0 sol=[1, 0, 0, -1] | Se deshace: B deja la mesa 2.
+[ESCRITORIO4] 21 RETROCESO pos=3 inv=1 mesa=-1 nodo=3 padre=2 r=null costo=0 sol=- | Ninguna mesa m�s para B: se retrocede a pos = 2.
+[ESCRITORIO4] 22 DESHACER_ASIGNACION pos=2 inv=3 mesa=0 nodo=2 padre=1 r=null costo=0 sol=[1, 0, -1, -1] | Se deshace: D deja la mesa 1.
+[ESCRITORIO4] 23 MESA_EVALUADA pos=2 inv=3 mesa=1 nodo=2 padre=1 r=null costo=0 sol=- | �Puede D sentarse en la mesa 2?
+[ESCRITORIO4] 24 PODA pos=2 inv=3 mesa=1 nodo=2 padre=1 r=INCOMPATIBILIDAD costo=0 sol=- | Conflicto con C en la mesa 2
+[ESCRITORIO4] 25 RETROCESO pos=2 inv=3 mesa=-1 nodo=2 padre=1 r=null costo=0 sol=- | Ninguna mesa m�s para D: se retrocede a pos = 1.
+[ESCRITORIO4] 26 DESHACER_ASIGNACION pos=1 inv=0 mesa=0 nodo=1 padre=0 r=null costo=0 sol=[1, -1, -1, -1] | Se deshace: A deja la mesa 1.
+[ESCRITORIO4] 27 MESA_EVALUADA pos=1 inv=0 mesa=1 nodo=1 padre=0 r=null costo=0 sol=- | �Puede A sentarse en la mesa 2?
+[ESCRITORIO4] 28 PODA pos=1 inv=0 mesa=1 nodo=1 padre=0 r=INCOMPATIBILIDAD costo=0 sol=- | Conflicto con C en la mesa 2
+[ESCRITORIO4] 29 RETROCESO pos=1 inv=0 mesa=-1 nodo=1 padre=0 r=null costo=0 sol=- | Ninguna mesa m�s para A: se retrocede a pos = 0.
+[ESCRITORIO4] 30 DESHACER_ASIGNACION pos=0 inv=2 mesa=1 nodo=0 padre=-1 r=null costo=0 sol=[-1, -1, -1, -1] | Se deshace: C deja la mesa 2.
+[ESCRITORIO4] 31 MESA_EVALUADA pos=0 inv=2 mesa=0 nodo=0 padre=-1 r=null costo=0 sol=- | �Puede C sentarse en la mesa 1?
+[ESCRITORIO4] 32 PODA pos=0 inv=2 mesa=0 nodo=0 padre=-1 r=COSTO costo=0 sol=- | Moverlo alcanzar�a 1 movimiento(s); la mejor soluci�n conocida tiene 1.
+[ESCRITORIO4] 33 RETROCESO pos=0 inv=2 mesa=-1 nodo=0 padre=-1 r=null costo=0 sol=- | Ninguna mesa m�s para C: se retrocede a pos = -1.
+[ESCRITORIO4] 34 SEARCH_FINISHED pos=-1 inv=-1 mesa=-1 nodo=-1 padre=-1 r=null costo=0 sol=- | Fin de la b�squeda: OPTIMO_DEMOSTRADO.
+[ESCRITORIO4] estado=OPTIMO_DEMOSTRADO mov=1 orden=[2, 0, 3, 1] dist={0=0, 1=1, 2=1, 3=0} llamadas=5 opciones=8 asign=4 podas=4 retro=4
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in Pruebas de escritorio (DESKTOP_TRACE.md)
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ motor ---
+[INFO] Building jar: C:\Users\crisa\AppData\Local\Temp\boda-build-411d6a84-7eb0-4887-a937-ec70efb580ca\motor\target\motor-1.0.0.jar
+[INFO] 
+[INFO] -----------------------< co.hastaquelamesa:api >------------------------
+[INFO] Building API REST Spring Boot 1.0.0                                [3/3]
+[INFO]   from api\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ api ---
+[INFO] skip non existing resourceDirectory C:\Users\crisa\AppData\Local\Temp\boda-build-411d6a84-7eb0-4887-a937-ec70efb580ca\api\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running co.hastaquelamesa.api.ApiTest
+00:21:26.698 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [co.hastaquelamesa.api.ApiTest]: ApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:21:26.976 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration co.hastaquelamesa.api.ApiApplication for test class co.hastaquelamesa.api.ApiTest
+00:21:27.133 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [co.hastaquelamesa.api.ApiTest]: ApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:21:27.135 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration co.hastaquelamesa.api.ApiApplication for test class co.hastaquelamesa.api.ApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-04T00:21:27.728-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] co.hastaquelamesa.api.ApiTest            : Starting ApiTest using Java 25.0.4.1 with PID 9804 (started by crisa in C:\Users\crisa\AppData\Local\Temp\boda-build-411d6a84-7eb0-4887-a937-ec70efb580ca\api)
+2026-12-04T00:21:27.734-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] co.hastaquelamesa.api.ApiTest            : No active profile set, falling back to 1 default profile: "default"
+2026-12-04T00:21:29.866-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] co.hastaquelamesa.api.ApiTest            : Started ApiTest in 2.638 seconds (process running for 4.497)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-04T00:21:30.500-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-04T00:21:30.501-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-04T00:21:30.503-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-04T00:21:30.992-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-04T00:21:30.992-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-04T00:21:30.993-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-04T00:21:31.002-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-04T00:21:31.002-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-04T00:21:31.003-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-04T00:21:31.084-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-04T00:21:31.084-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-04T00:21:31.085-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-04T00:21:31.126-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-04T00:21:31.126-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-04T00:21:31.126-05:00  INFO 9804 --- [hasta-que-la-mesa-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.741 s -- in co.hastaquelamesa.api.ApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ api ---
+[INFO] Building jar: C:\Users\crisa\AppData\Local\Temp\boda-build-411d6a84-7eb0-4887-a937-ec70efb580ca\api\target\api-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.2:repackage (repackage) @ api ---
+[INFO] Replacing main artifact C:\Users\crisa\AppData\Local\Temp\boda-build-411d6a84-7eb0-4887-a937-ec70efb580ca\api\target\api-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\crisa\AppData\Local\Temp\boda-build-411d6a84-7eb0-4887-a937-ec70efb580ca\api\target\api-1.0.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Hasta que la mesa los separe � backend 1.0.0:
+[INFO] 
+[INFO] Hasta que la mesa los separe � backend ............. SUCCESS [  0.005 s]
+[INFO] Motor de backtracking (Java puro) .................. SUCCESS [  8.913 s]
+[INFO] API REST Spring Boot ............................... SUCCESS [  9.698 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.158 s
+[INFO] Finished at: 2026-12-04T00:21:31-05:00
+[INFO] ------------------------------------------------------------------------
+motor · 39 archivos de producción idénticos
+api · 17 archivos de producción idénticos

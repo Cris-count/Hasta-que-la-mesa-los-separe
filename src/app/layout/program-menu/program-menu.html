@@ -1,0 +1,49 @@
+<div class="tarjeta">
+  <button type="button" class="cerrar btn btn--sutil btn--compacto" (click)="closed.emit()">
+    <hq-icon name="cerrar" [size]="18" />
+    <span class="solo-lectores">Cerrar el programa</span>
+  </button>
+
+  <header class="encabezado">
+    <p class="t-formula">Orden de la velada</p>
+    <h2 id="programa-titulo">Programa</h2>
+    <hq-ornament variant="divisor" />
+  </header>
+
+  <div class="actos">
+    @for (act of acts; track act.number) {
+      <section class="acto" [attr.aria-labelledby]="'acto-' + act.number">
+        <p class="acto__numeral" aria-hidden="true">{{ act.numeral }}</p>
+        <h3 class="acto__titulo" [id]="'acto-' + act.number">
+          <span class="solo-lectores">Acto {{ act.numeral }}: </span>{{ act.title }}
+        </h3>
+        <p class="acto__lema">{{ act.tagline }}</p>
+        <ol class="escenas">
+          @for (s of act.screens; track s.path) {
+            <li>
+              <a [routerLink]="'/' + s.path" routerLinkActive="activa" class="escena">
+                <span class="escena__titulo">{{ s.title }}</span>
+                @if (s.status === 'disponible') {
+                  <span class="escena__estado">Disponible</span>
+                } @else {
+                  <span class="escena__estado escena__estado--pendiente">Fase {{ s.phase }}</span>
+                }
+              </a>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+  </div>
+
+  <footer class="pie">
+    <a routerLink="/" class="btn btn--sutil btn--compacto">
+      <hq-icon name="sello" [size]="16" />
+      {{ cover.title }}
+    </a>
+    <a [routerLink]="'/' + designSystem.path" class="btn btn--sutil btn--compacto">
+      <hq-icon name="rosa" [size]="16" />
+      {{ designSystem.title }}
+    </a>
+  </footer>
+</div>

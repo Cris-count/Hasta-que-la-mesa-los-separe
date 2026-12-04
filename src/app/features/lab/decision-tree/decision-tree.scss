@@ -1,0 +1,188 @@
+:host {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.lienzo {
+  overflow-x: auto;
+  border: 1px solid var(--c-linea-suave);
+  border-radius: var(--r-control);
+  background: var(--c-blanco);
+}
+
+svg {
+  display: block;
+  font-family: var(--font-text);
+}
+
+.nivel {
+  font-size: 11px;
+  fill: var(--c-texto-suave);
+}
+
+.guia {
+  stroke: var(--c-linea-suave);
+  stroke-dasharray: 2 4;
+}
+
+.rama {
+  stroke: var(--c-chocolate);
+  stroke-width: 1.5;
+}
+
+.rama--podado {
+  stroke: var(--c-conflicto);
+  stroke-dasharray: 4 3;
+}
+
+.rama--agotado {
+  stroke: var(--c-retroceso);
+}
+
+.nodo {
+  cursor: pointer;
+  outline: none;
+
+  circle {
+    fill: var(--c-blanco);
+    stroke: var(--c-chocolate);
+    stroke-width: 1.5;
+  }
+
+  .etiqueta {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--c-texto);
+  }
+
+  &:focus-visible circle:first-child {
+    stroke: var(--c-foco);
+    stroke-width: 4;
+  }
+}
+
+.nodo--actual circle {
+  fill: var(--c-borgona);
+  stroke: var(--c-borgona-hondo);
+  stroke-width: 3;
+}
+.nodo--actual .etiqueta {
+  fill: var(--c-blanco);
+}
+
+.nodo--podado circle {
+  fill: var(--c-conflicto-velo);
+  stroke: var(--c-conflicto);
+}
+
+.marca-poda {
+  stroke: var(--c-conflicto);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.nodo--agotado circle {
+  fill: var(--c-retroceso-velo);
+  stroke: var(--c-retroceso);
+  stroke-dasharray: 3 2;
+}
+
+.marca-retroceso {
+  fill: none;
+  stroke: var(--c-retroceso-texto);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.nodo--solucion circle {
+  fill: var(--c-valido-velo);
+  stroke: var(--c-valido);
+}
+.nodo .anillo {
+  fill: none;
+  stroke: var(--c-valido);
+}
+
+.nodo--elegido circle:first-child {
+  stroke-width: 4;
+  stroke: var(--c-dorado-hondo);
+}
+
+.leyenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  font-size: var(--fs-xs);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.muestra {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-chocolate);
+  background: var(--c-blanco);
+}
+.muestra--actual {
+  background: var(--c-borgona);
+  border-color: var(--c-borgona-hondo);
+}
+.muestra--podado {
+  background: var(--c-conflicto-velo);
+  border-color: var(--c-conflicto);
+}
+.muestra--agotado {
+  background: var(--c-retroceso-velo);
+  border: 1.5px dashed var(--c-retroceso);
+}
+.muestra--solucion {
+  background: var(--c-valido-velo);
+  border-color: var(--c-valido);
+  box-shadow: 0 0 0 2px var(--c-blanco), 0 0 0 3px var(--c-valido);
+}
+
+.detalle {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  border-left: 3px solid var(--c-chocolate);
+  background: var(--c-marfil-hondo);
+  font-size: var(--fs-sm);
+
+  p {
+    margin: 0;
+  }
+  code {
+    font-family: var(--font-code);
+  }
+  .btn {
+    justify-self: start;
+  }
+}
+.detalle[data-estado='podado'] {
+  border-left-color: var(--c-conflicto);
+}
+.detalle[data-estado='agotado'] {
+  border-left-color: var(--c-retroceso);
+}
+.detalle[data-estado='solucion'] {
+  border-left-color: var(--c-valido);
+}
+
+.detalle__titulo {
+  font-weight: 600;
+}
+
+.pista {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+}

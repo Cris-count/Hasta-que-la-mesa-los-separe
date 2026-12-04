@@ -1,0 +1,50 @@
+<div class="lienzo" tabindex="-1">
+  <svg [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height" [attr.width]="layout().width" [attr.height]="layout().height"
+    role="group" aria-label="Árbol de decisiones explorado hasta el paso actual">
+    @for (l of levels(); track l.y) {
+      <text class="nivel" x="8" [attr.y]="l.y + 4">{{ l.label }}</text>
+      <line class="guia" x1="110" [attr.x2]="layout().width" [attr.y1]="l.y" [attr.y2]="l.y" />
+    }
+    @for (n of nodes(); track n.node.id) {
+      @if (n.parent) {
+        <line [class]="'rama rama--' + n.state" [attr.x1]="n.parent.x" [attr.y1]="n.parent.y + 13" [attr.x2]="n.x" [attr.y2]="n.y - 13" />
+      }
+    }
+    @for (n of nodes(); track n.node.id) {
+      <g [class]="'nodo nodo--' + n.state" [class.nodo--elegido]="selectedId() === n.node.id" [attr.transform]="'translate(' + n.x + ',' + n.y + ')'"
+        role="button" tabindex="0" [attr.aria-label]="nodeName(n)" [attr.aria-pressed]="selectedId() === n.node.id"
+        (click)="select(n.node.id)" (keydown.enter)="select(n.node.id)" (keydown.space)="$event.preventDefault(); select(n.node.id)">
+        <circle r="14" />
+        @if (n.state === 'solucion') { <circle r="18" class="anillo" /> }
+        <text class="etiqueta" y="4" text-anchor="middle">{{ n.label }}</text>
+        @if (n.state === 'podado') {
+          <path class="marca-poda" d="M10 10 l9 9 M19 10 l-9 9" />
+        }
+        @if (n.state === 'agotado') {
+          <path class="marca-retroceso" d="M-6 24 h12 M-6 24 l4 -4 M-6 24 l4 4" />
+        }
+      </g>
+    }
+  </svg>
+</div>
+
+<ul class="leyenda" aria-label="Leyenda del árbol">
+  <li><i class="muestra muestra--actual"></i> Posición actual de la búsqueda</li>
+  <li><i class="muestra muestra--visitado"></i> Explorado</li>
+  <li><i class="muestra muestra--podado"></i> Podado (cruz roja, sin llamada)</li>
+  <li><i class="muestra muestra--agotado"></i> Sin opciones (provocó retroceso)</li>
+  <li><i class="muestra muestra--solucion"></i> Solución (doble anillo)</li>
+</ul>
+
+@if (selected(); as s) {
+  <div class="detalle" [attr.data-estado]="s.state" aria-live="polite">
+    <p class="detalle__titulo">
+      @if (s.guest) { {{ s.guest.name }} → Mesa {{ (s.node.mesa ?? 0) + 1 }} } @else { Raíz: nadie tiene mesa }
+    </p>
+    <p>Estado: <strong>{{ stateLabel[s.state] }}</strong>. Camino desde la raíz: <code>{{ s.path }}</code> (índices desde 0).</p>
+    @if (s.node.failed; as f) { <p>Motivo de la poda: {{ f.detail }}.</p> }
+    <button type="button" class="btn btn--sutil btn--compacto" (click)="jump.emit(s.node.bornAt)">Ir al paso en que aparece (paso {{ s.node.bornAt + 1 }})</button>
+  </div>
+} @else {
+  <p class="pista">Selecciona un nodo (clic o tecla Intro) para ver su estado y saltar al paso correspondiente.</p>
+}

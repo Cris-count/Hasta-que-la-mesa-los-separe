@@ -1,0 +1,148 @@
+<header class="apertura contenedor">
+  <p class="t-formula">Acto I · La boda perfecta</p>
+  <h1 class="apertura__titulo">Historia del problema</h1>
+  <p class="t-lead">Cómo una boda soñada se convierte, invitado a invitado, en un problema de restricciones.</p>
+</header>
+
+<ol class="escenas contenedor">
+  <!-- Escena 1 -->
+  <li class="escena escena--novios" hqReveal>
+    <div class="escena__texto">
+      <span class="escena__numero">1</span>
+      <h2>Los novios organizan su boda</h2>
+      <p>
+        Valentina y Sebastián lo tienen todo: el salón, las flores, la orquesta y un presupuesto que ya no existe.
+        Les falta un detalle sin importancia: decidir dónde se sienta cada invitado.
+      </p>
+      @for (m of couple; track m.key) {
+        <p class="novio"><strong>{{ m.name }}.</strong> {{ m.description }}</p>
+      }
+    </div>
+    <div class="escena__ilustracion novios">
+      <div class="arco" aria-hidden="true"></div>
+      @for (m of couple; track m.key; let i = $index) {
+        <hq-character class="novios__figura" [appearance]="m.appearance" [expression]="m.mood" pose="cuerpo" [name]="m.name" [flip]="i === 1" />
+      }
+      <hq-ornament class="novios__ornamento" variant="rosa" />
+    </div>
+  </li>
+
+  <!-- Escena 2 -->
+  <li class="escena escena--familias" hqReveal>
+    <div class="escena__texto">
+      <span class="escena__numero">2</span>
+      <h2>Las familias traen conflictos</h2>
+      <p>
+        {{ stats().guests }} invitados, {{ stats().conflicts }} rencores registrados y {{ crossFamily() }} de ellos cruzan de una
+        familia a la otra. Solo {{ calmGuests() }} invitados no tienen problemas con nadie.
+      </p>
+      <p>
+        Hay {{ graves().length }} conflictos graves: esas personas no pueden compartir mesa y tampoco sentarse en mesas vecinas.
+      </p>
+      <a routerLink="/familia" class="btn btn--secundario">
+        <hq-icon name="invitados" [size]="18" />
+        Conocer a la familia
+      </a>
+    </div>
+    <ul class="escena__ilustracion duelos" aria-label="Conflictos graves">
+      @for (g of graves(); track g.id) {
+        <li class="duelo">
+          <div class="duelo__par">
+            <hq-character class="duelo__busto" [appearance]="g.a.appearance" expression="enojo" [name]="g.a.name" />
+            <span class="duelo__rayo" aria-hidden="true"><hq-icon name="grave" [size]="22" /></span>
+            <hq-character class="duelo__busto" [appearance]="g.b.appearance" expression="enojo" [name]="g.b.name" [flip]="true" />
+          </div>
+          <p class="duelo__nombres">{{ g.a.name }} y {{ g.b.name }}</p>
+          <p class="duelo__motivo">{{ g.reason }}</p>
+        </li>
+      }
+    </ul>
+  </li>
+
+  <!-- Escena 3 -->
+  <li class="escena escena--mesas" hqReveal>
+    <div class="escena__texto">
+      <span class="escena__numero">3</span>
+      <h2>Sentar a todos es complicado</h2>
+      <p>
+        {{ stats().tables }} mesas de {{ stats().seatsPerTable }} puestos: {{ stats().seats }} sillas para {{ stats().guests }} invitados.
+        Sobra espacio, pero no paciencia. Si cada invitado pudiera ir a cualquier mesa, habría
+      </p>
+      <p class="cifra-grande">
+        <span class="t-numero">{{ searchSpace().base }}<sup>{{ searchSpace().exp }}</sup></span>
+        <span class="cifra-grande__aprox">≈ {{ searchSpace().mantissa }} × 10<sup>{{ searchSpace().power }}</sup></span>
+      </p>
+      <p class="t-nota">
+        Combinaciones posibles antes de aplicar cualquier regla. Es una cota superior: muchas de ellas incumplen la capacidad o
+        algún conflicto. Revisarlas todas no es una opción.
+      </p>
+    </div>
+    <figure class="escena__ilustracion plano">
+      <svg viewBox="0 0 480 300" role="img" aria-label="Plano esquemático de las ocho mesas de seis puestos">
+        <rect class="plano__principal" x="150" y="14" width="180" height="26" rx="2" />
+        <text class="plano__rotulo" x="240" y="32">Mesa de los novios</text>
+        @for (t of plan(); track t.number) {
+          <g [class.plano__mesa--cerca]="t.near">
+            @for (s of t.seats; track $index) {
+              <circle class="plano__silla" [attr.cx]="s.x" [attr.cy]="s.y" r="7" />
+            }
+            <circle class="plano__mesa" [attr.cx]="t.cx" [attr.cy]="t.cy" r="27" />
+            <text class="plano__numero" [attr.x]="t.cx" [attr.y]="t.cy + 6">{{ t.number }}</text>
+          </g>
+        }
+      </svg>
+      <figcaption class="t-nota">Plano esquemático. Las mesas 1 y 2 son las más cercanas a los novios.</figcaption>
+    </figure>
+  </li>
+
+  <!-- Escena 4 -->
+  <li class="escena escena--sorpresa" hqReveal>
+    <div class="escena__texto">
+      <span class="escena__numero">4</span>
+      <h2>Llegan invitados inesperados</h2>
+      <p class="t-formula sorpresa__frase">«Tenemos un pequeño problema...»</p>
+      <p>
+        Cuando la distribución por fin funciona, aparece alguien que nadie invitó. O que alguien invitó sin avisar.
+        Cada llegada trae sus propios conflictos y obliga a mover a quienes ya estaban sentados.
+      </p>
+      <hq-state-badge state="demo" text="Escenarios de ejemplo" />
+    </div>
+    <ul class="escena__ilustracion sorpresas" aria-label="Invitados sorpresa de ejemplo">
+      @for (s of surprises; track s.key) {
+        <li class="sorpresa">
+          <div class="sorpresa__retrato">
+            <hq-character [appearance]="s.appearance" expression="sorpresa" [name]="s.name" />
+          </div>
+          <p class="sorpresa__nombre">{{ s.name }}</p>
+          <p class="sorpresa__situacion">{{ s.situation }}</p>
+        </li>
+      }
+    </ul>
+  </li>
+
+  <!-- Escena 5 -->
+  <li class="escena escena--algoritmo" hqReveal>
+    <div class="escena__texto">
+      <span class="escena__numero">5</span>
+      <h2>Hace falta reconsiderar decisiones</h2>
+      <p>
+        Backtracking sienta a los invitados uno por uno. Cuando una elección rompe una regla, descarta esa rama (poda).
+        Cuando ya no queda ninguna mesa posible, deshace la decisión anterior y prueba otra (retroceso).
+      </p>
+      <p>Así evita recorrer muchas combinaciones: abandona cada camino en cuanto incumple una regla. Aun así, en el peor caso la búsqueda puede crecer muchísimo.</p>
+      <div class="acciones">
+        <a routerLink="/relaciones" class="btn btn--primario">
+          <hq-icon name="grafo" [size]="18" />
+          Ver el mapa de relaciones
+        </a>
+        <a routerLink="/aprende" class="btn btn--sutil">
+          <hq-icon name="arbol" [size]="18" />
+          El algoritmo al rescate
+        </a>
+      </div>
+    </div>
+    <div class="escena__ilustracion">
+      <hq-backtrack-sketch />
+    </div>
+  </li>
+</ol>

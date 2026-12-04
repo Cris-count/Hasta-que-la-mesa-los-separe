@@ -1,0 +1,60 @@
+<p class="aviso"><span class="chip chip--demo">Práctica educativa</span> Tú haces de algoritmo con el caso del nivel 4. Solo se comprueba cada decisión con <code>esValida</code>; nada se busca por ti.</p>
+
+<div class="practica">
+  <div class="turno">
+    @if (guest(); as g) {
+      <div class="quien">
+        <hq-character class="retrato" [appearance]="appearance(g.pos)" [name]="g.name" [expression]="deadEnd() ? 'preocupacion' : 'tranquilo'" />
+        <div>
+          <p class="t-codigo">pos = {{ g.pos }}</p>
+          <p class="nombre">¿Dónde se sienta {{ g.name }}?</p>
+        </div>
+      </div>
+      <div class="opciones" role="group" [attr.aria-label]="'Mesas para ' + g.name">
+        @for (o of options(); track o.index) {
+          <button type="button" class="btn btn--secundario" (click)="choose(o.index)">
+            Mesa {{ o.index + 1 }} <span class="cupo">{{ o.count }}/{{ o.capacity }}</span>
+          </button>
+        }
+      </div>
+      @if (deadEnd()) {
+        <p class="sin-salida" role="status"><hq-icon name="retroceso" [size]="16" /> Ninguna mesa sirve para {{ g.name }}. Hay que retroceder: deshaz la decisión anterior y prueba otra mesa.</p>
+      }
+    } @else {
+      <p class="final" [class.final--ok]="valid()" role="status">
+        <hq-icon [name]="valid() ? 'anillos' : 'grave'" [size]="18" />
+        @if (valid()) {
+          ¡Todos tienen mesa y la distribución cumple todas las reglas! {{ '{' + sol().join(', ') + '}' }}
+        } @else {
+          La distribución está completa pero no cumple todas las reglas.
+        }
+      </p>
+    }
+    <div class="acciones">
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="undo()" [disabled]="pos() === 0"><hq-icon name="retroceso" [size]="16" /> Deshacer la última decisión</button>
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="restart()"><hq-icon name="reiniciar" [size]="16" /> Empezar de nuevo</button>
+    </div>
+    <p class="cuentas">Intentos rechazados: <strong>{{ attempts().podas }}</strong> · Retrocesos: <strong>{{ attempts().retrocesos }}</strong></p>
+  </div>
+
+  <div class="estado">
+    <p class="t-codigo literal">int[] sol = {{ '{' + sol().join(', ') + '}' }};</p>
+    <ol class="mesas">
+      @for (t of seats(); track t.index) {
+        <li>
+          <span class="mesa">Mesa {{ t.index + 1 }}</span>
+          @for (p of t.guests; track p.name) {
+            <span class="persona"><hq-character class="mini" [appearance]="p.appearance" [name]="p.name" /> {{ p.name }}</span>
+          } @empty {
+            <span class="vacia">vacía</span>
+          }
+        </li>
+      }
+    </ol>
+    <ol class="bitacora" aria-label="Bitácora de la práctica" aria-live="polite">
+      @for (e of log(); track e.id) {
+        <li [attr.data-tono]="e.tone">{{ e.text }}</li>
+      }
+    </ol>
+  </div>
+</div>

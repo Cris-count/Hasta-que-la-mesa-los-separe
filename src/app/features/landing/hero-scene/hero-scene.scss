@@ -1,0 +1,286 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.escena {
+  position: relative;
+  aspect-ratio: 600 / 640;
+  width: 100%;
+  isolation: isolate;
+}
+
+.capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+// ---------- Fondo ----------
+.luz-centro { stop-color: color-mix(in oklab, var(--c-dorado) 30%, var(--c-blanco)); stop-opacity: 0.9; }
+.luz-borde { stop-color: var(--c-blanco); stop-opacity: 0; }
+.bombilla-centro { stop-color: var(--c-dorado); stop-opacity: 0.85; }
+.bombilla-borde { stop-color: var(--c-dorado); stop-opacity: 0; }
+.bombilla__nucleo { fill: var(--c-blanco); }
+.bombilla {
+  animation: titilar 3.6s ease-in-out infinite alternate;
+  &:nth-of-type(odd) { animation-delay: -1.8s; }
+}
+.guirnalda { fill: none; stroke: var(--c-dorado-hondo); stroke-width: 1.2; opacity: 0.7; }
+
+.suelo {
+  fill: var(--c-marfil-hondo);
+  stroke: var(--c-linea);
+  stroke-width: 1;
+}
+.veta { fill: none; stroke: var(--c-dorado); stroke-width: 1; opacity: 0.35; }
+.veta--fina { stroke-width: 0.6; opacity: 0.3; }
+
+.silla { fill: none; stroke: var(--c-dorado); stroke-width: 3.5; }
+.cojin { fill: var(--c-borgona); opacity: 0.9; }
+
+.arco {
+  fill: none;
+  stroke: var(--c-dorado);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hq-trazo 1600ms var(--ease-elegante) 300ms forwards;
+  --longitud: 1;
+}
+.arco--interior {
+  stroke-width: 1.2;
+  opacity: 0.7;
+  animation-delay: 500ms;
+}
+
+// ---------- Invitados ----------
+.invitado {
+  position: absolute;
+  z-index: 2;
+  width: 16.5%;
+  transform: translate(-50%, -100%);
+  opacity: 0;
+  animation: entrar-invitado 700ms var(--ease-teatral) forwards;
+  animation-delay: calc(1300ms + var(--i) * 110ms);
+}
+
+@keyframes entrar-invitado {
+  from { opacity: 0; transform: translate(-50%, -70%) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, -100%); }
+}
+
+// ---------- Mesas ----------
+.capa--mesas {
+  z-index: 3;
+  opacity: 0;
+  animation: hq-aparecer 600ms var(--ease-elegante) 1100ms forwards;
+}
+.mesa__sombra { fill: color-mix(in oklab, var(--c-chocolate) 16%, transparent); }
+.mantel { fill: var(--c-blanco); stroke: var(--c-linea); stroke-width: 1; }
+.mantel__pliegue { fill: none; stroke: var(--c-linea-suave); stroke-width: 1; }
+.mantel__tapa { fill: var(--c-blanco); stroke: var(--c-dorado); stroke-width: 1.4; }
+.mantel__filete { fill: none; stroke: var(--c-linea-suave); stroke-width: 0.8; }
+.florero { fill: var(--c-dorado); }
+.hoja { fill: var(--c-dorado); }
+.rosa { fill: var(--c-borgona); }
+.rosa--clara { fill: color-mix(in oklab, var(--c-borgona) 78%, var(--c-rosa)); }
+.espiral { fill: none; stroke: var(--c-rosa); stroke-width: 1; opacity: 0.85; }
+
+// ---------- Chispas de conflicto ----------
+.chispa {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+}
+
+.chispa__boton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--c-blanco);
+  background: var(--c-conflicto);
+  color: var(--c-blanco);
+  cursor: pointer;
+  box-shadow: 0 4px 12px -4px color-mix(in oklab, var(--c-conflicto) 80%, transparent);
+  opacity: 0;
+  animation:
+    hq-sello 520ms var(--ease-teatral) forwards,
+    hq-chispa 700ms ease-in-out 1;
+  animation-delay: calc(2200ms + var(--i) * 160ms), calc(2750ms + var(--i) * 160ms);
+
+  &:hover,
+  &:focus-visible {
+    animation: hq-latido 1.4s ease-out infinite;
+    opacity: 1;
+  }
+}
+
+@include hasta($bp-movil) {
+  .chispa__boton {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.chispa__boton--grave {
+  outline: 2px dashed var(--c-conflicto);
+  outline-offset: 3px;
+}
+
+.chispa__nota {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--c-chocolate);
+  color: var(--c-marfil);
+  border-radius: var(--r-tarjeta);
+  box-shadow: var(--sombra-elevada);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity var(--dur-media) var(--ease-elegante),
+    transform var(--dur-media) var(--ease-elegante),
+    visibility var(--dur-media);
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    border: 7px solid transparent;
+    border-top-color: var(--c-chocolate);
+    transform: translateX(-50%);
+  }
+}
+
+.chispa:hover .chispa__nota,
+.chispa:focus-within .chispa__nota,
+.chispa--abierta .chispa__nota {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+// Globos anclados hacia el interior de la escena para no desbordar.
+.chispa--izquierda .chispa__nota {
+  left: -14px;
+  transform: translate(0, 6px);
+  &::after { left: 34px; }
+}
+.chispa--derecha .chispa__nota {
+  left: auto;
+  right: -14px;
+  transform: translate(0, 6px);
+  &::after { left: auto; right: 20px; transform: none; }
+}
+.chispa--izquierda:hover .chispa__nota,
+.chispa--izquierda:focus-within .chispa__nota,
+.chispa--izquierda.chispa--abierta .chispa__nota,
+.chispa--derecha:hover .chispa__nota,
+.chispa--derecha:focus-within .chispa__nota,
+.chispa--derecha.chispa--abierta .chispa__nota {
+  transform: none;
+}
+
+.chispa__pareja {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.chispa__motivo {
+  font-size: var(--fs-sm);
+  color: color-mix(in oklab, var(--c-marfil) 85%, transparent);
+}
+.chispa__veredicto {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-base);
+  color: var(--c-dorado);
+}
+
+// ---------- Novios ----------
+.novios {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 6.6%;
+  width: 46%;
+  display: flex;
+  justify-content: center;
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: novios 900ms var(--ease-elegante) 700ms forwards;
+
+  hq-character {
+    width: 50%;
+  }
+  .novio {
+    margin-right: -7%;
+  }
+  .novia {
+    margin-left: -7%;
+  }
+}
+
+@keyframes novios {
+  from { opacity: 0; transform: translate(-50%, 6%); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+// ---------- Flores ----------
+.capa--flores {
+  z-index: 6;
+  opacity: 0;
+  animation: hq-aparecer 800ms var(--ease-elegante) 1000ms forwards;
+}
+
+.leyenda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--c-texto-tenue);
+  text-align: center;
+
+  hq-icon {
+    color: var(--c-conflicto);
+  }
+}
+
+@keyframes titilar {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@include sin-movimiento {
+  .arco { stroke-dashoffset: 0; }
+  .invitado,
+  .capa--mesas,
+  .capa--flores,
+  .novios,
+  .chispa__boton {
+    opacity: 1;
+    animation: none;
+  }
+  .invitado { transform: translate(-50%, -100%); }
+  .novios { transform: translateX(-50%); }
+  .bombilla { animation: none; }
+}

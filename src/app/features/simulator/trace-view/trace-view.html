@@ -1,0 +1,68 @@
+<section class="traza" aria-labelledby="titulo-traza">
+  <h2 id="titulo-traza">Traza del motor, paso a paso</h2>
+
+  @if (!eventos().length) {
+    <p class="vacio">
+      Aún no hay eventos. Cuando el motor Java responda, aquí podrás recorrer cada decisión real:
+      qué invitado se eligió, qué mesa se probó, qué restricción podó la rama y cuándo se retrocedió.
+    </p>
+  } @else {
+    <p class="nota">
+      Mostrando {{ eventos().length }} de {{ respuesta()!.eventosTotales }} eventos emitidos por Java{{ respuesta()!.trazaTruncada ? '. La traza se truncó por el límite de eventos; las métricas siguen siendo exactas' : '' }}.
+    </p>
+
+    <div class="mandos" role="group" aria-label="Controles de reproducción">
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="go(0)">Inicio</button>
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="go(index() - 1)">Anterior</button>
+      <button type="button" class="btn btn--secundario btn--compacto" (click)="toggle()">{{ playing() ? 'Pausa' : 'Reproducir' }}</button>
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="go(index() + 1)">Siguiente</button>
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="go(eventos().length - 1)">Final</button>
+      <label class="deslizador">
+        <span class="sr">Paso</span>
+        <input type="range" min="0" [max]="eventos().length - 1" [value]="index()" (input)="go(+$any($event.target).value)" />
+      </label>
+      <span class="paso">Paso {{ index() + 1 }} / {{ eventos().length }}</span>
+    </div>
+
+    @if (evento(); as e) {
+      <article class="evento" [attr.data-tipo]="e.tipo" aria-live="polite">
+        <p class="evento__tipo">{{ label[e.tipo] }}
+          @if (e.restriccion) { <span class="restriccion">{{ e.restriccion }}</span> }
+        </p>
+        <p class="evento__motivo">{{ e.motivo }}</p>
+        <dl class="evento__datos">
+          <div><dt>pos</dt><dd>{{ e.pos }}</dd></div>
+          <div><dt>Invitado</dt><dd>{{ name(e.invitadoId) }}</dd></div>
+          <div><dt>Mesa</dt><dd>{{ mesa(e.mesaId) }}</dd></div>
+          <div><dt>Profundidad</dt><dd>{{ e.profundidad }}</dd></div>
+          <div><dt>Nodo</dt><dd>{{ e.nodo }} ← {{ e.padre }}</dd></div>
+          <div><dt>Movimientos en la rama</dt><dd>{{ e.costo }}</dd></div>
+        </dl>
+        <p class="evento__codigo"><code>{{ e.referencia }}</code></p>
+      </article>
+    }
+
+    @if (sol(); as s) {
+      <div class="sol">
+        <p class="sol__titulo"><code>sol[pos]</code> = mesa del invitado decidido en la posición <code>pos</code></p>
+        <ol class="sol__celdas">
+          @for (m of s; track $index; let p = $index) {
+            <li [class.vacia]="m < 0" [class.actual]="p === evento()?.pos" [attr.title]="name(orden()[p] ?? -1)">
+              <span class="sol__pos">{{ p }}</span>
+              <span class="sol__mesa">{{ m < 0 ? '·' : m + 1 }}</span>
+            </li>
+          }
+        </ol>
+      </div>
+    }
+
+    <ol class="historial" aria-label="Eventos recientes">
+      @for (x of cercanos(); track x.e.paso) {
+        <li [class.actual]="x.actual" [attr.data-tipo]="x.e.tipo">
+          <span class="historial__paso">{{ x.e.paso }}</span> {{ label[x.e.tipo] }} · {{ name(x.e.invitadoId) }}
+          @if (x.e.mesaId >= 0) { · {{ mesa(x.e.mesaId) }} }
+        </li>
+      }
+    </ol>
+  }
+</section>

@@ -1,0 +1,111 @@
+@use 'mixins' as *;
+
+// Formularios: campos tipo tarjeta de RSVP, con línea dorada inferior.
+.campo {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.campo__etiqueta {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-chocolate);
+}
+
+.campo__ayuda {
+  font-size: var(--fs-xs);
+  color: var(--c-texto-tenue);
+}
+
+.campo__error {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--c-conflicto);
+}
+
+.control {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6em 0.85em;
+  border: 1px solid var(--c-linea);
+  border-bottom: 2px solid var(--c-dorado);
+  border-radius: var(--r-control) var(--r-control) 0 0;
+  background: var(--c-blanco);
+  color: var(--c-chocolate);
+  transition:
+    border-color var(--dur-rapida),
+    box-shadow var(--dur-rapida);
+
+  &::placeholder {
+    color: var(--c-texto-tenue);
+  }
+  &:hover {
+    border-color: var(--c-dorado);
+  }
+  &:focus-visible {
+    outline: none;
+    border-color: var(--c-borgona);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--c-borgona) 18%, transparent);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--c-conflicto);
+    border-bottom-color: var(--c-conflicto);
+    background: var(--c-conflicto-velo);
+  }
+}
+
+textarea.control {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select.control {
+  appearance: none;
+  padding-right: 2.4em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23722F37' stroke-width='1.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7em center;
+  background-size: 1.1em;
+}
+
+.opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+
+  input {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1.5px solid var(--c-chocolate);
+    border-radius: 2px;
+    background: var(--c-blanco);
+    display: grid;
+    place-content: center;
+    @include foco-visible;
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--c-borgona);
+      transform: scale(0);
+      transition: transform var(--dur-rapida) var(--ease-teatral);
+    }
+    &:checked::after {
+      transform: scale(1);
+    }
+    &[type='radio'] {
+      border-radius: 50%;
+      &::after {
+        border-radius: 50%;
+      }
+    }
+  }
+}

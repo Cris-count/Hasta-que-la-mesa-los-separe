@@ -1,0 +1,132 @@
+// =====================================================================
+// Romance y caos — tokens de diseño centralizados
+// Única fuente de verdad de color, tipografía, espaciado y movimiento.
+// Los tonos derivados se obtienen con color-mix() a partir de la paleta
+// aprobada: no se introducen tonos nuevos.
+// =====================================================================
+
+:root {
+  // ---------- Paleta principal aprobada ----------
+  --c-borgona: #722f37;
+  --c-marfil: #f8f3ea;
+  --c-dorado: #c5a46d;
+  --c-chocolate: #302627;
+  --c-rosa: #c97878;
+  --c-blanco: #fffcf5;
+
+  // ---------- Paleta semántica aprobada ----------
+  --c-valido: #397a59;      // Asignación válida
+  --c-conflicto: #c43d45;   // Conflicto y poda
+  --c-retroceso: #ca852d;   // Retroceso
+  --c-reubicado: #4275b5;   // Invitado reubicado
+  --c-disponible: #d8d0c4;  // Puesto disponible
+  --c-eleccion: var(--c-borgona); // Elección (evento del algoritmo)
+
+  // ---------- Derivados (mezclas de la paleta, sin tonos nuevos) ----------
+  --c-borgona-hondo: color-mix(in oklab, var(--c-borgona) 78%, var(--c-chocolate));
+  --c-borgona-velo: color-mix(in oklab, var(--c-borgona) 10%, var(--c-blanco));
+  --c-dorado-hondo: color-mix(in oklab, var(--c-dorado) 70%, var(--c-chocolate));
+  --c-dorado-velo: color-mix(in oklab, var(--c-dorado) 22%, var(--c-blanco));
+  --c-rosa-velo: color-mix(in oklab, var(--c-rosa) 16%, var(--c-blanco));
+  --c-marfil-hondo: color-mix(in oklab, var(--c-marfil) 88%, var(--c-dorado));
+  --c-conflicto-velo: color-mix(in oklab, var(--c-conflicto) 12%, var(--c-blanco));
+  --c-valido-velo: color-mix(in oklab, var(--c-valido) 12%, var(--c-blanco));
+  --c-retroceso-velo: color-mix(in oklab, var(--c-retroceso) 14%, var(--c-blanco));
+  --c-reubicado-velo: color-mix(in oklab, var(--c-reubicado) 12%, var(--c-blanco));
+  // El ámbar no alcanza 4.5:1 sobre claro: para texto se usa esta versión.
+  --c-retroceso-texto: color-mix(in oklab, var(--c-retroceso) 62%, var(--c-chocolate));
+
+  // ---------- Roles ----------
+  --c-fondo: var(--c-marfil);
+  --c-superficie: var(--c-blanco);
+  --c-texto: var(--c-chocolate);
+  --c-texto-suave: color-mix(in oklab, var(--c-chocolate) 74%, var(--c-marfil));
+  --c-texto-tenue: color-mix(in oklab, var(--c-chocolate) 58%, var(--c-marfil));
+  --c-linea: color-mix(in oklab, var(--c-dorado) 48%, var(--c-marfil));
+  --c-linea-suave: color-mix(in oklab, var(--c-dorado) 24%, var(--c-marfil));
+  --c-accion: var(--c-borgona);
+  --c-accion-hover: var(--c-borgona-hondo);
+  --c-foco: var(--c-reubicado);
+
+  // ---------- Subpaleta de ilustración (solo personajes) ----------
+  // Tonos de piel: necesarios para personajes; documentados en DESIGN_SYSTEM.md.
+  --skin-1: #f2d6c0;
+  --skin-2: #e3b896;
+  --skin-3: #c48c66;
+  --skin-4: #8e5c41;
+  // El cabello y el vestuario reutilizan exclusivamente la paleta aprobada.
+
+  // ---------- Tipografía ----------
+  --font-display: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
+  --font-text: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  // Escala modular 1.25 (tercera mayor) sobre 17px
+  --fs-xs: 0.8125rem;   // 13
+  --fs-sm: 0.9375rem;   // 15
+  --fs-base: 1.0625rem; // 17
+  --fs-md: 1.3125rem;   // 21
+  --fs-lg: 1.625rem;    // 26
+  --fs-xl: 2.0625rem;   // 33
+  --fs-2xl: 2.5625rem;  // 41
+  --fs-3xl: clamp(2.5rem, 2rem + 2.6vw, 3.25rem);
+  --fs-display: clamp(3.1rem, 1.6rem + 5.4vw, 6.4rem);
+
+  --lh-tight: 1.02;
+  --lh-title: 1.12;
+  --lh-text: 1.6;
+  --lh-serif: 1.7;
+
+  // ---------- Espaciado (base 4) ----------
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+
+  --ancho-max: 1320px;
+  --ancho-texto: 38rem;
+  --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.5rem);
+
+  // ---------- Forma (radio según jerarquía) ----------
+  --r-marco: 0;        // marcos de invitación: esquinas ornamentadas, no redondeadas
+  --r-control: 3px;    // botones, campos
+  --r-tarjeta: 4px;    // tarjetas de mesa (escort cards)
+  --r-pastilla: 999px; // chips y estados
+
+  // ---------- Sombras cálidas (teñidas de chocolate) ----------
+  --sombra-papel: 0 1px 0 color-mix(in oklab, var(--c-chocolate) 8%, transparent),
+    0 12px 32px -18px color-mix(in oklab, var(--c-chocolate) 40%, transparent);
+  --sombra-elevada: 0 2px 0 color-mix(in oklab, var(--c-chocolate) 6%, transparent),
+    0 28px 60px -30px color-mix(in oklab, var(--c-chocolate) 55%, transparent);
+  --sombra-boton: inset 0 0 0 1px color-mix(in oklab, var(--c-dorado) 70%, transparent),
+    0 6px 16px -10px color-mix(in oklab, var(--c-borgona) 80%, transparent);
+
+  // ---------- Movimiento ----------
+  --ease-elegante: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-teatral: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-rapida: 160ms;
+  --dur-media: 320ms;
+  --dur-lenta: 700ms;
+  --dur-escena: 1100ms;
+
+  // ---------- Capas ----------
+  --z-escena: 1;
+  --z-cabecera: 50;
+  --z-telon: 90;
+  --z-dialogo: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapida: 1ms;
+    --dur-media: 1ms;
+    --dur-lenta: 1ms;
+    --dur-escena: 1ms;
+  }
+}

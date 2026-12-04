@@ -1,0 +1,57 @@
+// Chips de estado: siempre icono + texto; el color nunca va solo.
+.chip {
+  --chip-color: var(--c-chocolate);
+  --chip-velo: var(--c-marfil-hondo);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.8em 0.3em 0.6em;
+  border: 1px solid color-mix(in oklab, var(--chip-color) 45%, transparent);
+  border-radius: var(--r-pastilla);
+  background: var(--chip-velo);
+  color: var(--c-chocolate);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  hq-icon {
+    color: var(--chip-color);
+  }
+}
+
+.chip--valido {
+  --chip-color: var(--c-valido);
+  --chip-velo: var(--c-valido-velo);
+}
+.chip--conflicto {
+  --chip-color: var(--c-conflicto);
+  --chip-velo: var(--c-conflicto-velo);
+}
+.chip--grave {
+  --chip-color: var(--c-conflicto);
+  --chip-velo: var(--c-conflicto-velo);
+  border-style: dashed;
+  border-width: 1.5px;
+}
+.chip--retroceso {
+  --chip-color: var(--c-retroceso-texto);
+  --chip-velo: var(--c-retroceso-velo);
+}
+.chip--reubicado {
+  --chip-color: var(--c-reubicado);
+  --chip-velo: var(--c-reubicado-velo);
+}
+.chip--disponible {
+  --chip-color: var(--c-texto-tenue);
+  --chip-velo: var(--c-blanco);
+}
+.chip--eleccion {
+  --chip-color: var(--c-borgona);
+  --chip-velo: var(--c-borgona-velo);
+}
+.chip--demo {
+  --chip-color: var(--c-dorado-hondo);
+  --chip-velo: var(--c-dorado-velo);
+  border-style: dashed;
+}

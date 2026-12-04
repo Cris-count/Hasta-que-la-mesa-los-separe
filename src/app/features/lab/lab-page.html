@@ -1,0 +1,130 @@
+<header class="apertura contenedor">
+  <div class="apertura__texto">
+    <p class="t-formula">Acto II · La familia imposible</p>
+    <h1 class="apertura__titulo">El algoritmo al rescate</h1>
+    <p class="lead">Cuando una mala decisión obliga a reconsiderar las anteriores.</p>
+  </div>
+  <div class="apertura__progreso" aria-label="Tu progreso">
+    <p><strong class="t-numero">{{ doneCount() }}</strong> de 5 niveles completados</p>
+    <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progress.overall() * 100" aria-label="Progreso general">
+      <i [style.width.%]="progress.overall() * 100"></i>
+    </div>
+    <p class="fuente">Niveles 1–5: guiones educativos verificados por pruebas. «Tu propio caso»: el motor Java real.</p>
+  </div>
+</header>
+
+<nav class="secciones" aria-label="Secciones del laboratorio">
+  <ul class="contenedor">
+    @for (s of sections; track s.id) {
+      <li><a [href]="'#' + s.id" [attr.aria-current]="activeSection() === s.id ? 'location' : null" (click)="goSection($event, s.id)">{{ s.label }}</a></li>
+    }
+  </ul>
+</nav>
+
+<div class="contenedor laboratorio">
+  <section id="laboratorio" class="seccion seccion--primera" tabindex="-1" aria-labelledby="s-lab">
+    <h2 id="s-lab" class="solo-lectores">Laboratorio por niveles</h2>
+    <details class="antes">
+      <summary>Antes de empezar: qué es backtracking, sol[], pos, poda y retroceso</summary>
+      <dl>
+        <dt>Backtracking</dt>
+        <dd>Construir la solución decisión por decisión y, si una decisión lleva a un callejón sin salida, deshacerla y probar otra.</dd>
+        <dt><code>sol[]</code></dt>
+        <dd>El arreglo de la solución: <code>sol[pos]</code> guarda el índice de la mesa (desde 0) del invitado número <code>pos</code>. <code>-1</code> = todavía sin mesa.</dd>
+        <dt><code>pos</code></dt>
+        <dd>A quién le toca decidir. Cada llamada <code>backtracking(pos)</code> decide la mesa de un invitado y llama a <code>backtracking(pos + 1)</code>.</dd>
+        <dt>Cómo se prueban las mesas</dt>
+        <dd>Un <code>for</code> recorre las mesas 0, 1, 2… y pregunta a <code>esValida</code> si esa mesa sirve con los que ya están sentados.</dd>
+        <dt>Poda frente a retroceso</dt>
+        <dd><strong>Poda</strong>: una mesa no sirve y se descarta ANTES de la llamada recursiva. <strong>Retroceso</strong>: una decisión válida resultó
+          no llevar a ninguna solución; se deshace (<code>sol[pos] = -1</code>, se libera el puesto) y se prueba la siguiente mesa.</dd>
+      </dl>
+    </details>
+
+    <nav class="niveles" role="tablist" aria-label="Niveles del laboratorio">
+      @for (l of levels; track l.n; let i = $index) {
+        <button type="button" role="tab" class="nivel" [attr.aria-selected]="level().n === l.n" [attr.tabindex]="level().n === l.n ? 0 : -1"
+          aria-controls="nivel-actual" (click)="select(l.n)" (keydown)="onLevelKey($event, i)">
+          <span class="nivel__n">Nivel {{ l.n }}
+            @if (progress.done().has(l.n)) { <span class="marca marca--hecho" title="Completado">✓ completado</span> }
+            @else if (progress.seen().has(l.n)) { <span class="marca" title="Visto">visto</span> }
+          </span>
+          <span class="nivel__t">{{ l.title }}</span>
+        </button>
+      }
+    </nav>
+
+    <section id="nivel-actual" class="nivel-actual" role="tabpanel" [attr.aria-label]="'Nivel ' + level().n + ': ' + level().title">
+      <div class="intro">
+        <h3 class="intro__titulo">Nivel {{ level().n }} · {{ level().title }}</h3>
+        <p class="intro__meta">{{ level().goal }}</p>
+      </div>
+
+      @if (level().scenario; as sc) {
+        <details class="contexto-plegable">
+          <summary>Las cuatro preguntas y las restricciones de este caso</summary>
+          <div class="contexto">
+            <div class="preguntas">
+              <dl>
+                @for (q of questions(); track q.q) {
+                  <dt>{{ q.q }}</dt>
+                  <dd>{{ q.a }}</dd>
+                }
+              </dl>
+            </div>
+            <div class="declaracion">
+              <p class="sub"><strong>{{ sc.title }}.</strong> Restricciones del universo de la boda que usa este caso reducido:</p>
+              <ul>
+                @for (d of sc.declared; track d) { <li>{{ d }}</li> }
+              </ul>
+            </div>
+          </div>
+        </details>
+        @if (trace(); as t) {
+          <hq-backtrack-lab [scenario]="sc" [trace]="t" [template]="template()" [start]="start()" [progressLevel]="level().n" [startNotice]="startNotice()" />
+        }
+      } @else {
+        <hq-recursion-lab />
+      }
+
+      <div class="siguiente">
+        <p>
+          @if (progress.done().has(level().n)) { Nivel completado. }
+          @else { Un nivel se marca como completado al llegar a su último paso. }
+        </p>
+        @if (nextLevel(); as nx) {
+          <button type="button" class="btn btn--primario" (click)="select(nx.n)">Siguiente nivel: {{ nx.title }}</button>
+        } @else {
+          <a class="btn btn--primario" href="#tu-caso" (click)="goSection($event, 'tu-caso')">Ahora crea tu propio caso</a>
+        }
+      </div>
+    </section>
+
+    @if (level().n === 5) {
+      <section class="subseccion" aria-labelledby="s-reorg">
+        <h3 id="s-reorg" class="seccion__titulo">Reorganizar moviendo a la menor cantidad de personas</h3>
+        <hq-reorganization />
+      </section>
+    }
+  </section>
+
+  <section id="tu-caso" class="seccion" tabindex="-1" aria-labelledby="s-caso">
+    <h2 id="s-caso" class="seccion__titulo">Crea tu propio caso de backtracking</h2>
+    <hq-custom-case />
+  </section>
+
+  <section id="esvalida" class="seccion" tabindex="-1" aria-labelledby="s-valida">
+    <h2 id="s-valida" class="seccion__titulo">Qué revisa <code>esValida</code></h2>
+    <hq-es-valida-explainer />
+  </section>
+
+  <section id="practica" class="seccion" tabindex="-1" aria-labelledby="s-practica">
+    <h2 id="s-practica" class="seccion__titulo">Práctica: decide tú</h2>
+    <hq-practice />
+  </section>
+
+  <section id="complejidad" class="seccion" tabindex="-1" aria-labelledby="s-complejidad">
+    <h2 id="s-complejidad" class="seccion__titulo">¿Cuánto puede crecer la búsqueda?</h2>
+    <hq-complexity />
+  </section>
+</div>

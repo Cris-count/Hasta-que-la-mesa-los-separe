@@ -1,0 +1,55 @@
+<section class="familias contenedor" aria-labelledby="titulo-familias">
+  <header class="encabezado" hqReveal>
+    <h2 id="titulo-familias">Una boda. Dos familias. Demasiados secretos.</h2>
+    <p class="t-lead">
+      Cuarenta invitados, cada uno con su historia, sus rencores y alguien a quien no quiere ver ni en la foto.
+    </p>
+  </header>
+
+  <div class="rejilla">
+    @for (f of families(); track f.key; let first = $first) {
+      <div class="familia" [class.familia--novio]="!first" [hqReveal]="first ? 0 : 120">
+        <h3 class="familia__titulo">{{ f.title }}</h3>
+        <ul class="medallones">
+          @for (g of f.guests; track g.id) {
+            <li class="medallon">
+              <div class="medallon__retrato">
+                <hq-character [appearance]="g.appearance" [expression]="g.mood" [name]="g.name + ', ' + g.relation" [flip]="!first" />
+              </div>
+              <span class="medallon__nombre">{{ g.name }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      @if (first) {
+        <aside class="marcador" aria-label="Conflictos registrados" hqReveal="60">
+          <p class="marcador__titulo">Marcador de rencores</p>
+          <dl class="marcador__lista">
+            <div>
+              <dt>Dentro de la familia de la novia</dt>
+              <dd class="t-numero">{{ tally().bride }}</dd>
+            </div>
+            <div>
+              <dt>Dentro de la familia del novio</dt>
+              <dd class="t-numero">{{ tally().groom }}</dd>
+            </div>
+            <div>
+              <dt>Entre las dos familias</dt>
+              <dd class="t-numero">{{ tally().cross }}</dd>
+            </div>
+          </dl>
+          <ul class="marcador__extra">
+            <li><hq-icon name="grave" [size]="16" /> {{ tally().grave }} conflictos graves</li>
+            <li><hq-icon name="union" [size]="16" /> {{ tally().unions }} uniones obligatorias</li>
+            <li><hq-icon name="ubicacion" [size]="16" /> {{ tally().placements }} ubicaciones especiales</li>
+          </ul>
+          <a routerLink="/familia" class="btn btn--secundario btn--compacto">
+            Conoce a la familia imposible
+            <hq-icon name="flecha" [size]="16" />
+          </a>
+        </aside>
+      }
+    }
+  </div>
+</section>

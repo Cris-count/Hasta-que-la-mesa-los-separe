@@ -1,0 +1,151 @@
+:host {
+  --piel-luz: color-mix(in oklab, var(--piel) 72%, var(--c-blanco));
+  --piel-sombra: color-mix(in oklab, var(--piel) 80%, var(--c-chocolate));
+  --ropa-luz: color-mix(in oklab, var(--ropa) 82%, var(--c-blanco));
+  --ropa-sombra: color-mix(in oklab, var(--ropa) 74%, var(--c-chocolate));
+  --trazo: var(--c-chocolate);
+  display: block;
+  aspect-ratio: 124 / 128;
+}
+
+:host(.cuerpo) {
+  aspect-ratio: 120 / 254;
+}
+
+:host(.reflejado) svg {
+  transform: scaleX(-1);
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 6px color-mix(in oklab, var(--c-chocolate) 22%, transparent));
+}
+
+.stop-piel-luz { stop-color: var(--piel-luz); }
+.stop-piel { stop-color: var(--piel); }
+.stop-piel-sombra { stop-color: var(--piel-sombra); }
+.stop-ropa-luz { stop-color: var(--ropa-luz); }
+.stop-ropa { stop-color: var(--ropa); }
+.stop-ropa-sombra { stop-color: var(--ropa-sombra); }
+
+.sombra-suelo {
+  fill: color-mix(in oklab, var(--c-chocolate) 18%, transparent);
+}
+
+.piel { fill: var(--piel); }
+.piel-sombra { fill: var(--piel-sombra); }
+.cabeza {
+  stroke: color-mix(in oklab, var(--piel-sombra) 70%, var(--c-chocolate));
+  stroke-width: 0.6;
+}
+
+.pelo {
+  fill: var(--pelo);
+  stroke: color-mix(in oklab, var(--pelo) 70%, var(--c-chocolate));
+  stroke-width: 0.6;
+}
+.rizo {
+  stroke-width: 0.9;
+}
+.barba {
+  opacity: 0.94;
+}
+.pelo-brillo {
+  fill: none;
+  stroke: color-mix(in oklab, var(--pelo) 50%, var(--c-blanco));
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.calva-brillo {
+  fill: var(--c-blanco);
+  opacity: 0.35;
+}
+
+.ropa { stroke: var(--ropa-sombra); stroke-width: 0.6; }
+.ropa-sombra { fill: var(--ropa-sombra); }
+.camisa { fill: var(--c-blanco); }
+.boton { fill: var(--c-dorado); }
+.bolsillo { stroke: var(--c-dorado); stroke-width: 1.6; stroke-linecap: round; }
+.zapato { fill: var(--c-chocolate); }
+.pliegue { fill: none; stroke: var(--ropa-sombra); stroke-width: 0.8; opacity: 0.5; }
+.cinturon { fill: var(--c-dorado); }
+.encaje { fill: none; stroke: var(--c-dorado); stroke-width: 1; }
+.velo {
+  fill: color-mix(in oklab, var(--c-blanco) 70%, transparent);
+  stroke: color-mix(in oklab, var(--c-dorado) 60%, transparent);
+  stroke-width: 0.6;
+}
+.tiara { fill: none; stroke: var(--c-dorado); stroke-width: 2.2; stroke-linecap: round; }
+
+.acento { fill: var(--acento); }
+.acento-nudo { fill: color-mix(in oklab, var(--acento) 80%, var(--c-chocolate)); }
+.perla { fill: var(--c-blanco); stroke: var(--c-dorado); stroke-width: 0.5; }
+.oro { fill: var(--c-dorado); }
+.lazo { fill: var(--c-borgona); }
+
+.arruga { fill: none; stroke: var(--piel-sombra); stroke-width: 1.2; stroke-linecap: round; }
+.rubor { fill: var(--c-rosa); opacity: 0.32; }
+.rubor--enojo { fill: var(--c-conflicto); opacity: 0.3; }
+
+.ojo { fill: var(--c-blanco); stroke: color-mix(in oklab, var(--trazo) 60%, transparent); stroke-width: 0.6; }
+.pupila { fill: var(--trazo); }
+.brillo { fill: var(--c-blanco); }
+.ojo-cerrado,
+.linea-parpado {
+  fill: none;
+  stroke: var(--trazo);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.parpado { stroke: none; }
+.ceja {
+  fill: none;
+  stroke: color-mix(in oklab, var(--pelo) 45%, var(--c-chocolate));
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+.gafas {
+  fill: color-mix(in oklab, var(--c-blanco) 18%, transparent);
+  stroke: var(--c-chocolate);
+  stroke-width: 1.6;
+}
+.gafas-linea { fill: none; stroke: var(--c-chocolate); stroke-width: 1.6; }
+.nariz { fill: none; stroke: var(--piel-sombra); stroke-width: 1.8; stroke-linecap: round; }
+
+.boca { fill: none; stroke: var(--trazo); stroke-width: 2; stroke-linecap: round; }
+.boca-interior { fill: var(--c-borgona-hondo); stroke: var(--trazo); stroke-width: 0.8; }
+.dientes { fill: var(--c-blanco); }
+.dientes--mueca { stroke: var(--trazo); stroke-width: 1.2; }
+.linea-dientes { fill: none; stroke: color-mix(in oklab, var(--trazo) 50%, transparent); stroke-width: 0.8; }
+.vena { fill: none; stroke: var(--c-conflicto); stroke-width: 1.6; stroke-linecap: round; }
+
+.hoja { fill: var(--c-dorado); }
+.rosa { fill: var(--c-borgona); }
+.rosa-espiral { fill: none; stroke: var(--c-rosa); stroke-width: 0.8; }
+
+.ceja {
+  stroke-width: var(--ceja-ancho, 3);
+}
+
+.nariz--volumen {
+  fill: color-mix(in srgb, var(--piel) 78%, var(--c-chocolate));
+  stroke-width: 1.2;
+}
+
+.peca {
+  fill: color-mix(in srgb, var(--piel) 55%, var(--c-chocolate));
+}
+
+.lunar {
+  fill: var(--c-chocolate);
+}
+
+.ojera {
+  fill: none;
+  stroke: color-mix(in srgb, var(--piel) 60%, var(--c-chocolate));
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}

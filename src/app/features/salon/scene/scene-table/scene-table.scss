@@ -1,0 +1,32 @@
+:host {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+svg { display: block; overflow: visible; }
+
+.mesa { pointer-events: visiblePainted; cursor: pointer; }
+.sombra { fill: color-mix(in oklab, var(--c-chocolate) 22%, transparent); }
+.falda { fill: var(--c-marfil); stroke: color-mix(in oklab, var(--c-dorado) 70%, var(--c-marfil)); stroke-width: 1; }
+.pliegue { stroke: color-mix(in oklab, var(--c-chocolate) 14%, transparent); stroke-width: 1; }
+.tablero { fill: var(--c-blanco); stroke: var(--c-dorado); stroke-width: 1.6; }
+.camino { fill: color-mix(in oklab, var(--c-rosa) 30%, var(--c-blanco)); stroke: none; }
+.plato { fill: var(--c-blanco); stroke: var(--c-dorado); stroke-width: 1; }
+.plato-centro { fill: none; stroke: color-mix(in oklab, var(--c-dorado) 50%, transparent); stroke-width: 0.6; }
+.copa { fill: color-mix(in oklab, var(--c-blanco) 60%, transparent); stroke: color-mix(in oklab, var(--c-chocolate) 45%, transparent); stroke-width: 0.6; }
+.vela { fill: var(--c-blanco); stroke: color-mix(in oklab, var(--c-dorado) 60%, transparent); stroke-width: 0.6; }
+.llama { fill: var(--c-dorado); }
+.jarron { fill: var(--c-dorado); stroke: color-mix(in oklab, var(--c-dorado) 60%, var(--c-chocolate)); stroke-width: 0.6; }
+.rosa { fill: var(--c-borgona); stroke: color-mix(in oklab, var(--c-borgona) 60%, black); stroke-width: 0.6; }
+.rosa--b { fill: var(--c-rosa); }
+.rosa--c { fill: color-mix(in oklab, var(--c-borgona) 70%, var(--c-rosa)); }
+.tarjeta { fill: var(--c-blanco); stroke: var(--c-dorado); stroke-width: 0.8; }
+.numero { font-family: var(--font-display); font-size: 10px; font-weight: 700; fill: var(--c-chocolate); }
+
+:host([data-estado='seleccionada']) .tablero { stroke: var(--c-borgona); stroke-width: 3; }
+:host([data-estado='conflicto']) .tablero { stroke: var(--c-conflicto); stroke-width: 3; stroke-dasharray: 4 3; }
+:host([data-estado='evaluacion']) .tablero { stroke: var(--c-eleccion); stroke-width: 2.6; stroke-dasharray: 8 4; }
+:host([data-estado='valida']) .tablero { stroke: var(--c-valido); stroke-width: 2.6; }
+:host([data-estado='reorganizada']) .tablero { stroke: var(--c-reubicado); stroke-width: 2.6; }

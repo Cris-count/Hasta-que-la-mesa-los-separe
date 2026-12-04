@@ -1,0 +1,172 @@
+<section class="panel" aria-labelledby="titulo-restricciones">
+  <h2 id="titulo-restricciones" class="panel__titulo">Restricciones</h2>
+
+  <div class="pestanas" role="tablist" aria-label="Tipo de restricción">
+    @for (t of tabs; track t[0]) {
+      <button type="button" role="tab" class="pestana" [attr.aria-selected]="tab() === t[0]" (click)="setTab(t[0])">
+        {{ t[1] }}
+        <span class="cuenta">
+          @switch (t[0]) {
+            @case ('conflictos') { {{ data.conflicts().length }} }
+            @case ('uniones') { {{ data.unions().length }} }
+            @case ('ubicacion') { {{ data.rules().length }} }
+            @case ('mesas') { {{ data.tables.length }} }
+          }
+        </span>
+      </button>
+    }
+  </div>
+
+  @if (warnings().length) {
+    <ul class="avisos" aria-label="Advertencias de coherencia">
+      @for (w of warnings(); track w) { <li><strong>Atención:</strong> {{ w }}</li> }
+    </ul>
+  }
+
+  @if (tab() !== 'mesas') {
+    <form class="alta" (submit)="add($event)">
+      <select class="control" aria-label="Primera persona" (change)="a.set(num($event))">
+        <option value="" [selected]="a() === null">{{ tab() === 'ubicacion' ? 'Invitado…' : 'Persona A…' }}</option>
+        @for (g of sortedGuests(); track g.id) { <option [value]="g.id" [selected]="g.id === a()">{{ g.name }}</option> }
+      </select>
+      @if (tab() !== 'ubicacion') {
+        <select class="control" aria-label="Segunda persona" (change)="b.set(num($event))">
+          <option value="" [selected]="b() === null">Persona B…</option>
+          @for (g of sortedGuests(); track g.id) { <option [value]="g.id" [selected]="g.id === b()">{{ g.name }}</option> }
+        </select>
+      }
+      @switch (tab()) {
+        @case ('conflictos') {
+          <select class="control" aria-label="Gravedad" (change)="severity.set($any(value($event)))">
+            <option value="normal">Normal</option>
+            <option value="grave">Grave (tampoco mesas vecinas)</option>
+          </select>
+        }
+        @case ('uniones') {
+          <select class="control" aria-label="Tipo de unión" (change)="kind.set($any(value($event)))">
+            <option value="familia">Familia</option>
+            <option value="pareja">Pareja</option>
+            <option value="menor">Menor con responsable</option>
+          </select>
+        }
+        @case ('ubicacion') {
+          <select class="control" aria-label="Modo" (change)="mode.set($any(value($event)))">
+            <option value="evitar">Evitar la zona</option>
+            <option value="preferir">Solo en la zona</option>
+          </select>
+          <select class="control" aria-label="Zona" (change)="zone.set($any(value($event)))">
+            <option value="cerca-novios">Cerca de los novios</option>
+            <option value="centro">Centro</option>
+            <option value="fondo">Fondo</option>
+          </select>
+        }
+      }
+      <input class="control" aria-label="Motivo" placeholder="Motivo" [value]="reason()" (input)="reason.set(value($event))" />
+      <button type="submit" class="btn btn--secundario btn--compacto">Agregar</button>
+    </form>
+  }
+
+  @if (feedback(); as f) {
+    <div class="resultado" [class.resultado--error]="!f.ok" role="status">
+      @if (f.ok) { <p>Cambio guardado. La distribución vigente, si existe, queda desactualizada.</p> }
+      @for (e of f.errors; track e) { <p>{{ e }}</p> }
+      @for (w of f.warnings; track w) { <p class="resultado__aviso">{{ w }}</p> }
+    </div>
+  }
+
+  @if (tab() !== 'mesas') {
+    <label class="filtro">
+      <span class="sr">Filtrar por nombre</span>
+      <input class="control" type="search" placeholder="Filtrar por nombre" [value]="filter()" (input)="filter.set(value($event))" />
+    </label>
+  }
+
+  @switch (tab()) {
+    @case ('conflictos') {
+      <ul class="lista">
+        @for (c of conflicts(); track c.id) {
+          <li class="item">
+            <span class="item__marca" [class.item__marca--grave]="c.severity === 'grave'">{{ c.severity === 'grave' ? 'Grave' : 'Normal' }}</span>
+            <span class="item__texto"><strong>{{ name(c.a) }}</strong> y <strong>{{ name(c.b) }}</strong><small>{{ c.reason }}</small></span>
+            <button type="button" class="btn btn--sutil btn--compacto" (click)="feedback.set(data.updateConflict(c.id, c.severity === 'grave' ? 'normal' : 'grave', c.reason))">
+              Cambiar a {{ c.severity === 'grave' ? 'normal' : 'grave' }}
+            </button>
+            <button type="button" class="btn btn--sutil btn--compacto" (click)="feedback.set(data.removeConflict(c.id))" [attr.aria-label]="'Eliminar conflicto entre ' + name(c.a) + ' y ' + name(c.b)">Eliminar</button>
+          </li>
+        } @empty {
+          <li class="vacio">No hay conflictos que coincidan.</li>
+        }
+      </ul>
+    }
+    @case ('uniones') {
+      <ul class="lista">
+        @for (u of unions(); track u.id) {
+          <li class="item">
+            <span class="item__marca item__marca--union">{{ kindLabel[u.kind] }}</span>
+            <span class="item__texto"><strong>{{ name(u.a) }}</strong> con <strong>{{ name(u.b) }}</strong><small>{{ u.reason }}</small></span>
+            <button type="button" class="btn btn--sutil btn--compacto" (click)="feedback.set(data.removeUnion(u.id))" [attr.aria-label]="'Eliminar unión entre ' + name(u.a) + ' y ' + name(u.b)">Eliminar</button>
+          </li>
+        } @empty {
+          <li class="vacio">No hay uniones que coincidan.</li>
+        }
+      </ul>
+    }
+    @case ('ubicacion') {
+      <ul class="lista">
+        @for (r of rules(); track r.id) {
+          <li class="item">
+            <span class="item__marca item__marca--zona">{{ r.mode === 'evitar' ? 'Evitar' : 'Solo en' }}</span>
+            <span class="item__texto"><strong>{{ name(r.guestId) }}</strong> · {{ zoneShort[r.zone] }}<small>{{ r.reason }}</small></span>
+            <button type="button" class="btn btn--sutil btn--compacto" (click)="feedback.set(data.removeRule(r.id))">Eliminar</button>
+          </li>
+        } @empty {
+          <li class="vacio">No hay reglas de ubicación.</li>
+        }
+      </ul>
+    }
+    @case ('mesas') {
+      <p class="nota">
+        Capacidad total: <strong>{{ data.stats().seats }}</strong> sillas para <strong>{{ data.stats().guests }}</strong> invitados.
+        La vecindad es simétrica y solo afecta a los conflictos graves.
+      </p>
+      <form class="alta" (submit)="addTable($event)">
+        <label class="campo">
+          <span class="campo__etiqueta">Capacidad de la mesa nueva</span>
+          <input class="control" type="number" min="1" max="12" [value]="newCapacity()" (change)="newCapacity.set(+value($event))" />
+        </label>
+        <select class="control" aria-label="Zona de la mesa nueva" (change)="newZone.set($any(value($event)))">
+          <option value="fondo" selected>Fondo</option>
+          <option value="centro">Centro</option>
+          <option value="cerca-novios">Cerca de los novios</option>
+        </select>
+        <button type="submit" class="btn btn--secundario btn--compacto" [disabled]="data.tables.length >= maxTables">Agregar mesa</button>
+      </form>
+      <div class="mesas">
+        @for (t of data.tables; track t.index) {
+          <div class="mesa">
+            <p class="mesa__nombre">Mesa {{ t.number }} <small>{{ zoneShort[t.zone] }}</small></p>
+            <label class="campo">
+              <span class="campo__etiqueta">Capacidad</span>
+              <input class="control" type="number" min="1" max="12" [value]="t.capacity" (change)="setCapacity(t.index, $event)" />
+            </label>
+            <fieldset class="vecinas">
+              <legend>Vecina de</legend>
+              @for (o of data.tables; track o.index) {
+                @if (o.index !== t.index) {
+                  <label class="opcion">
+                    <input type="checkbox" [checked]="isNeighbor(t.index, o.index)" (change)="toggleNeighbor(t.index, o.index, $event)" />
+                    {{ o.number }}
+                  </label>
+                }
+              }
+            </fieldset>
+            <button type="button" class="btn btn--sutil btn--compacto" (click)="removeTable(t.index)" [disabled]="data.tables.length <= 1"
+              [attr.aria-label]="confirmRemoveTable() === t.index ? 'Confirmar: quitar la mesa ' + t.number : 'Quitar la mesa ' + t.number">
+              {{ confirmRemoveTable() === t.index ? 'Confirmar: quitar' : 'Quitar mesa' }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>

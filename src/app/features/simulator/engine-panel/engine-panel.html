@@ -1,0 +1,155 @@
+<section class="motor" aria-labelledby="titulo-motor">
+  <header class="motor__cabecera">
+    <h2 id="titulo-motor">Motor de backtracking</h2>
+    <p class="conexion" [attr.data-salud]="session.health()" role="status">
+      @switch (session.health()) {
+        @case ('conectado') { <span class="punto"></span> Conectado a la API Java · {{ session.engineName() }} }
+        @case ('caido') { <span class="punto"></span> Motor Java no disponible }
+        @case ('comprobando') { <span class="punto"></span> Comprobando conexión… }
+        @default { <span class="punto"></span> Conexión sin comprobar }
+      }
+      <button type="button" class="btn btn--sutil btn--compacto" (click)="session.checkHealth()">Comprobar</button>
+    </p>
+  </header>
+
+  @if (session.health() === 'caido') {
+    <div class="alerta alerta--error" role="alert">
+      <p><strong>No se pudo contactar con el motor Java.</strong> Ninguna distribución se calcula en el navegador.</p>
+      <p>Enciende la API con <code>scripts/iniciar.ps1</code> o <code>mvn -f backend/pom.xml -pl api spring-boot:run</code> (ver RUNBOOK).</p>
+    </div>
+  }
+
+  <div class="estado" [attr.data-estado]="session.state()" role="status" aria-live="polite">
+    <span class="estado__marca" aria-hidden="true"></span>
+    <span>{{ stateLabel[session.state()] }}</span>
+  </div>
+
+  <div class="controles">
+    <fieldset class="grupo">
+      <legend>Estrategia</legend>
+      <label class="opcion"><input type="radio" name="estrategia" [checked]="estrategia() === 'OPTIMIZADO'" (change)="estrategia.set('OPTIMIZADO')" /> Optimizada (orden heurístico y anticipación de uniones)</label>
+      <label class="opcion"><input type="radio" name="estrategia" [checked]="estrategia() === 'BASICO'" (change)="estrategia.set('BASICO')" /> Básica (orden natural, sin heurísticas)</label>
+    </fieldset>
+    <fieldset class="grupo limites">
+      <legend>Límites de la búsqueda</legend>
+      <label class="campo"><span class="campo__etiqueta">Tiempo máximo (s)</span>
+        <input class="control" type="number" min="1" max="60" [value]="maxSegundos()" (change)="maxSegundos.set(int($event, 1, 60))" /></label>
+      <label class="campo"><span class="campo__etiqueta">Nodos máximos</span>
+        <input class="control" type="number" min="1000" max="200000000" step="1000" [value]="maxNodos()" (change)="maxNodos.set(int($event, 1000, 200000000))" /></label>
+      <label class="campo"><span class="campo__etiqueta">Eventos guardados</span>
+        <input class="control" type="number" min="0" max="20000" [value]="maxEventos()" (change)="maxEventos.set(int($event, 0, 20000))" /></label>
+    </fieldset>
+  </div>
+
+  <div class="acciones">
+    <button type="button" class="btn btn--primario" [disabled]="session.running()" (click)="solve()">Calcular distribución inicial</button>
+    <button type="button" class="btn btn--secundario" [disabled]="session.running() || !session.current()" (click)="reorganize()"
+      [attr.title]="session.current() ? null : 'Primero calcula una distribución inicial'">
+      Reorganizar con mínimos cambios
+    </button>
+    @if (session.running()) {
+      <button type="button" class="btn btn--sutil" (click)="session.cancel()">Cancelar búsqueda</button>
+    }
+  </div>
+  @if (!session.current()) {
+    <p class="nota">La reorganización necesita una distribución vigente como referencia.</p>
+  }
+
+  @if (session.failure(); as f) {
+    <div class="alerta alerta--error" role="alert">
+      <p><strong>{{ f.kind === 'BACKEND_CAIDO' ? 'Backend apagado' : f.kind === 'ENTRADA_INVALIDA' ? 'Datos no válidos' : 'Error del motor' }}.</strong> {{ f.message }}</p>
+      <p>No se muestra ningún resultado sustituto.</p>
+    </div>
+  }
+
+  @if (last(); as r) {
+    <article class="resultado" aria-labelledby="titulo-resultado">
+      <h3 id="titulo-resultado">
+        Última respuesta del motor
+        <small>{{ session.lastKind() === 'reorganizacion' ? 'Reorganización' : 'Distribución inicial' }}</small>
+      </h3>
+      <p class="resultado__estado" [attr.data-estado]="r.estado"><strong>{{ estadoTexto[r.estado] }}.</strong> {{ r.mensaje }}</p>
+
+      @if (r.estado === 'SOLUCION_ENCONTRADA') {
+        <p class="nota">Es la primera distribución válida que encontró la búsqueda. No se afirma que sea la mejor: en la distribución inicial no se optimiza ningún costo.</p>
+      }
+      @if (r.estado === 'SOLUCION_SIN_OPTIMALIDAD') {
+        <p class="nota">La búsqueda se detuvo antes de recorrer todo el árbol: la solución es válida, pero no está demostrado que mueva al mínimo de invitados.</p>
+      }
+      @if (r.estado === 'LIMITE_SIN_SOLUCION') {
+        <p class="nota">Que no se encontrara solución dentro del límite no demuestra que no exista. Puedes ampliar el tiempo o los nodos.</p>
+      }
+
+      @if (session.lastKind() === 'reorganizacion' && r.movimientos >= 0) {
+        <p class="movimientos"><span class="cifra">{{ r.movimientos }}</span> invitado(s) ya ubicados cambian de mesa
+          @if (r.optimalidadDemostrada) { <span class="sello">mínimo demostrado</span> }
+        </p>
+      }
+
+      @if (r.metricas; as m) {
+        <dl class="metricas">
+          <div><dt>Llamadas recursivas</dt><dd>{{ m.llamadasRecursivas }}</dd></div>
+          <div><dt>Opciones evaluadas</dt><dd>{{ m.opcionesEvaluadas }}</dd></div>
+          <div><dt>Asignaciones</dt><dd>{{ m.asignaciones }}</dd></div>
+          <div><dt>Podas</dt><dd>{{ totalPodas() }}</dd></div>
+          <div><dt>Retrocesos</dt><dd>{{ m.retrocesos }}</dd></div>
+          <div><dt>Profundidad máxima</dt><dd>{{ m.profundidadMaxima }}</dd></div>
+          <div><dt>Soluciones completas</dt><dd>{{ m.soluciones }}</dd></div>
+          <div><dt>Tiempo del motor</dt><dd>{{ m.milisegundos }} ms</dd></div>
+        </dl>
+        @if (podas().length) {
+          <table class="podas">
+            <caption>Podas por restricción</caption>
+            <tbody>
+              @for (p of podas(); track p[0]) { <tr><th scope="row">{{ p[0] }}</th><td>{{ p[1] }}</td></tr> }
+            </tbody>
+          </table>
+        }
+        <p class="nota">Métricas exactas reportadas por Java. Traza: {{ r.eventos?.length ?? 0 }} de {{ r.eventosTotales }} eventos{{ r.trazaTruncada ? ' (truncada por el límite de eventos)' : '' }}.</p>
+      }
+
+      @if (errores().length) {
+        <ul class="hallazgos hallazgos--error" aria-label="Problemas detectados">
+          @for (h of errores(); track h.codigo + h.mensaje) { <li><code>{{ h.codigo }}</code> {{ h.mensaje }}</li> }
+        </ul>
+      }
+      @if (advertencias().length) {
+        <ul class="hallazgos" aria-label="Advertencias">
+          @for (h of advertencias(); track h.codigo + h.mensaje) { <li><code>{{ h.codigo }}</code> {{ h.mensaje }}</li> }
+        </ul>
+      }
+
+      @if (r.validacion; as v) {
+        <p class="validacion" [class.validacion--ok]="v.valida">
+          Validación independiente: {{ v.valida ? 'la distribución cumple todas las restricciones' : 'la distribución incumple ' + v.violaciones.length + ' restricción(es)' }}.
+        </p>
+      }
+
+      @if (r.anteriorValida === false && r.violacionesAnterior?.length) {
+        <details class="detalle">
+          <summary>Por qué la distribución anterior ya no sirve ({{ r.violacionesAnterior!.length }})</summary>
+          <ul>
+            @for (v of r.violacionesAnterior; track v.mensaje) { <li><strong>{{ v.restriccion }}</strong>: {{ v.mensaje }}</li> }
+          </ul>
+        </details>
+      }
+
+      @if (directas().length) {
+        <details class="detalle" open>
+          <summary>Primer intento: ubicar a los nuevos sin mover a nadie</summary>
+          @for (d of directas(); track d.invitadoId) {
+            <p><strong>{{ d.nombre }}</strong>:
+              @if (primeraDirecta(d); as n) { cabe directamente en la mesa {{ n }}. }
+              @else { ninguna mesa lo admite sin mover a alguien. }
+            </p>
+            <ul class="directas">
+              @for (o of d.mesas; track o.mesaId) {
+                <li [class.ok]="o.valida">Mesa {{ o.numero }}: {{ o.valida ? 'posible' : o.motivo }}</li>
+              }
+            </ul>
+          }
+        </details>
+      }
+    </article>
+  }
+</section>

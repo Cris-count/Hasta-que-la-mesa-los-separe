@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="co.hastaquelamesa.motor.PruebaEscritorioTest" time="0.018" tests="4" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\crisa\OneDrive\Desktop\hasta que la mesa los separe\hasta-que-la-mesa\backend\motor\target\test-classes;C:\Users\crisa\OneDrive\Desktop\hasta que la mesa los separe\hasta-que-la-mesa\backend\motor\target\classes;C:\Users\crisa\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.3\junit-jupiter-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.3\junit-jupiter-api-6.0.3.jar;C:\Users\crisa\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\crisa\.m2\repository\org\junit\platform\junit-platform-commons\6.0.3\junit-platform-commons-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.3\junit-jupiter-params-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.3\junit-jupiter-engine-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\platform\junit-platform-launcher\6.0.3\junit-platform-launcher-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\platform\junit-platform-engine\6.0.3\junit-platform-engine-6.0.3.jar;C:\Users\crisa\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\crisa\.m2\repository\org\jspecify\jspecify\1.0.1\jspecify-1.0.1.jar;C:\Users\crisa\.m2\repository\tools\jackson\core\jackson-databind\3.1.7\jackson-databind-3.1.7.jar;C:\Users\crisa\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\crisa\.m2\repository\tools\jackson\core\jackson-core\3.1.7\jackson-core-3.1.7.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CO"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-25.0.4.1\bin"/>
+    <property name="sun.java.command" value="C:\Users\crisa\AppData\Local\Temp\surefire5213669825901666381\surefirebooter-20261204122852912_3.jar C:\Users\crisa\AppData\Local\Temp\surefire5213669825901666381 2026-12-04T12-28-52_727-jvmRun1 surefire-20261204122852912_1tmp surefire_0-20261204122852912_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\crisa\OneDrive\Desktop\hasta que la mesa los separe\hasta-que-la-mesa\backend\motor\target\test-classes;C:\Users\crisa\OneDrive\Desktop\hasta que la mesa los separe\hasta-que-la-mesa\backend\motor\target\classes;C:\Users\crisa\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.3\junit-jupiter-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.3\junit-jupiter-api-6.0.3.jar;C:\Users\crisa\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\crisa\.m2\repository\org\junit\platform\junit-platform-commons\6.0.3\junit-platform-commons-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.3\junit-jupiter-params-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.3\junit-jupiter-engine-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\platform\junit-platform-launcher\6.0.3\junit-platform-launcher-6.0.3.jar;C:\Users\crisa\.m2\repository\org\junit\platform\junit-platform-engine\6.0.3\junit-platform-engine-6.0.3.jar;C:\Users\crisa\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\crisa\.m2\repository\org\jspecify\jspecify\1.0.1\jspecify-1.0.1.jar;C:\Users\crisa\.m2\repository\tools\jackson\core\jackson-databind\3.1.7\jackson-databind-3.1.7.jar;C:\Users\crisa\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\crisa\.m2\repository\tools\jackson\core\jackson-core\3.1.7\jackson-core-3.1.7.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\crisa"/>
+    <property name="user.language" value="es"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-08-18"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-25.0.4.1"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\crisa\OneDrive\Desktop\hasta que la mesa los separe\hasta-que-la-mesa\backend\motor"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\crisa\AppData\Local\Temp\surefire5213669825901666381\surefirebooter-20261204122852912_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.4.1+1-LTS-5"/>
+    <property name="user.name" value="crisa"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\crisa\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\crisa\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.4.1"/>
+    <property name="user.dir" value="C:\Users\crisa\OneDrive\Desktop\hasta que la mesa los separe\hasta-que-la-mesa\backend\motor"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.4.1\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\Java\jdk-25.0.4.1\bin;C:\Program Files\GitHub CLI\;C:\Users\crisa\.local\bin;C:\Users\crisa\AppData\Local\pnpm-shims;C:\Users\crisa\AppData\Local\Microsoft\WindowsApps;C:\Users\crisa\AppData\Local\Programs\cursor\resources\app\bin;C:\Users\crisa\AppData\Roaming\npm;C:\Users\crisa\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\crisa\AppData\Local\Microsoft\WinGet\Links;C:\Users\crisa\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\crisa\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Program Files\nodejs;C:\Program Files\Git\mingw64\bin;C:\Program Files\GitHub CLI;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="25.0.4.1+1-LTS-5"/>
+    <property name="stdin.encoding" value="Cp1252"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="conSolucion" classname="Pruebas de escritorio (DESKTOP_TRACE.md)" time="0.003"/>
+  <testcase name="reorganizacionInvitadoInesperado" classname="Pruebas de escritorio (DESKTOP_TRACE.md)" time="0.009">
+    <system-out><![CDATA[[ESCRITORIO4] 0 SEARCH_STARTED pos=-1 inv=-1 mesa=-1 nodo=-1 padre=-1 r=null costo=0 sol=- | Inicia la búsqueda: 4 invitados, 2 mesas, minimizando movimientos.
+[ESCRITORIO4] 1 INVITADO_SELECCIONADO pos=0 inv=2 mesa=-1 nodo=0 padre=-1 r=null costo=0 sol=- | Se decide la mesa de C (pos = 0).
+[ESCRITORIO4] 2 MESA_EVALUADA pos=0 inv=2 mesa=1 nodo=0 padre=-1 r=null costo=0 sol=- | ¿Puede C sentarse en la mesa 2?
+[ESCRITORIO4] 3 ASIGNACION_VALIDA pos=0 inv=2 mesa=1 nodo=0 padre=-1 r=null costo=0 sol=[1, -1, -1, -1] | C se sienta (provisionalmente) en la mesa 2.
+[ESCRITORIO4] 4 LLAMADA_RECURSIVA pos=1 inv=-1 mesa=-1 nodo=0 padre=-1 r=null costo=0 sol=- | backtracking(pos = 1)
+[ESCRITORIO4] 5 INVITADO_SELECCIONADO pos=1 inv=0 mesa=-1 nodo=1 padre=0 r=null costo=0 sol=- | Se decide la mesa de A (pos = 1).
+[ESCRITORIO4] 6 MESA_EVALUADA pos=1 inv=0 mesa=0 nodo=1 padre=0 r=null costo=0 sol=- | ¿Puede A sentarse en la mesa 1?
+[ESCRITORIO4] 7 ASIGNACION_VALIDA pos=1 inv=0 mesa=0 nodo=1 padre=0 r=null costo=0 sol=[1, 0, -1, -1] | A se sienta (provisionalmente) en la mesa 1.
+[ESCRITORIO4] 8 LLAMADA_RECURSIVA pos=2 inv=-1 mesa=-1 nodo=1 padre=0 r=null costo=0 sol=- | backtracking(pos = 2)
+[ESCRITORIO4] 9 INVITADO_SELECCIONADO pos=2 inv=3 mesa=-1 nodo=2 padre=1 r=null costo=0 sol=- | Se decide la mesa de D (pos = 2).
+[ESCRITORIO4] 10 MESA_EVALUADA pos=2 inv=3 mesa=0 nodo=2 padre=1 r=null costo=0 sol=- | ¿Puede D sentarse en la mesa 1?
+[ESCRITORIO4] 11 ASIGNACION_VALIDA pos=2 inv=3 mesa=0 nodo=2 padre=1 r=null costo=0 sol=[1, 0, 0, -1] | D se sienta (provisionalmente) en la mesa 1.
+[ESCRITORIO4] 12 LLAMADA_RECURSIVA pos=3 inv=-1 mesa=-1 nodo=2 padre=1 r=null costo=0 sol=- | backtracking(pos = 3)
+[ESCRITORIO4] 13 INVITADO_SELECCIONADO pos=3 inv=1 mesa=-1 nodo=3 padre=2 r=null costo=0 sol=- | Se decide la mesa de B (pos = 3).
+[ESCRITORIO4] 14 MESA_EVALUADA pos=3 inv=1 mesa=0 nodo=3 padre=2 r=null costo=0 sol=- | ¿Puede B sentarse en la mesa 1?
+[ESCRITORIO4] 15 PODA pos=3 inv=1 mesa=0 nodo=3 padre=2 r=CAPACIDAD costo=0 sol=- | La mesa 1 está llena
+[ESCRITORIO4] 16 MESA_EVALUADA pos=3 inv=1 mesa=1 nodo=3 padre=2 r=null costo=0 sol=- | ¿Puede B sentarse en la mesa 2?
+[ESCRITORIO4] 17 ASIGNACION_VALIDA pos=3 inv=1 mesa=1 nodo=3 padre=2 r=null costo=1 sol=[1, 0, 0, 1] | B se sienta (provisionalmente) en la mesa 2.
+[ESCRITORIO4] 18 LLAMADA_RECURSIVA pos=4 inv=-1 mesa=-1 nodo=3 padre=2 r=null costo=1 sol=- | backtracking(pos = 4)
+[ESCRITORIO4] 19 MEJOR_SOLUCION_ENCONTRADA pos=4 inv=-1 mesa=-1 nodo=4 padre=3 r=null costo=1 sol=[1, 0, 0, 1] | Nueva mejor solución con 1 movimiento(s).
+[ESCRITORIO4] 20 DESHACER_ASIGNACION pos=3 inv=1 mesa=1 nodo=3 padre=2 r=null costo=0 sol=[1, 0, 0, -1] | Se deshace: B deja la mesa 2.
+[ESCRITORIO4] 21 RETROCESO pos=3 inv=1 mesa=-1 nodo=3 padre=2 r=null costo=0 sol=- | Ninguna mesa más para B: se retrocede a pos = 2.
+[ESCRITORIO4] 22 DESHACER_ASIGNACION pos=2 inv=3 mesa=0 nodo=2 padre=1 r=null costo=0 sol=[1, 0, -1, -1] | Se deshace: D deja la mesa 1.
+[ESCRITORIO4] 23 MESA_EVALUADA pos=2 inv=3 mesa=1 nodo=2 padre=1 r=null costo=0 sol=- | ¿Puede D sentarse en la mesa 2?
+[ESCRITORIO4] 24 PODA pos=2 inv=3 mesa=1 nodo=2 padre=1 r=INCOMPATIBILIDAD costo=0 sol=- | Conflicto con C en la mesa 2
+[ESCRITORIO4] 25 RETROCESO pos=2 inv=3 mesa=-1 nodo=2 padre=1 r=null costo=0 sol=- | Ninguna mesa más para D: se retrocede a pos = 1.
+[ESCRITORIO4] 26 DESHACER_ASIGNACION pos=1 inv=0 mesa=0 nodo=1 padre=0 r=null costo=0 sol=[1, -1, -1, -1] | Se deshace: A deja la mesa 1.
+[ESCRITORIO4] 27 MESA_EVALUADA pos=1 inv=0 mesa=1 nodo=1 padre=0 r=null costo=0 sol=- | ¿Puede A sentarse en la mesa 2?
+[ESCRITORIO4] 28 PODA pos=1 inv=0 mesa=1 nodo=1 padre=0 r=INCOMPATIBILIDAD costo=0 sol=- | Conflicto con C en la mesa 2
+[ESCRITORIO4] 29 RETROCESO pos=1 inv=0 mesa=-1 nodo=1 padre=0 r=null costo=0 sol=- | Ninguna mesa más para A: se retrocede a pos = 0.
+[ESCRITORIO4] 30 DESHACER_ASIGNACION pos=0 inv=2 mesa=1 nodo=0 padre=-1 r=null costo=0 sol=[-1, -1, -1, -1] | Se deshace: C deja la mesa 2.
+[ESCRITORIO4] 31 MESA_EVALUADA pos=0 inv=2 mesa=0 nodo=0 padre=-1 r=null costo=0 sol=- | ¿Puede C sentarse en la mesa 1?
+[ESCRITORIO4] 32 PODA pos=0 inv=2 mesa=0 nodo=0 padre=-1 r=COSTO costo=0 sol=- | Moverlo alcanzaría 1 movimiento(s); la mejor solución conocida tiene 1.
+[ESCRITORIO4] 33 RETROCESO pos=0 inv=2 mesa=-1 nodo=0 padre=-1 r=null costo=0 sol=- | Ninguna mesa más para C: se retrocede a pos = -1.
+[ESCRITORIO4] 34 SEARCH_FINISHED pos=-1 inv=-1 mesa=-1 nodo=-1 padre=-1 r=null costo=0 sol=- | Fin de la búsqueda: OPTIMO_DEMOSTRADO.
+[ESCRITORIO4] estado=OPTIMO_DEMOSTRADO mov=1 orden=[2, 0, 3, 1] dist={0=0, 1=1, 2=1, 3=0} llamadas=5 opciones=8 asign=4 podas=4 retro=4
+]]></system-out>
+  </testcase>
+  <testcase name="sinSolucion" classname="Pruebas de escritorio (DESKTOP_TRACE.md)" time="0.001"/>
+  <testcase name="conflictoGrave" classname="Pruebas de escritorio (DESKTOP_TRACE.md)" time="0.001"/>
+</testsuite>

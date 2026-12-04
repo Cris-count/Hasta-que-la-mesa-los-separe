@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.codigo {
+  --tono: var(--c-dorado);
+  margin: 0;
+  display: grid;
+  gap: 0;
+  background: var(--c-chocolate);
+  color: var(--c-marfil);
+  border-radius: var(--r-tarjeta);
+  overflow: hidden;
+  box-shadow: var(--sombra-papel);
+}
+
+.codigo[data-tono='conflicto'] {
+  --tono: var(--c-conflicto);
+}
+.codigo[data-tono='retroceso'] {
+  --tono: var(--c-retroceso);
+}
+.codigo[data-tono='valido'] {
+  --tono: var(--c-valido);
+}
+.codigo[data-tono='eleccion'] {
+  --tono: var(--c-rosa);
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--c-marfil) 14%, transparent);
+  font-size: var(--fs-xs);
+  color: color-mix(in srgb, var(--c-marfil) 80%, transparent);
+}
+
+.aviso {
+  font-style: italic;
+}
+
+pre {
+  margin: 0;
+  padding: var(--sp-3) 0;
+  overflow-x: auto;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  background: none;
+  color: inherit;
+  border: 0;
+}
+
+.linea {
+  display: block;
+  padding-right: var(--sp-4);
+  white-space: pre;
+  border-left: 3px solid transparent;
+  transition: background-color var(--dur-rapida);
+}
+
+.linea.activa {
+  background: color-mix(in srgb, var(--tono) 30%, transparent);
+  border-left-color: var(--tono);
+  color: var(--c-blanco);
+}
+
+.num {
+  display: inline-block;
+  width: 2.6em;
+  padding-right: 0.9em;
+  text-align: right;
+  color: color-mix(in srgb, var(--c-marfil) 40%, transparent);
+  user-select: none;
+}
+
+.nota {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: color-mix(in srgb, var(--c-marfil) 8%, transparent);
+  font-size: var(--fs-sm);
+  min-height: 3.5em;
+}
+
+.detalle {
+  padding: var(--sp-2) var(--sp-4) var(--sp-3);
+  font-size: var(--fs-xs);
+
+  summary {
+    cursor: pointer;
+    color: var(--c-dorado);
+  }
+  ol {
+    margin: var(--sp-2) 0 0;
+    padding-left: 1.6em;
+    display: grid;
+    gap: 4px;
+  }
+  code {
+    font-family: var(--font-code);
+    color: var(--c-blanco);
+  }
+}
+
+.codigo[data-tono='solucion'] {
+  --tono: var(--c-dorado);
+}
+.aviso--real {
+  color: var(--c-dorado);
+}
+pre {
+  position: relative;
+  max-height: 30rem;
+  overflow: auto;
+}

@@ -1,0 +1,194 @@
+@use 'mixins' as *;
+
+.pagina {
+  display: grid;
+  gap: var(--sp-7);
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: var(--sp-7) var(--gutter) var(--sp-9);
+}
+
+.portada {
+  display: grid;
+  gap: var(--sp-3);
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl);
+    font-weight: 600;
+    line-height: var(--lh-title);
+  }
+}
+
+.acto {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-md);
+  color: var(--c-borgona);
+}
+
+.entrada {
+  max-width: var(--ancho-texto);
+  margin: 0;
+  color: var(--c-texto-suave);
+}
+
+.cuerpo {
+  display: grid;
+  gap: var(--sp-6);
+  @include desde($bp-tableta) {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+.indice {
+  @include desde($bp-tableta) {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+  ol {
+    display: grid;
+    gap: var(--sp-2);
+    margin: 0;
+    padding-left: var(--sp-5);
+    font-size: var(--fs-sm);
+  }
+  a {
+    color: var(--c-texto-suave);
+    &:hover {
+      color: var(--c-borgona);
+    }
+  }
+}
+
+.texto {
+  display: grid;
+  gap: var(--sp-7);
+  min-width: 0;
+  section {
+    display: grid;
+    gap: var(--sp-3);
+    scroll-margin-top: 6rem;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+  }
+  p,
+  li {
+    max-width: 44rem;
+    line-height: var(--lh-text);
+  }
+  p {
+    margin: 0;
+  }
+  code {
+    font-family: var(--font-code);
+    font-size: 0.86em;
+    color: var(--c-borgona);
+  }
+  a {
+    color: var(--c-borgona);
+  }
+}
+
+.estructuras {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  background: var(--c-linea-suave);
+  border: 1px solid var(--c-linea-suave);
+  div {
+    display: grid;
+    gap: var(--sp-1);
+    padding: var(--sp-3);
+    background: var(--c-superficie);
+    @include desde($bp-movil) {
+      grid-template-columns: 13rem 1fr;
+    }
+  }
+  dd {
+    margin: 0;
+  }
+}
+
+.preguntas {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding-left: var(--sp-5);
+}
+
+// Árbol como listas anidadas: la sangría y el filete izquierdo marcan cada nivel.
+.arbol,
+.arbol ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arbol ul {
+  margin-left: var(--sp-4);
+  padding-left: var(--sp-4);
+  border-left: 1px solid var(--c-dorado);
+}
+.arbol li {
+  padding-top: var(--sp-2);
+  font-family: var(--font-code);
+  font-size: var(--fs-sm);
+}
+.arbol__marca {
+  margin-left: var(--sp-2);
+  font-family: var(--font-text);
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+  &::before {
+    content: '· ';
+  }
+}
+.arbol__marca--poda {
+  color: var(--c-borgona);
+  font-weight: 600;
+}
+
+.tabla-envoltura {
+  overflow-x: auto;
+}
+
+.escritorio {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  caption {
+    text-align: left;
+    padding-bottom: var(--sp-2);
+    color: var(--c-texto-suave);
+  }
+  th,
+  td {
+    padding: var(--sp-2) var(--sp-3);
+    border-bottom: 1px solid var(--c-linea-suave);
+    text-align: left;
+  }
+  thead th {
+    font-size: var(--fs-xs);
+    color: var(--c-texto-suave);
+  }
+}
+
+.codigo {
+  margin: 0;
+  padding: var(--sp-4);
+  overflow-x: auto;
+  background: var(--c-chocolate);
+  border-left: 4px solid var(--c-dorado);
+  code {
+    color: var(--c-marfil) !important;
+    font-size: var(--fs-xs) !important;
+    line-height: 1.6;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "estado": "CANCELADO",
+  "metricas": {
+    "asignaciones": 15734,
+    "llamadasRecursivas": 15735,
+    "mejorCosto": -1,
+    "milisegundos": 87,
+    "opcionesEvaluadas": 125763,
+    "podasCapacidad": 21136,
+    "podasCosto": 0,
+    "podasIncompatibilidad": 88726,
+    "podasSinClasificar": 0,
+    "podasUbicacion": 4,
+    "podasUnion": 158,
+    "podasVecindad": 5,
+    "profundidadMaxima": 28,
+    "retrocesos": 15711,
+    "soluciones": 0
+  }
+}

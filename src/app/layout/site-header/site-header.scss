@@ -1,0 +1,136 @@
+@use 'mixins' as *;
+
+:host {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-cabecera);
+  display: block;
+}
+
+.cabecera {
+  background: color-mix(in oklab, var(--c-marfil) 88%, transparent);
+  backdrop-filter: blur(10px) saturate(1.1);
+  border-bottom: 1px solid var(--c-linea-suave);
+}
+
+.cabecera__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  min-height: 72px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-decoration: none;
+  color: var(--c-chocolate);
+  margin-right: auto;
+  border-radius: var(--r-control);
+}
+
+.marca__texto {
+  display: grid;
+  line-height: 1.1;
+}
+
+.marca__titulo {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.marca__sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-sm);
+  color: var(--c-texto-suave);
+}
+
+@include hasta($bp-movil) {
+  .marca__titulo {
+    font-size: var(--fs-base);
+  }
+  .marca__sub {
+    display: none;
+  }
+}
+
+.actos {
+  display: none;
+  gap: var(--sp-1);
+  @include desde($bp-escritorio) {
+    display: flex;
+  }
+}
+
+.acto {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--r-control);
+  color: var(--c-texto-suave);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  position: relative;
+  transition: color var(--dur-rapida);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.25rem;
+    height: 1px;
+    background: var(--c-dorado);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-media) var(--ease-elegante);
+  }
+
+  &:hover {
+    color: var(--c-chocolate);
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.acto--activo {
+  color: var(--c-borgona);
+  &::after {
+    transform: scaleX(1);
+    background: var(--c-borgona);
+  }
+}
+
+.acto__numeral {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--c-dorado-hondo);
+}
+
+.programa-boton {
+  flex: none;
+}
+
+.programa {
+  width: min(100% - 2rem, 980px);
+  max-height: min(92dvh, 860px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+
+  &::backdrop {
+    background: color-mix(in oklab, var(--c-chocolate) 62%, transparent);
+    backdrop-filter: blur(3px);
+  }
+
+  &[open] {
+    animation: hq-aparecer var(--dur-media) var(--ease-elegante);
+  }
+}

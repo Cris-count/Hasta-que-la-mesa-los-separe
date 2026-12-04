@@ -1,0 +1,103 @@
+<article>
+  <header>
+    <h1>Las reglas de la boda</h1>
+    <p>
+      Hay {{ data.stats().seats }} sillas para {{ data.stats().guests }} invitados. Antes de aceptar
+      una mesa, el motor comprueba quién puede sentarse allí y quién debe acompañarlo.
+    </p>
+  </header>
+  <div class="grid">
+    <section>
+      <h2>Capacidad</h2>
+      <p>
+        Cada persona ocupa una silla. Si un grupo debe sentarse junto, necesita tantos puestos
+        libres como miembros pendientes.
+      </p>
+      <ul class="mesas">
+        @for (t of data.tables; track t.index) {
+          <li>Mesa {{ t.number }} · {{ t.capacity }} sillas</li>
+        }
+      </ul>
+    </section>
+    <section>
+      <h2>Vecindad</h2>
+      <p>Estas son las mesas contiguas que consulta Java al comprobar un conflicto grave.</p>
+      <ul>
+        @for (t of data.tables; track t.index) {
+          <li>Mesa {{ t.number }} → {{ neighbors(t.neighbors) }}</li>
+        }
+      </ul>
+    </section>
+    @for (severity of severities; track severity) {
+      <section>
+        <h2>Incompatibilidades {{ severity === 'normal' ? 'normales' : 'graves' }}</h2>
+        <p>
+          {{
+            severity === 'normal'
+              ? 'Las dos personas deben ocupar mesas distintas.'
+              : 'Las dos personas deben ocupar mesas distintas que tampoco sean vecinas.'
+          }}
+        </p>
+        <details>
+          <summary>Ver parejas registradas</summary>
+          <ul>
+            @for (c of data.conflicts(); track c.id) {
+              @if (c.severity === severity) {
+                <li>{{ data.guest(c.a)?.name }} y {{ data.guest(c.b)?.name }} · {{ c.reason }}</li>
+              }
+            }
+          </ul>
+        </details>
+      </section>
+    }
+    @for (minor of [false, true]; track minor) {
+      <section>
+        <h2>{{ minor ? 'Menores y responsables' : 'Uniones obligatorias' }}</h2>
+        <p>
+          {{
+            minor
+              ? 'Cada menor comparte mesa con su responsable adulto.'
+              : 'Las uniones se encadenan. Si A debe ir con B y B con C, los tres necesitan una misma mesa.'
+          }}
+        </p>
+        <ul>
+          @for (u of data.unions(); track u.id) {
+            @if ((u.kind === 'menor') === minor) {
+              <li>{{ data.guest(u.a)?.name }} y {{ data.guest(u.b)?.name }}</li>
+            }
+          }
+        </ul>
+      </section>
+    }
+    <section>
+      <h2>Restricciones de ubicación</h2>
+      <ul>
+        @for (r of data.rules(); track r.id) {
+          <li>
+            {{ data.guest(r.guestId)?.name }}
+            {{ r.mode === 'evitar' ? 'debe evitar' : 'solo puede ocupar' }} {{ zones[r.zone] }}.
+          </li>
+        } @empty {
+          <li>Sin restricciones de zona.</li>
+        }
+      </ul>
+    </section>
+    <section>
+      <h2>Contradicciones</h2>
+      <p>Una unión y una incompatibilidad dentro del mismo grupo hacen imposible sentarlo junto.</p>
+      @for (w of data.contradictionWarnings(); track w) {
+        <p>{{ w }}</p>
+      } @empty {
+        <p>La revisión previa de la configuración actual no señala contradicciones.</p>
+      }
+    </section>
+    <section>
+      <h2>Validación de soluciones</h2>
+      <p>
+        Java recorre la distribución completa y comprueba invitados, mesas, capacidad, zonas,
+        conflictos y uniones. Un límite de búsqueda deja abierta la pregunta de si hay solución.
+      </p>
+      <a routerLink="/simulador">Comprobar la distribución en el simulador</a>
+    </section>
+  </div>
+</article>

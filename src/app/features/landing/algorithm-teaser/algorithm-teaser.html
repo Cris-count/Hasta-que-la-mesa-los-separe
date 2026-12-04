@@ -1,0 +1,33 @@
+<section class="adelanto contenedor" aria-labelledby="titulo-adelanto">
+  <div class="intro" hqReveal>
+    <p class="t-formula">Y si alguien llega sin avisar...</p>
+    <h2 id="titulo-adelanto">Hasta que el backtracking los separe</h2>
+    <p class="t-lead">
+      Cuando un invitado inesperado no cabe en ninguna mesa, no basta con buscarle un hueco: hay que reconsiderar
+      decisiones anteriores. Eso es el backtracking. Así se ve cada paso a lo largo de toda la experiencia:
+    </p>
+    <hq-state-badge state="demo" text="Explicación conceptual, sin ejecución del algoritmo" />
+  </div>
+
+  <ol class="pasos">
+    @for (s of steps; track s.title; let i = $index) {
+      <li class="paso" [class]="'paso paso--' + s.tone" [hqReveal]="i * 90">
+        <span class="paso__icono"><hq-icon [name]="s.icon" [size]="22" [stroke]="1.9" /></span>
+        <h3 class="paso__titulo">{{ s.title }}</h3>
+        <p class="paso__linea">{{ s.line }}</p>
+        <p class="paso__cita">«{{ s.quote }}»</p>
+      </li>
+    }
+  </ol>
+
+  <div class="cierre">
+    <a routerLink="/aprende" class="btn btn--primario">
+      <hq-icon name="libro" [size]="18" />
+      Aprende cómo funciona
+    </a>
+    <a routerLink="/detras-del-algoritmo" class="btn btn--sutil">
+      <hq-icon name="codigo" [size]="18" />
+      Detrás del algoritmo
+    </a>
+  </div>
+</section>

@@ -1,0 +1,130 @@
+@use 'mixins' as *;
+@use '../lab-panel' as lab;
+
+:host {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+code {
+  font-family: var(--font-code);
+}
+
+.superior,
+.panel {
+  @include lab.panel;
+}
+
+.panel__titulo {
+  @include lab.panel-titulo;
+}
+
+.superior {
+  @include desde($bp-tableta) {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    hq-player-controls {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.estado {
+  --tono: var(--c-chocolate);
+  display: grid;
+  gap: 4px;
+  padding-left: var(--sp-3);
+  border-left: 4px solid var(--tono);
+  @include lab.tono(--tono);
+
+  p {
+    margin: 0;
+  }
+}
+
+.tipo {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.texto {
+  font-size: var(--fs-md);
+  min-height: 2.8em;
+}
+
+.campo-n {
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  align-self: start;
+}
+
+.cuerpo {
+  display: grid;
+  gap: var(--sp-4);
+  align-items: start;
+
+  @include desde($bp-escritorio) {
+    grid-template-columns: 16rem minmax(0, 1fr) 17rem;
+  }
+}
+
+.pila {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.marco {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-linea);
+  border-radius: var(--r-control);
+  background: var(--c-blanco);
+  font-size: var(--fs-sm);
+
+  span {
+    font-size: var(--fs-xs);
+    color: var(--c-texto-suave);
+  }
+}
+
+.marco--activo {
+  border: 2px solid var(--c-borgona);
+  background: var(--c-borgona-velo);
+
+  span {
+    color: var(--c-borgona);
+    font-weight: 600;
+  }
+}
+
+.consola {
+  margin: 0;
+  min-height: 6rem;
+  padding: var(--sp-3);
+  background: var(--c-chocolate);
+  color: var(--c-marfil);
+  border-radius: var(--r-control);
+  font-family: var(--font-code);
+  font-size: var(--fs-sm);
+}
+
+.claves {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-sm);
+}
+
+.nota,
+.vacia {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-texto-suave);
+}

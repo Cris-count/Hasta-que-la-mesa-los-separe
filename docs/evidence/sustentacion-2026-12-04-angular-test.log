@@ -1,0 +1,17 @@
+
+> hasta-que-la-mesa@0.0.0 test
+> node tools/ng.mjs test --watch=false
+
+> Building...
+√ Building...
+Application bundle generation complete. [3.227 seconds] - 2026-12-04T13:02:53.526Z
+
+
+ RUN  v5.1.2 C:/Users/crisa/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a0e8b3d5-12fc-4c0b-9dd3-96b97cdb89c7/fe791279-a055-40ca-9d40-e49baffe8bcb/scratch-2026-12-03-fd7a46/hasta-que-la-mesa
+
+
+ Test Files  11 passed (11)
+      Tests  125 passed (125)
+   Start at  08:02:54
+   Duration  3.67s (environment 61%, setup 28%, tests 7%, transform 2%, import 2%, worker 1%)
+

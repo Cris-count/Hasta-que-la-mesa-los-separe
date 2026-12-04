@@ -1,0 +1,103 @@
+<section class="superior" aria-label="Estado de la demostración" #controles>
+  <div class="estado" [attr.data-tono]="meta().tone">
+    <p class="tipo">
+      <hq-icon [name]="meta().icon" [size]="18" /> {{ meta().label }}
+      @if (step().javaEvent; as ev) { <span class="evento t-codigo" title="Evento real emitido por el motor Java">evento Java {{ ev }}</span> }
+    </p>
+    <p class="texto" aria-live="polite">{{ step().text }}</p>
+    @if (lineCode()) {
+      <p class="linea-codigo"><span class="linea-codigo__n">{{ realCode() ? 'Java real' : 'Molde' }}, {{ lineLabel() }}</span> <code>{{ lineCode() }}</code></p>
+    }
+  </div>
+  <dl class="contadores" aria-label="Contadores hasta este paso">
+    @for (c of counters(); track c.label) {
+      <div><dt>{{ c.label }}</dt><dd class="t-numero">{{ c.value }}</dd></div>
+    }
+  </dl>
+  <div class="reproductor">
+    <hq-player-controls [player]="player" />
+    <hq-lab-timeline [steps]="steps()" [player]="player" />
+    <label class="modo">
+      <input type="checkbox" [checked]="predict()" (change)="predict.set(!predict())" />
+      Modo predicción: «¿Qué crees que pasa?» (se detiene antes de cada paso clave)
+    </label>
+    <p class="atajos">Atajos: <kbd>Espacio</kbd> reproducir o pausar · <kbd>←</kbd> <kbd>→</kbd> paso a paso · <kbd>Inicio</kbd> <kbd>Fin</kbd></p>
+  </div>
+  @if (startNotice(); as n) { <p class="aviso-inicio">{{ n }}</p> }
+</section>
+
+@if (predict()) {
+  <hq-prediction [scenario]="scenario()" [steps]="steps()" [player]="player" [enabled]="predict()" />
+}
+
+<div class="cuerpo">
+  <section class="panel panel--escena" aria-labelledby="t-escena">
+    <h2 id="t-escena" class="panel__titulo"><hq-icon name="mesa" [size]="18" /> El salón del ejemplo</h2>
+    <hq-lab-scene [scenario]="scenario()" [step]="step()" [previous]="previous()" />
+    <hq-sol-array [scenario]="scenario()" [step]="step()" [previous]="previous()" />
+  </section>
+
+  <section class="panel panel--codigo" aria-labelledby="t-codigo">
+    <h2 id="t-codigo" class="panel__titulo"><hq-icon name="codigo" [size]="18" /> Código Java</h2>
+    <hq-code-panel [template]="template()" [active]="lines()" [tone]="meta().tone" />
+  </section>
+</div>
+
+<section class="panel inferior" aria-label="Estructuras de la búsqueda">
+  <div class="pestanas" role="tablist" aria-label="Vistas de la búsqueda">
+    @for (t of tabs; track t.id; let i = $index) {
+      <button type="button" role="tab" class="pestana" [id]="'tab-' + t.id" [attr.aria-selected]="tab() === t.id"
+        [attr.aria-controls]="'vista-' + t.id" [attr.tabindex]="tab() === t.id ? 0 : -1"
+        (click)="tab.set(t.id)" (keydown)="onTabKey($event, i)">{{ t.label }}</button>
+    }
+  </div>
+  <div class="vista" role="tabpanel" [id]="'vista-' + tab()" [attr.aria-labelledby]="'tab-' + tab()">
+    @switch (tab()) {
+      @case ('arbol') {
+        @if (treeTooBig()) {
+          <p class="aviso-arbol">El árbol de esta traza tiene {{ trace().tree.length }} nodos: es demasiado grande para dibujarlo de forma legible.
+            Usa la prueba de escritorio y la línea de tiempo para recorrerlo.</p>
+        } @else {
+          @if (truncated()) {
+            <p class="aviso-arbol">Árbol PARCIAL: la traza está truncada y faltan los nodos posteriores.</p>
+          }
+          <hq-decision-tree [scenario]="scenario()" [tree]="trace().tree" [step]="step()" (jump)="jump($event)" />
+        }
+      }
+      @case ('pila') { <hq-call-stack [scenario]="scenario()" [step]="step()" [previous]="previous()" /> }
+      @case ('escritorio') {
+        <hq-desk-check [scenario]="scenario()" [steps]="steps()" [current]="player.index()" [first]="player.first()" (jump)="jump($event)" />
+      }
+      @case ('invitados') { <hq-guests-panel [scenario]="scenario()" [step]="step()" /> }
+      @case ('historial') {
+        <ol class="historial" aria-label="Historial de eventos, del más reciente al más antiguo">
+          @for (h of history(); track h.index) {
+            <li [attr.data-tono]="h.meta.tone">
+              <span class="t-codigo">{{ h.index + 1 }}</span>
+              <hq-icon [name]="h.meta.icon" [size]="14" />
+              <strong>{{ h.meta.label }}.</strong> {{ h.text }}
+            </li>
+          }
+        </ol>
+      }
+    }
+  </div>
+</section>
+
+@if (floating()) {
+  <div class="flotante" role="group" aria-label="Controles rápidos de la reproducción">
+    <button type="button" class="btn btn--sutil btn--compacto" (click)="player.prev()" [disabled]="player.atStart()" aria-label="Paso anterior">
+      <hq-icon name="paso-atras" [size]="16" />
+    </button>
+    <button type="button" class="btn btn--primario btn--compacto" (click)="player.toggle()" [attr.aria-pressed]="player.playing()">
+      <hq-icon [name]="player.playing() ? 'pausar' : 'reproducir'" [size]="16" /> {{ player.playing() ? 'Pausar' : 'Reproducir' }}
+    </button>
+    <button type="button" class="btn btn--sutil btn--compacto" (click)="player.next()" [disabled]="player.atEnd()" aria-label="Paso siguiente">
+      <hq-icon name="paso-adelante" [size]="16" />
+    </button>
+    <button type="button" class="flotante__estado" (click)="scrollToControls()" title="Volver a los controles completos">
+      <span class="t-numero">{{ player.index() - player.first() + 1 }}/{{ player.last() - player.first() + 1 }}</span>
+      <span [attr.data-tono]="meta().tone">{{ meta().label }}</span>
+    </button>
+  </div>
+}

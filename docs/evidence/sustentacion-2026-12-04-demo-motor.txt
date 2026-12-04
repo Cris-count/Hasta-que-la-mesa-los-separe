@@ -1,0 +1,67 @@
+API: ok - Java 25 · backtracking 1.0.0
+
+=== Boda inicial (estrategia optimizada) ===
+Estado:  SOLUCION_ENCONTRADA
+Mensaje: Se encontró una distribución válida.
+Llamadas recursivas: 41 | opciones: 154 | asignaciones: 40 | retrocesos: 0 | ms: 2
+Podas: capacidad 93, incompatibilidad 7, union 5, ubicacion 4, vecindad 5, costo 0, sin clasificar 0
+  Mesa 1 (6): Roberto, Marcela, Daniela, Andrés, Jorge, Sandra
+  Mesa 2 (6): Camila, Teresa, Eduardo, Sofía, Isabella, Martín
+  Mesa 3 (6): Nicolás, Mariana, Gloria, Alberto, Samuel, Juliana
+  Mesa 4 (6): Patricia, Fernando, Mauricio, Beatriz, Óscar, Manuela
+  Mesa 5 (6): Claudia, Ricardo, Lucía, Salomé, Catalina, Gabriela
+  Mesa 6 (6): Felipe, Verónica, Valeria, Alejandra, Daniel, Viviana
+  Mesa 7 (4): Esteban, Santiago, Carolina, Hernán
+Validacion independiente: True
+
+=== Boda inicial (version academica BacktrackingBasico) ===
+Estado:  SOLUCION_ENCONTRADA
+Mensaje: Se encontró una distribución válida.
+Llamadas recursivas: 19885 | opciones: 158906 | asignaciones: 19884 | retrocesos: 19844 | ms: 6
+Podas: capacidad 0, incompatibilidad 0, union 0, ubicacion 0, vecindad 0, costo 0, sin clasificar 139022
+  Mesa 1 (6): Roberto, Marcela, Camila, Nicolás, Claudia, Sofía
+  Mesa 2 (6): Teresa, Eduardo, Mauricio, Daniela, Andrés, Manuela
+  Mesa 3 (6): Ricardo, Lucía, Felipe, Juliana, Valeria, Viviana
+  Mesa 4 (6): Patricia, Fernando, Jorge, Sandra, Verónica, Alejandra
+  Mesa 5 (6): Beatriz, Óscar, Mariana, Esteban, Santiago, Samuel
+  Mesa 6 (6): Gloria, Alberto, Isabella, Martín, Carolina, Salomé
+  Mesa 7 (4): Catalina, Daniel, Hernán, Gabriela
+Validacion independiente: True
+
+=== Llega Cristina (reorganizar con minimos movimientos) ===
+Estado:  OPTIMO_DEMOSTRADO
+Mensaje: Distribución válida con el mínimo de movimientos demostrado: 1.
+Llamadas recursivas: 42 | opciones: 328 | asignaciones: 41 | retrocesos: 41 | ms: 1
+Podas: capacidad 90, incompatibilidad 9, union 67, ubicacion 6, vecindad 6, costo 109, sin clasificar 0
+Movimientos: 1 | optimo demostrado: True
+Primer intento, Cristina sin mover a nadie:
+  Mesa 1: Cristina no puede ocupar la zona de la mesa 1
+  Mesa 2: Cristina no puede ocupar la zona de la mesa 2
+  Mesa 3: La mesa 3 está llena
+  Mesa 4: La mesa 4 está llena
+  Mesa 5: La mesa 5 está llena
+  Mesa 6: La mesa 6 está llena
+  Mesa 7: Debe compartir mesa con Alejandra, que está en la mesa 6
+  Mesa 8: Debe compartir mesa con Alejandra, que está en la mesa 6
+Cambio: Viviana (CAMBIA): mesa 6 -> mesa 7
+Cambio: Cristina (NUEVO): sin mesa -> mesa 6
+  Mesa 1 (6): Roberto, Marcela, Daniela, Andrés, Jorge, Sandra
+  Mesa 2 (6): Camila, Teresa, Eduardo, Sofía, Isabella, Martín
+  Mesa 3 (6): Nicolás, Mariana, Gloria, Alberto, Samuel, Juliana
+  Mesa 4 (6): Patricia, Fernando, Mauricio, Beatriz, Óscar, Manuela
+  Mesa 5 (6): Claudia, Ricardo, Lucía, Salomé, Catalina, Gabriela
+  Mesa 6 (6): Felipe, Verónica, Valeria, Alejandra, Daniel, Cristina
+  Mesa 7 (5): Esteban, Santiago, Carolina, Viviana, Hernán
+Validacion independiente: True
+
+=== Sin solucion: prueba de escritorio 2 (version academica) ===
+Estado:  SIN_SOLUCION
+Mensaje: La búsqueda recorrió todo el árbol podado: no existe una distribución que cumpla todas las restricciones.
+Llamadas recursivas: 9 | opciones: 18 | asignaciones: 8 | retrocesos: 8 | ms: 0
+Podas: capacidad 0, incompatibilidad 0, union 0, ubicacion 0, vecindad 0, costo 0, sin clasificar 10
+
+=== Sin solucion: el mismo caso con el motor definitivo ===
+Estado:  SIN_SOLUCION
+Mensaje: La búsqueda recorrió todo el árbol podado: no existe una distribución que cumpla todas las restricciones.
+Llamadas recursivas: 7 | opciones: 14 | asignaciones: 6 | retrocesos: 6 | ms: 0
+Podas: capacidad 4, incompatibilidad 2, union 2, ubicacion 0, vecindad 0, costo 0, sin clasificar 0

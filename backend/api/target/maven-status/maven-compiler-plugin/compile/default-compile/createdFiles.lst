@@ -1,0 +1,15 @@
+co\hastaquelamesa\api\ApiApplication$1.class
+co\hastaquelamesa\api\ManejadorErrores.class
+co\hastaquelamesa\api\Solicitudes$Estrategia.class
+co\hastaquelamesa\api\Solicitudes.class
+co\hastaquelamesa\api\Solicitudes$Limites.class
+co\hastaquelamesa\api\Trabajos$Estado.class
+co\hastaquelamesa\api\Solicitudes$Resolver.class
+co\hastaquelamesa\api\Trabajos$Registro.class
+co\hastaquelamesa\api\Trabajos.class
+co\hastaquelamesa\api\ApiApplication.class
+co\hastaquelamesa\api\Solicitudes$Trabajo.class
+co\hastaquelamesa\api\SeatingController.class
+co\hastaquelamesa\api\Solicitudes$Reorganizar.class
+co\hastaquelamesa\api\Solicitudes$ValidarSolucion.class
+co\hastaquelamesa\api\SeatingController$SolicitudInvalida.class

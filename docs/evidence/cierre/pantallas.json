@@ -1,0 +1,587 @@
+[
+  {
+    "path": "",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "Hasta quela mesalos separe",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "",
+    "width": 1440,
+    "height": 900,
+    "titulo": "Hasta quela mesalos separe",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "",
+    "width": 1366,
+    "height": 768,
+    "titulo": "Hasta quela mesalos separe",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "",
+    "width": 768,
+    "height": 1024,
+    "titulo": "Hasta quela mesalos separe",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "",
+    "width": 375,
+    "height": 812,
+    "titulo": "Hasta quela mesalos separe",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "historia",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "Historia del problema",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "historia",
+    "width": 1440,
+    "height": 900,
+    "titulo": "Historia del problema",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "historia",
+    "width": 1366,
+    "height": 768,
+    "titulo": "Historia del problema",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "historia",
+    "width": 768,
+    "height": 1024,
+    "titulo": "Historia del problema",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "historia",
+    "width": 375,
+    "height": 812,
+    "titulo": "Historia del problema",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "familia",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "La familia imposible",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "familia",
+    "width": 1440,
+    "height": 900,
+    "titulo": "La familia imposible",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "familia",
+    "width": 1366,
+    "height": 768,
+    "titulo": "La familia imposible",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "familia",
+    "width": 768,
+    "height": 1024,
+    "titulo": "La familia imposible",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "familia",
+    "width": 375,
+    "height": 812,
+    "titulo": "La familia imposible",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "familia?invitado=0",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "La familia imposible",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "familia?invitado=0",
+    "width": 1440,
+    "height": 900,
+    "titulo": "La familia imposible",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "familia?invitado=0",
+    "width": 1366,
+    "height": 768,
+    "titulo": "La familia imposible",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "familia?invitado=0",
+    "width": 768,
+    "height": 1024,
+    "titulo": "La familia imposible",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "familia?invitado=0",
+    "width": 375,
+    "height": 812,
+    "titulo": "La familia imposible",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "relaciones",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "Mapa de relaciones",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "relaciones",
+    "width": 1440,
+    "height": 900,
+    "titulo": "Mapa de relaciones",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "relaciones",
+    "width": 1366,
+    "height": 768,
+    "titulo": "Mapa de relaciones",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "relaciones",
+    "width": 768,
+    "height": 1024,
+    "titulo": "Mapa de relaciones",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "relaciones",
+    "width": 375,
+    "height": 812,
+    "titulo": "Mapa de relaciones",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "reglas",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "Las reglas de la boda",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "reglas",
+    "width": 1440,
+    "height": 900,
+    "titulo": "Las reglas de la boda",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "reglas",
+    "width": 1366,
+    "height": 768,
+    "titulo": "Las reglas de la boda",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "reglas",
+    "width": 768,
+    "height": 1024,
+    "titulo": "Las reglas de la boda",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "reglas",
+    "width": 375,
+    "height": 812,
+    "titulo": "Las reglas de la boda",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "aprende",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "El algoritmo al rescate",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 1
+  },
+  {
+    "path": "aprende",
+    "width": 1440,
+    "height": 900,
+    "titulo": "El algoritmo al rescate",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 1
+  },
+  {
+    "path": "aprende",
+    "width": 1366,
+    "height": 768,
+    "titulo": "El algoritmo al rescate",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 1
+  },
+  {
+    "path": "aprende",
+    "width": 768,
+    "height": 1024,
+    "titulo": "El algoritmo al rescate",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 1
+  },
+  {
+    "path": "aprende",
+    "width": 375,
+    "height": 812,
+    "titulo": "El algoritmo al rescate",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 1
+  },
+  {
+    "path": "salon",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "El salón",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "salon",
+    "width": 1440,
+    "height": 900,
+    "titulo": "El salón",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "salon",
+    "width": 1366,
+    "height": 768,
+    "titulo": "El salón",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "salon",
+    "width": 768,
+    "height": 1024,
+    "titulo": "El salón",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "salon",
+    "width": 375,
+    "height": 812,
+    "titulo": "El salón",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "simulador",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "Panel del simulador",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "simulador",
+    "width": 1440,
+    "height": 900,
+    "titulo": "Panel del simulador",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "simulador",
+    "width": 1366,
+    "height": 768,
+    "titulo": "Panel del simulador",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "simulador",
+    "width": 768,
+    "height": 1024,
+    "titulo": "Panel del simulador",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "simulador",
+    "width": 375,
+    "height": 812,
+    "titulo": "Panel del simulador",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "visualizador",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "Visualizador del algoritmo",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "visualizador",
+    "width": 1440,
+    "height": 900,
+    "titulo": "Visualizador del algoritmo",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "visualizador",
+    "width": 1366,
+    "height": 768,
+    "titulo": "Visualizador del algoritmo",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "visualizador",
+    "width": 768,
+    "height": 1024,
+    "titulo": "Visualizador del algoritmo",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "visualizador",
+    "width": 375,
+    "height": 812,
+    "titulo": "Visualizador del algoritmo",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "resultados",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "¡Que vivan los novios!",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "resultados",
+    "width": 1440,
+    "height": 900,
+    "titulo": "¡Que vivan los novios!",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "resultados",
+    "width": 1366,
+    "height": 768,
+    "titulo": "¡Que vivan los novios!",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "resultados",
+    "width": 768,
+    "height": 1024,
+    "titulo": "¡Que vivan los novios!",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "resultados",
+    "width": 375,
+    "height": 812,
+    "titulo": "¡Que vivan los novios!",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  },
+  {
+    "path": "detras-del-algoritmo",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "Detrás del algoritmo",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 23
+  },
+  {
+    "path": "detras-del-algoritmo",
+    "width": 1440,
+    "height": 900,
+    "titulo": "Detrás del algoritmo",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 23
+  },
+  {
+    "path": "detras-del-algoritmo",
+    "width": 1366,
+    "height": 768,
+    "titulo": "Detrás del algoritmo",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 23
+  },
+  {
+    "path": "detras-del-algoritmo",
+    "width": 768,
+    "height": 1024,
+    "titulo": "Detrás del algoritmo",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 23
+  },
+  {
+    "path": "detras-del-algoritmo",
+    "width": 375,
+    "height": 812,
+    "titulo": "Detrás del algoritmo",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 23
+  },
+  {
+    "path": "simulador?formulario",
+    "width": 1920,
+    "height": 1080,
+    "titulo": "Panel del simulador",
+    "ancho": 1905,
+    "anchoUtil": 1905,
+    "secciones": 0
+  },
+  {
+    "path": "simulador?formulario",
+    "width": 1440,
+    "height": 900,
+    "titulo": "Panel del simulador",
+    "ancho": 1425,
+    "anchoUtil": 1425,
+    "secciones": 0
+  },
+  {
+    "path": "simulador?formulario",
+    "width": 1366,
+    "height": 768,
+    "titulo": "Panel del simulador",
+    "ancho": 1351,
+    "anchoUtil": 1351,
+    "secciones": 0
+  },
+  {
+    "path": "simulador?formulario",
+    "width": 768,
+    "height": 1024,
+    "titulo": "Panel del simulador",
+    "ancho": 753,
+    "anchoUtil": 753,
+    "secciones": 0
+  },
+  {
+    "path": "simulador?formulario",
+    "width": 375,
+    "height": 812,
+    "titulo": "Panel del simulador",
+    "ancho": 360,
+    "anchoUtil": 360,
+    "secciones": 0
+  }
+]
